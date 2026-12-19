@@ -275,6 +275,10 @@ table.st th{opacity:.7;font-weight:600}
 .tb .scp{background:radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 0,rgba(0,0,0,0) calc(21*var(--u)),rgba(0,0,0,.85) calc(21.5*var(--u)),#000 calc(24*var(--u)))}
 body.touch .tb .stat{top:calc(10*var(--u))}
 .tbmode #pauseBtn{top:50%;margin-top:calc(-3.5*var(--u))}
+/* v4.1.0 觸控裝置右上角的全螢幕按鈕：點一下進入／取消全螢幕 */
+#fsBtn{position:fixed;z-index:9000;right:calc(1.5*var(--u));right:calc(1.5*var(--u) + env(safe-area-inset-right,0px));top:calc(1.5*var(--u));width:calc(6*var(--u));height:calc(6*var(--u));border-radius:50%;background:rgba(32,33,63,.55);display:none;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#fsBtn svg{width:58%;height:58%;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+body.fsok.fst #fsBtn,body.touch.fsok #fsBtn{display:flex}
 .lrmode #pauseBtn{left:50%;top:50%;margin-left:calc(-3.5*var(--u));margin-top:calc(-3.5*var(--u))}
 .tb .tag{display:none!important}
 .box,.pickbox{-webkit-overflow-scrolling:touch}
@@ -968,11 +972,12 @@ body{background:var(--paper-l);color:var(--ink)}
 <div id="huds"><div class="divider" id="divider"></div></div>
 <div id="tl"></div>
 <div id="pauseBtn">❚❚</div>
+<div id="fsBtn" title="全螢幕" aria-label="全螢幕"></div>
 <div id="fps"></div>
 
 <div id="menu" class="ov show"><div class="panel">
   <div class="logo"><span class="b">赤星</span><span class="o">火線</span><span class="by">By Nicken and Justin</span></div>
-  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v4.0.9</div>
+  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v4.1.0</div>
   <button class="acChip" id="acChip">登入／建立帳號</button>
   <div class="modes m3">
     <button class="mode sq k1" id="goC">經典模式<br><small>原本的 1v1 對戰</small></button>
@@ -4647,7 +4652,23 @@ var IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIn
 })();
 $('#helpClose').addEventListener('click',function(){$('#help').classList.remove('show');});
 $('#rotSkip').addEventListener('click',function(){rotSkipped=true;checkRot();});
-function goFull(land){var d=document.documentElement;try{if(!document.fullscreenElement&&!document.webkitFullscreenElement&&touchMode){var f=d.requestFullscreen||d.webkitRequestFullscreen;if(f){var r=f.call(d);var lk=function(){try{if(land&&screen.orientation&&screen.orientation.lock){var q=screen.orientation.lock('landscape');if(q&&q.catch)q.catch(function(){});}}catch(e){}};if(r&&r.then)r.then(lk,function(){});else lk();}}}catch(e){}}
+/* v4.1.0 全螢幕：第一次點「開始遊戲」（或按任意鍵）就進全螢幕；按 ESC 或右上角按鈕取消後，就不會再自動進入，要再按按鈕 */
+var FS={off:false};
+function fsOn(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
+function fsCan(){var d=document.documentElement;return !!(d.requestFullscreen||d.webkitRequestFullscreen);}
+function fsExit(){var f=document.exitFullscreen||document.webkitExitFullscreen;if(f&&fsOn()){try{var r=f.call(document);if(r&&r.catch)r.catch(function(){});}catch(e){}}}
+function fsIcon(){var b=$('#fsBtn');if(!b)return;var on=fsOn();b.title=on?'取消全螢幕':'全螢幕';
+  b.innerHTML=on?'<svg viewBox="0 0 24 24"><path d="M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6"/></svg>':'<svg viewBox="0 0 24 24"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/></svg>';}
+function fsEnter(land){FS.off=false;goFull(land,true);}
+/* 一打開就要全螢幕，但瀏覽器規定要使用者先點一下或按一個鍵；所以第一次點擊／按鍵（ESC 除外）就進全螢幕 */
+(function(){var done=false;function first(e){if(done)return;if(e.type==='keydown'&&(e.key==='Escape'||e.key==='Esc'))return;if(e.target&&e.target.id==='fsBtn')return;done=true;
+  ['click','keydown','touchend'].forEach(function(t){document.removeEventListener(t,first,true);});if(!FS.off)fsEnter(false);}
+  ['click','keydown','touchend'].forEach(function(t){document.addEventListener(t,first,true);});})();
+(function(){var b=$('#fsBtn');if(!b)return;if(fsCan())document.body.classList.add('fsok');if(touchMode)document.body.classList.add('fst');fsIcon();
+  ['touchstart','pointerdown','mousedown'].forEach(function(ev){b.addEventListener(ev,function(e){e.stopPropagation();},{passive:true});});
+  b.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();if(fsOn())fsExit();else fsEnter(true);});})();
+['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){document.addEventListener(ev,function(){if(!fsOn())FS.off=true;fsIcon();rectsDirty=true;});});
+function goFull(land,force){var d=document.documentElement;try{if(!document.fullscreenElement&&!document.webkitFullscreenElement&&(force||(touchMode&&!FS.off))){var f=d.requestFullscreen||d.webkitRequestFullscreen;if(f){var r=f.call(d);var lk=function(){try{if(land&&screen.orientation&&screen.orientation.lock){var q=screen.orientation.lock('landscape');if(q&&q.catch)q.catch(function(){});}}catch(e){}};if(r&&r.then)r.then(lk,function(){});else lk();}}}catch(e){}}
 function startMatch(two,ev,opt){
   if(NET.on)two=false;G.tm=!!(opt&&opt.tm);G.rk=G.tm&&opt.rk?opt.rk:null;
   var mapK=(opt&&opt.map)?opt.map:(NET.on?NET.cfg.map:SET.map);if(!MAPS[mapK])mapK='classic';if(MAP!==MAPS[mapK])buildMap(mapK);$('#mapPick').classList.remove('show');
@@ -4868,7 +4889,7 @@ function sha256(str){
 
 var AC={pro:null,id:null,h:null,u:null,uk:null,board:{w:null,l:null},tab:'w',cloudOK:null,busy:false,boardT:0};
 var AC_KEY='rsf_acct_v1',AC_SESS='rsf_sess_v1',AC_PEP='redstar-fireline|acct|v1|';
-var APP_VER='v4.0.9';
+var APP_VER='v4.1.0';
 /* ---------- 段位：每 300 分一個段位，每段位分 III／II／I 三級（每級 100 分），大師不分級 ---------- */
 /* ---------- 等級：每場都有經驗值（練習也有），升一級要的經驗值逐級增加 ---------- */
 function lvNeed(lv){return 150+50*lv;}

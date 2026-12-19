@@ -2,7 +2,7 @@
    網路優先：有網路時每次都抓最新版，所以「安裝到桌面」的遊戲和網頁永遠是同一個版本；
    沒有網路時才用上次存下來的快取，讓桌面版也能離線打開。
    世界排位（Firebase）和線上對戰（PeerJS）是別的網站，不經過這裡。 */
-var CACHE='rsf-cache-15',MEDIA='rsf-media-2';   /* 開頭動畫和音樂另外存，換版本時不用重新下載（v3.1 影片重新編碼，所以換成 media-2 重新下載一次） */
+var CACHE='rsf-cache-16',MEDIA='rsf-media-2';   /* 開頭動畫和音樂另外存，換版本時不用重新下載（v3.1 影片重新編碼，所以換成 media-2 重新下載一次） */
 var CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',function(e){
   self.skipWaiting();
