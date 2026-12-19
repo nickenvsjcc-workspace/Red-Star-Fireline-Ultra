@@ -14,15 +14,15 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <!-- 基礎 SEO 標籤 -->
-<title>赤星火線 RED STAR FIRELINE｜免費線上 1v1 火星射擊遊戲</title>
-<meta name="description" content="《赤星火線 RED STAR FIRELINE》是一款免安裝、瀏覽器打開即玩的 1v1 方塊風格第一人稱射擊遊戲。支援排位 5v5 一鍵匹配、線上開房對戰，包含經典模式、應變措施與排位 5v5 等豐富玩法。">
+<title>赤星火線 Ultra｜5v5 排位、槍皮商店的免費線上射擊遊戲</title>
+<meta name="description" content="《赤星火線 Ultra》是《赤星火線 RED STAR FIRELINE》的進化版：免安裝、瀏覽器打開即玩的方塊風格第一人稱射擊遊戲。排位 5v5 一鍵匹配與賽季段位、2v2 線上開房、好友組隊，商店可買【現代軍力】【冷戰之前】槍模與塗裝，每把槍都有寫實的換彈動作。">
 <meta name="keywords" content="赤星火線, RED STAR FIRELINE, 網頁射擊遊戲, 免費FPS, 排位5v5, 1v1對戰, 網頁遊戲, GitHub遊戲">
 <link rel="canonical" href="https://nickenvsjcc-workspace.github.io/Red-Star-Fireline-Ultra/">
 
 <!-- 社群與聊天室分享預覽 (Open Graph) -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="赤星火線 RED STAR FIRELINE｜1v1 火星前哨射擊遊戲">
-<meta property="og:description" content="免下載打開即玩！支援單人挑戰、排位 5v5 與線上連線對戰的方塊風 FPS 遊戲。">
+<meta property="og:title" content="赤星火線 Ultra｜5v5 排位、槍皮商店的免費線上射擊遊戲">
+<meta property="og:description" content="免下載打開即玩！排位 5v5 賽季段位、2v2 開房、好友組隊，還有【現代軍力】【冷戰之前】槍模商店的方塊風 FPS。">
 <meta property="og:url" content="https://nickenvsjcc-workspace.github.io/Red-Star-Fireline-Ultra/">
 <meta property="og:image" content="https://nickenvsjcc-workspace.github.io/Red-Star-Fireline-Ultra/icon-512.png">
 
@@ -31,9 +31,9 @@
 {
   "@context": "https://schema.org",
   "@type": "VideoGame",
-  "name": "赤星火線 RED STAR FIRELINE",
-  "alternateName": ["赤星火線", "Red Star Fireline", "方塊對決 BLOCK DUEL"],
-  "description": "《赤星火線 RED STAR FIRELINE》是一款免安裝、瀏覽器打開即玩的 1v1 方塊風格第一人稱射擊遊戲，舞台設定在白天的火星前哨基地。支援排位 5v5 一鍵匹配、線上開房對戰，包含經典模式、應變措施與排位 5v5 等豐富玩法。",
+  "name": "赤星火線 Ultra",
+  "alternateName": ["赤星火線 Ultra", "Red Star Fireline Ultra", "赤星火線 RED STAR FIRELINE ULTRA"],
+  "description": "《赤星火線 Ultra》是《赤星火線 RED STAR FIRELINE》的進化版：免安裝、瀏覽器打開即玩的方塊風格第一人稱射擊遊戲。排位 5v5 一鍵匹配與賽季段位、2v2 線上開房、好友組隊，商店可買【現代軍力】【冷戰之前】槍模與塗裝，每把槍都有寫實的換彈動作。",
   "genre": ["第一人稱射擊遊戲", "FPS", "動作遊戲", "多人對戰遊戲"],
   "playMode": ["SinglePlayer", "MultiPlayer", "CoOp"],
   "applicationCategory": "Game",
@@ -1001,7 +1001,7 @@ body{background:var(--paper-l);color:var(--ink)}
 
 <div id="menu" class="ov show"><div class="panel">
   <div class="logo"><span class="b">赤星</span><span class="o">火線</span><span class="by">By Nicken and Justin</span></div>
-  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v4.2.3</div>
+  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v4.2.4</div>
   <button class="acChip" id="acChip">登入／建立帳號</button>
   <div class="modes m3">
     <button class="mode sq k1" id="goC">經典模式<br><small>原本的 1v1 對戰</small></button>
@@ -5080,7 +5080,7 @@ function sha256(str){
 
 var AC={pro:null,id:null,h:null,u:null,uk:null,board:{w:null,l:null},tab:'w',cloudOK:null,busy:false,boardT:0};
 var AC_KEY='rsf_acct_v1',AC_SESS='rsf_sess_v1',AC_PEP='redstar-fireline|acct|v1|';
-var APP_VER='v4.2.3';
+var APP_VER='v4.2.4';
 /* ---------- 段位：每 300 分一個段位，每段位分 III／II／I 三級（每級 100 分），大師不分級 ---------- */
 /* ---------- 等級：每場都有經驗值（練習也有），升一級要的經驗值逐級增加 ---------- */
 function lvNeed(lv){return 150+50*lv;}
