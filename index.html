@@ -15,14 +15,14 @@
 <meta name="mobile-web-app-capable" content="yes">
 <!-- 基礎 SEO 標籤 -->
 <title>赤星火線 RED STAR FIRELINE｜免費線上 1v1 火星射擊遊戲</title>
-<meta name="description" content="《赤星火線 RED STAR FIRELINE》是一款免安裝、瀏覽器打開即玩的 1v1 方塊風格第一人稱射擊遊戲。支援單人排位、雙人同機分割畫面、線上開房對戰，包含經典模式、應變措施與排位 5v5 等豐富玩法。">
-<meta name="keywords" content="赤星火線, RED STAR FIRELINE, 網頁射擊遊戲, 免費FPS, 雙人同機遊戲, 1v1對戰, 網頁遊戲, GitHub遊戲">
+<meta name="description" content="《赤星火線 RED STAR FIRELINE》是一款免安裝、瀏覽器打開即玩的 1v1 方塊風格第一人稱射擊遊戲。支援排位 5v5 一鍵匹配、線上開房對戰，包含經典模式、應變措施與排位 5v5 等豐富玩法。">
+<meta name="keywords" content="赤星火線, RED STAR FIRELINE, 網頁射擊遊戲, 免費FPS, 排位5v5, 1v1對戰, 網頁遊戲, GitHub遊戲">
 <link rel="canonical" href="https://nickenvsjcc-workspace.github.io/Red-Star-Fireline-Ultra/">
 
 <!-- 社群與聊天室分享預覽 (Open Graph) -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="赤星火線 RED STAR FIRELINE｜1v1 火星前哨射擊遊戲">
-<meta property="og:description" content="免下載打開即玩！支援單人挑戰、雙人同機與線上連線對戰的方塊風 FPS 遊戲。">
+<meta property="og:description" content="免下載打開即玩！支援單人挑戰、排位 5v5 與線上連線對戰的方塊風 FPS 遊戲。">
 <meta property="og:url" content="https://nickenvsjcc-workspace.github.io/Red-Star-Fireline-Ultra/">
 <meta property="og:image" content="https://nickenvsjcc-workspace.github.io/Red-Star-Fireline-Ultra/icon-512.png">
 
@@ -33,7 +33,7 @@
   "@type": "VideoGame",
   "name": "赤星火線 RED STAR FIRELINE",
   "alternateName": ["赤星火線", "Red Star Fireline", "方塊對決 BLOCK DUEL"],
-  "description": "《赤星火線 RED STAR FIRELINE》是一款免安裝、瀏覽器打開即玩的 1v1 方塊風格第一人稱射擊遊戲，舞台設定在白天的火星前哨基地。支援單人排位、雙人同機分割畫面、線上開房對戰，包含經典模式、應變措施與排位 5v5 等豐富玩法。",
+  "description": "《赤星火線 RED STAR FIRELINE》是一款免安裝、瀏覽器打開即玩的 1v1 方塊風格第一人稱射擊遊戲，舞台設定在白天的火星前哨基地。支援排位 5v5 一鍵匹配、線上開房對戰，包含經典模式、應變措施與排位 5v5 等豐富玩法。",
   "genre": ["第一人稱射擊遊戲", "FPS", "動作遊戲", "多人對戰遊戲"],
   "playMode": ["SinglePlayer", "MultiPlayer", "CoOp"],
   "applicationCategory": "Game",
@@ -149,6 +149,7 @@ body.touch .stat{bottom:auto;top:calc(12.5*var(--u))}
 .logo .b{color:#ff5a36}.logo .o{color:#ffb328}
 .tagl{font-size:calc(2.2*var(--u));letter-spacing:calc(.6*var(--u));opacity:.7;margin:calc(1*var(--u)) 0 calc(2.4*var(--u))}
 .modes{display:flex;margin-bottom:calc(2.5*var(--u))}
+.no2p{display:none!important}   /* v4.0.8：雙人同機整個拿掉 */
 button{font-family:inherit;cursor:pointer}
 .mode{flex:1;margin-right:calc(2*var(--u));padding:calc(2.6*var(--u)) calc(1*var(--u));border-radius:calc(1.6*var(--u));border:none;color:#fff;font-size:calc(3.6*var(--u));font-weight:900;line-height:1.25}
 .mode:last-child{margin-right:0}
@@ -969,7 +970,7 @@ body{background:var(--paper-l);color:var(--ink)}
 
 <div id="menu" class="ov show"><div class="panel">
   <div class="logo"><span class="b">赤星</span><span class="o">火線</span><span class="by">By Nicken and Justin</span></div>
-  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v4.0.7</div>
+  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v4.0.8</div>
   <button class="acChip" id="acChip">登入／建立帳號</button>
   <div class="modes m3">
     <button class="mode sq k1" id="goC">經典模式<br><small>原本的 1v1 對戰</small></button>
@@ -990,12 +991,12 @@ body{background:var(--paper-l);color:var(--ink)}
     <div class="sbGrp">操作</div>
     <div class="sbCard">
       <div class="row"><div class="sbL"><label>靈敏度 <span id="sensv"></span></label><small>拖動視角時鏡頭轉動的快慢</small></div><input type="range" id="sens" min="0.3" max="2.5" step="0.05"></div>
-      <div class="row"><div class="sbL"><label>雙人分割畫面</label><small>兩個人用同一台裝置時的畫面排法</small></div><div class="seg" data-k="split"><b data-v="lr">左右並排</b><b data-v="tb">上下對坐</b></div></div>
+      <div class="row no2p"><div class="sbL"><label>雙人分割畫面</label><small>兩個人用同一台裝置時的畫面排法</small></div><div class="seg" data-k="split"><b data-v="lr">左右並排</b><b data-v="tb">上下對坐</b></div></div>
       <div class="row"><div class="sbL"><label>音效音量</label><small>射擊、腳步、爆炸等音效的大小</small></div><div class="seg" data-k="vol"><b data-v="3">大</b><b data-v="2">中</b><b data-v="1">小</b><b data-v="0">關</b></div></div>
       <div class="row"><div class="sbL"><label>音樂音量</label><small>主選單的背景音樂，開打時會自動停</small></div><div class="seg" data-k="mvol"><b data-v="3">大</b><b data-v="2">中</b><b data-v="1">小</b><b data-v="0">關</b></div></div>
       <div class="row"><div class="sbL"><label>手把按鍵</label><small id="padStat">沒有偵測到手把：接上後按手把上任一個鍵</small></div><button class="sbOk" id="padBtn">設定</button></div>
       <div class="row"><div class="sbL"><label>觸控按鈕位置</label><small>用手指拖曳開火、跳、蹲下、換彈、開鏡、換槍和移動搖桿的位置，也能調大小</small></div><button class="sbOk" id="tlayBtn">調整</button></div>
-      <div class="row"><div class="sbL"><label>鍵盤按鍵</label><small>自訂移動、跳、換彈、開鏡、換武器、蹲下等按鍵；單人和雙人分開設定</small></div><button class="sbOk" id="kbBtn">設定</button></div>
+      <div class="row"><div class="sbL"><label>鍵盤按鍵</label><small>自訂移動、跳、換彈、開鏡、換武器、蹲下等按鍵</small></div><button class="sbOk" id="kbBtn">設定</button></div>
     </div>
     <div class="sbGrp">畫面</div>
     <div class="sbCard">
@@ -1104,7 +1105,7 @@ body{background:var(--paper-l);color:var(--ink)}
   <div class="help" style="text-align:center;margin:0 auto calc(2.4*var(--u))">原本的 1v1 對戰：先選地圖、再選武器，<br>先贏到主選單設定的回合數就獲勝。</div>
   <div class="modes">
     <button class="mode p1" id="go1">單人<br><small>對戰電腦</small></button>
-    <button class="mode p2" id="go2">雙人同機<br><small>左右分割畫面</small></button>
+    <button class="mode p2 no2p" id="go2">雙人同機<br><small>左右分割畫面</small></button>
   </div>
   <div class="joinrow" data-m="classic"><span class="jlbl">加入房間</span><input class="jcode" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="4 位數代碼" autocomplete="off" aria-label="房間代碼"><button class="jbtn">加入</button></div>
   <button class="big alt" id="clBack">返回</button>
@@ -1116,7 +1117,7 @@ body{background:var(--paper-l);color:var(--ink)}
   <div class="help" style="text-align:center;margin:0 auto calc(2.4*var(--u))">每回合開打前，雙方各自從 3 張蓋著的應變卡盲抽 1 張。<br>金框是強化、紫框是干擾、青框是中性，效果只維持這一回合。</div>
   <div class="modes">
     <button class="mode p1" id="goE1">單人<br><small>對戰電腦</small></button>
-    <button class="mode p2" id="goE2">雙人同機<br><small>分割畫面</small></button>
+    <button class="mode p2 no2p" id="goE2">雙人同機<br><small>分割畫面</small></button>
   </div>
   <div class="joinrow" data-m="event"><span class="jlbl">加入房間</span><input class="jcode" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="4 位數代碼" autocomplete="off" aria-label="房間代碼"><button class="jbtn">加入</button></div>
   <button class="big alt" id="evBack">返回</button>
@@ -1127,10 +1128,10 @@ body{background:var(--paper-l);color:var(--ink)}
   <div class="rkTop"><div class="rkBadge" id="rkBadge">V</div><div class="rkInfo"><div class="rkName" id="rkName">青銅 V</div><div class="rkBar"><i id="rkBarI"></i></div><div class="rkTx" id="rkTx"></div></div></div>
   <div class="rkSeason" id="rkSeason"></div>
   <div class="rkGrid" id="rkGrid"></div>
-  <div class="help rkHelp">5 打 5，同段位一起配對，湊不滿 10 個人就用機器人補位；開打前投票選地圖，先贏 4 回合的隊伍獲勝。<br>排位贏一場 +20 金幣、+10 排位幣（輸了不扣錢，只扣排位分）。</div>
+  <div class="help rkHelp">5 打 5，同段位一起配對，湊不滿 10 個人就用機器人補位；開打前投票選地圖，先贏 4 回合的隊伍獲勝。<br>按「一鍵匹配」直接開始找人；排位贏一場 +20 金幣、+10 排位幣（26T 測試賽季不給；輸了不扣錢，只扣排位分）。</div>
   <div class="modes">
-    <button class="mode p1" id="rk1">單人排位<br><small>贏一場 +20 金幣、+10 排位幣</small></button>
-    <button class="mode p2" id="rk2">雙人同機<br><small>兩人同隊</small></button>
+    <button class="mode p1" id="rk1">一鍵匹配<br><small>贏一場 +20 金幣、+10 排位幣</small></button>
+    <button class="mode p2 no2p" id="rk2">雙人同機<br><small>兩人同隊</small></button>
   </div>
   <div class="lgErr" id="rkErr"></div>
   <div class="rkBtns"><button class="big alt" id="rkShop">排位商店</button><button class="big alt" id="rkBack">返回</button></div>
@@ -1181,13 +1182,13 @@ body{background:var(--paper-l);color:var(--ink)}
   <div class="help">
     <h4>觸控（互動大屏）</h4>
     <p>左邊區域按住拖曳＝移動搖桿；右邊區域拖曳＝轉動視角。<br>按住「開火」連射，按著時拖曳也能瞄準。「跳」「換彈」「開鏡」「蹲下」用點的；「蹲下」點一下蹲、再點一下站起來（蹲著時按鈕會亮）。按鈕位置可以在「設定 › 觸控按鈕位置」自己拖曳調整。</p>
-    <h4>雙人同機</h4>
-    <p>「左右並排」：左半邊藍方 P1、右半邊橘方 P2，兩人站在螢幕前並排玩。<br>「上下對坐」：下半邊 P1、上半邊 P2 的畫面是倒過來的，兩人坐在螢幕兩端面對面玩（適合螢幕平放）。<br>各自操作自己那一半畫面，可在主選單切換。</p>
+    <h4 class="no2p">雙人同機</h4>
+    <p class="no2p">「左右並排」：左半邊藍方 P1、右半邊橘方 P2，兩人站在螢幕前並排玩。<br>「上下對坐」：下半邊 P1、上半邊 P2 的畫面是倒過來的，兩人坐在螢幕兩端面對面玩（適合螢幕平放）。<br>各自操作自己那一半畫面，可在主選單切換。</p>
     <h4>鍵盤滑鼠（單人）</h4>
     <p>WASD 移動、滑鼠瞄準、左鍵開火、右鍵或 E 開鏡（所有槍都能開鏡，開鏡後更準但走比較慢）、空白鍵跳、R 換彈、Q 換武器、C 蹲下（按一下蹲、再按一下站起來）、Esc 暫停（先點一下畫面鎖定滑鼠）。按鍵可以在「設定 › 鍵盤按鍵」自己改</p>
-    <h4>鍵盤雙人</h4>
-    <p>P1：W/S 前後、A/D 轉向、空白鍵開火、左 Shift 跳、E 開鏡、R 換彈、Q 換武器、C 蹲下<br>P2：↑/↓ 前後、←/→ 轉向、Enter 開火、右 Shift 跳、句點 . 開鏡、逗號 , 換彈、/ 換武器、分號 ; 蹲下<br>（都可以在「設定 › 鍵盤按鍵」改）<br>（鍵盤雙人會自動上下瞄準，子彈打完自動換彈）</p>
-    <h4>手把（可接兩支）</h4>
+    <h4 class="no2p">鍵盤雙人</h4>
+    <p class="no2p">P1：W/S 前後、A/D 轉向、空白鍵開火、左 Shift 跳、E 開鏡、R 換彈、Q 換武器、C 蹲下<br>P2：↑/↓ 前後、←/→ 轉向、Enter 開火、右 Shift 跳、句點 . 開鏡、逗號 , 換彈、/ 換武器、分號 ; 蹲下<br>（都可以在「設定 › 鍵盤按鍵」改）<br>（鍵盤雙人會自動上下瞄準，子彈打完自動換彈）</p>
+    <h4>手把</h4>
     <p>左搖桿（或十字鍵）移動、右搖桿瞄準、RT／R2 開火、LT／L2 開鏡、A 跳、X 換彈、Y 換槍、B（或按下右搖桿）蹲下、Start 暫停。<br>選單也能用手把：十字鍵或左搖桿選擇，A 確定，B 返回。<br>PS2 樣式的 USB 手把也能用；按鍵不對的話到「設定 → 操作 → 手把按鍵」照畫面按一次。搖桿沒反應時，按手把上的 ANALOG 或 HOME 鍵切到類比模式（燈會亮）。</p>
     <h4>應變措施</h4>
     <p>每回合開打前有 4 秒抽卡：觸控和滑鼠直接點卡片翻牌；鍵盤用 A/D、←/→ 選、空白鍵或 Enter 翻牌；手把用十字鍵選、A 翻牌。時間到會自動幫你翻一張。<br>
@@ -1251,7 +1252,7 @@ body{background:var(--paper-l);color:var(--ink)}
 <div id="kbOv" class="ov"><div class="padBox kbBox">
   <div class="padTag">KEYBOARD · BINDINGS</div>
   <div class="padT">鍵盤按鍵</div>
-  <div class="kbTabs" id="kbTabs"><b data-s="s">單人</b><b data-s="p1">雙人・玩家 1</b><b data-s="p2">雙人・玩家 2</b></div>
+  <div class="kbTabs" id="kbTabs"><b data-s="s">單人</b><b data-s="p1" class="no2p">雙人・玩家 1</b><b data-s="p2" class="no2p">雙人・玩家 2</b></div>
   <div class="kbHint" id="kbHint"></div>
   <div class="kbList" id="kbList"></div>
   <div class="padBtns"><button class="padB" id="kbReset">這一組恢復預設</button><button class="padB kbDone" id="kbDone">完成</button></div>
@@ -4784,7 +4785,7 @@ function matchOver(){
   if(!TEST)sfx(G.two||w===0?'win':'lose');
 }
 $('#go1').addEventListener('click',function(){showMapPick(false,false);});
-$('#goR').addEventListener('click',rkOpen);if(!seasonOn())$('#goRs').textContent='26T 測試賽季開放中';$('#rk1').addEventListener('click',function(){rkStart(false);});$('#rk2').addEventListener('click',function(){rkStart(true);});
+$('#goR').addEventListener('click',rkOpen);if(!seasonOn())$('#goRs').textContent='26T 測試賽季開放中';$('#rk1').addEventListener('click',function(){rkStart(false);});
 $('#rkBack').addEventListener('click',function(){$('#rkOv').classList.remove('show');$('#menu').classList.add('show');});$('#rkShop').addEventListener('click',function(){shopOpen('rk');});
 $('#shopBack').addEventListener('click',function(){$('#shopOv').classList.remove('show');if(SHOPC.from==='menu')$('#menu').classList.add('show');else rkOpen();});
 $$('#shopCur b').forEach(function(b){b.addEventListener('click',function(){SHOPC.cur=b.getAttribute('data-c');sfx('tick');shopRender();});});
@@ -4852,7 +4853,7 @@ function sha256(str){
 
 var AC={pro:null,id:null,h:null,u:null,uk:null,board:{w:null,l:null},tab:'w',cloudOK:null,busy:false,boardT:0};
 var AC_KEY='rsf_acct_v1',AC_SESS='rsf_sess_v1',AC_PEP='redstar-fireline|acct|v1|';
-var APP_VER='v4.0.7';
+var APP_VER='v4.0.8';
 /* ---------- 段位：每 300 分一個段位，每段位分 III／II／I 三級（每級 100 分），大師不分級 ---------- */
 /* ---------- 等級：每場都有經驗值（練習也有），升一級要的經驗值逐級增加 ---------- */
 function lvNeed(lv){return 150+50*lv;}
@@ -5613,7 +5614,7 @@ function rkRender(){
   var cells=[[p.coin,'金幣'],[p.rc,'排位幣'],[p.cr,'信譽'],[RK_WIN+'+','贏一場（RP）'],[p.mmr,'MMR（隱藏分）'],[ssName(),tst?'測試 · 剩 '+ssDaysLeft()+' 天':'剩 '+ssDaysLeft()+' 天']];
   $('#rkGrid').innerHTML=cells.map(function(c){return '<div><b>'+c[0]+'</b><i>'+c[1]+'</i></div>';}).join('');
   $('#rk1').disabled=!on;$('#rk2').disabled=!on;
-  $('#rk1').firstChild.textContent='單人排位';$('#rk2').firstChild.textContent='雙人同機';
+  $('#rk1').firstChild.textContent='一鍵匹配';
   $('#rk1 small').textContent=tst?'26T 測試 · 不給金幣、排位幣':'贏一場 +20 金幣、+10 排位幣';$('#rk2 small').textContent='兩人同隊';
   $('#rkErr').textContent='';
 }
@@ -5626,8 +5627,9 @@ function rkOpen(){
 function rkStart(two){
   var p=AC.pro;if(!p){rkOpen();return;}
   rkMig(p);rkPending();if(p.cr<RK_CRMIN){toast('信譽 '+p.cr+'，低於 '+RK_CRMIN+' 暫時不能打排位；打經典模式或應變措施，每打完一場 +5');rkRender();return;}
-  RK.two=two;RK.pick=true;$('#rkOv').classList.remove('show');showPick(two,false);
-  $('#pickEv').textContent='排位 5v5'+(two?' · 雙人同機（同隊）':'');$('#pickGo').textContent='開始配對';
+  /* v4.0.8 一鍵匹配：不用再選槍（沿用上次的武器），按下去直接開始找人；雙人同機已拿掉 */
+  RK.two=false;RK.pick=true;$('#rkOv').classList.remove('show');showPick(false,false);
+  $('#pickEv').textContent='排位 5v5';goFull(true);rkSearch();
 }
 /* 配對畫面：第一階段先用機器人補滿（線上配對是第二階段） */
 function rkSearch(){
