@@ -1926,7 +1926,7 @@ var GOLDW={mid:[1,.8,.26],dark:[.9,.67,.18],blk:[.78,.56,.14],wood:[.5,.28,.12]}
    材質：mat 消光金屬機匣、stl 冷鋼槍管、grp 粗糙防滑握把、brs 黃銅、red／lens 發光瞄具、tan 沙色、shl 霰彈殼。
    標籤：mag 彈匣（換彈時會拆下來）、bolt 槍機、spin 跟著槍管一起轉的零件（Minigun）。
    造型只改外觀：射速、傷害、彈道、命中判定全部沿用原本那把槍（WEAP 的數值整個複製過去）。 */
-var MSC={olv:[.48,.46,.36],olvd:[.34,.32,.24],mat:[.2,.21,.23],stl:[.52,.55,.6],grp:[.1,.1,.11],brs:[.86,.64,.22],red:[1,.12,.08],lens:[.3,.62,.78],tan:[.64,.54,.38],shl:[.7,.12,.1]};
+var MSC={vrec:[0.145, 0.157, 0.173],vtan:[0.482, 0.459, 0.357],vrcs:[0.337, 0.318, 0.243],vbar:[0.118, 0.129, 0.149],vstl:[0.333, 0.345, 0.369],vmag:[0.114, 0.125, 0.145],vbrs:[0.788, 0.604, 0.227],vblk:[0.0, 0.0, 0.0],mat:[.2,.21,.23],stl:[.52,.55,.6],grp:[.1,.1,.11],brs:[.86,.64,.22],red:[1,.12,.08],lens:[.3,.62,.78],tan:[.64,.54,.38],shl:[.7,.12,.1]};
 function CY(x,y,z,d,len,c,tag,rx){return [[x,y,z,d,d,len,c,rx||0,tag||'',0,'cyl']];}
 function flat(a){var o=[];a.forEach(function(q){if(Array.isArray(q[0]))q.forEach(function(r){o.push(r);});else o.push(q);});return o;}
 var MS_DEF={
@@ -1944,9 +1944,11 @@ function createWeaponSkinModel(skinId){
     [0,-.075,.045,.04,.09,.048,'grp',-.2],[0,-.056,-.005,.012,.008,.05,'blk'],[0,-.05,-.008,.005,.016,.005,'blk'],
     [0,-.01,.075,.03,.04,.03,'mat'],[0,.012,.17,.012,.012,.2,'stl'],[0,-.048,.17,.012,.012,.2,'stl',-.15],[0,-.02,.27,.05,.09,.016,'grp'],
     [.034,.03,.03,.012,.012,.03,'stl',0,'bolt'],[.033,.0,-.05,.003,.02,.08,'stl']])};
-  /* v4.1.2：Vector 照使用者提供的 Gemini 建模（Three.js createVectorModel）換算過來：深炭黑上機匣＋皮卡汀尼導軌、橄欖沙色階梯下機匣（兩側 V 標記、凹槽、鉚釘）、
-     EOTech 風格中空紅點鏡、槍管＋制退器、斜握把＋底部連接橋、折疊槍托。原模型沒有彈匣，補了一個讓換彈動畫有東西拆 */
-  else if(skinId==='vector')M={muz:-0.2265,sight:{y:.071,z:.078,dot:[0,.071,-.0215]},lh:[-0.005,-0.06,-0.11],parts:[[0.0,0.02,-0.025,0.036,0.045,0.24,"mat"],[0.0,0.045,-0.025,0.032,0.005,0.23,"stl"],[0.0,0.049,0.075,0.032,0.004,0.008,"stl"],[0.0,0.049,0.057,0.032,0.004,0.008,"stl"],[0.0,0.049,0.039,0.032,0.004,0.008,"stl"],[0.0,0.049,0.021,0.032,0.004,0.008,"stl"],[0.0,0.049,0.003,0.032,0.004,0.008,"stl"],[0.0,0.049,-0.015,0.032,0.004,0.008,"stl"],[0.0,0.049,-0.033,0.032,0.004,0.008,"stl"],[0.0,0.049,-0.051,0.032,0.004,0.008,"stl"],[0.0,0.049,-0.069,0.032,0.004,0.008,"stl"],[0.0,0.049,-0.087,0.032,0.004,0.008,"stl"],[0.0,0.049,-0.105,0.032,0.004,0.008,"stl"],[0.0,0.049,-0.123,0.032,0.004,0.008,"stl"],[0.0,0.052,-0.123,0.022,0.011,0.018,"mat"],[0.0,0.052,0.071,0.022,0.011,0.018,"mat"],[0.0,-0.044,-0.0255,0.043,0.104,0.065,"olv"],[0.0,-0.029,-0.096,0.043,0.034,0.076,"olv"],[0.0,-0.071,-0.073,0.043,0.05,0.03,"olv"],[0.0,-0.007,-0.059,0.043,0.012,0.022,"olv",-0.78],[0.0,-0.056,-0.094,0.043,0.014,0.016,"olv",0.35],[-0.0216,-0.033,-0.033,0.0015,0.012,0.028,"olvd"],[-0.0216,-0.042,-0.033,0.0015,0.01,0.014,"olvd"],[-0.0222,-0.038,-0.033,0.0012,0.008,0.01,"olv"],[-0.0215,-0.044,-0.073,0.0025,0.042,0.012,"olvd"],[-0.0222,-0.018,-0.013,0.003,0.0064,0.0064,"stl"],[-0.0222,-0.025,-0.057,0.003,0.0064,0.0064,"stl"],[-0.0222,-0.028,-0.111,0.003,0.0064,0.0064,"stl"],[-0.0222,-0.084,-0.011,0.003,0.0064,0.0064,"stl"],[-0.0222,-0.084,-0.061,0.003,0.0064,0.0064,"stl"],[-0.0222,-0.048,-0.091,0.003,0.0064,0.0064,"stl"],[0.0216,-0.033,-0.033,0.0015,0.012,0.028,"olvd"],[0.0216,-0.042,-0.033,0.0015,0.01,0.014,"olvd"],[0.0222,-0.038,-0.033,0.0012,0.008,0.01,"olv"],[0.0215,-0.044,-0.073,0.0025,0.042,0.012,"olvd"],[0.0222,-0.018,-0.013,0.003,0.0064,0.0064,"stl"],[0.0222,-0.025,-0.057,0.003,0.0064,0.0064,"stl"],[0.0222,-0.028,-0.111,0.003,0.0064,0.0064,"stl"],[0.0222,-0.084,-0.011,0.003,0.0064,0.0064,"stl"],[0.0222,-0.084,-0.061,0.003,0.0064,0.0064,"stl"],[0.0222,-0.048,-0.091,0.003,0.0064,0.0064,"stl"],[0.0,-0.12,-0.03,0.026,0.05,0.024,"grp",0.05,"mag"],[0.0,-0.054,-0.111,0.026,0.0045,0.046,"mat",-0.32],[0.0,-0.052,-0.0968,0.026,0.0035,0.006,"stl",-0.32],[0.0,-0.052,-0.1063,0.026,0.0035,0.006,"stl",-0.32],[0.0,-0.052,-0.1158,0.026,0.0035,0.006,"stl",-0.32],[0.0,-0.052,-0.1253,0.026,0.0035,0.006,"stl",-0.32],[0.0,0.02,-0.17,0.018,0.018,0.08,"stl",0,"",0,"cyl"],[0.0,0.02,-0.215,0.022,0.022,0.022,"stl",0,"",0,"cyl"],[0.0,0.02,-0.226,0.012,0.012,0.0025,"blk",0,"",0,"cyl"],[0.0,-0.052,0.045,0.03,0.088,0.034,"grp",-0.22],[0.0,-0.092,0.013,0.028,0.016,0.058,"mat",-0.08],[0.0,-0.0435,0.007,0.012,0.0035,0.042,"stl"],[0.0,-0.033,-0.014,0.012,0.022,0.0035,"stl"],[0.0,-0.026,0.009,0.006,0.017,0.0045,"stl",0.15],[0.0,0.017,0.09,0.032,0.032,0.032,"stl"],[0.0,0.017,0.155,0.014,0.014,0.13,"mat",0,"",0,"cyl"],[0.0,0.0,0.22,0.036,0.095,0.022,"olv"],[0.0,0.052,-0.015,0.036,0.01,0.068,"stl"],[0.0145,0.071,-0.015,0.0045,0.028,0.062,"mat"],[-0.0145,0.071,-0.015,0.0045,0.028,0.062,"mat"],[0.0,0.0845,-0.015,0.034,0.005,0.064,"mat"],[0.0,0.071,-0.021,0.024,0.024,0.0012,"lens"],[0.0,0.071,-0.0215,0.0036,0.0036,0.001,"red"],[0.022,0.022,-0.045,0.015,0.01,0.01,"stl",0,"bolt"],[0.02,-0.025,-0.0,0.003,0.005,0.012,"stl",0.5]]};
+  /* v4.1.2：Vector 完全照使用者提供的 Gemini 建模（createVectorModel，含加長直彈匣）換算，不增減零件：
+     上機匣＋導軌＋前後準星、擠出的階梯下機匣（兩側 V 標記、凹槽、圓柱鉚釘）、迷你下導軌、槍管＋制退器＋槍口、斜握把＋連接橋、半圓護弓、扳機、
+     前傾加長彈匣（加強肋、底板、黃銅彈頭）、折疊槍托、EOTech 中空紅點鏡（紅點＋全像光環）、拉柄、快慢機。鏡片是 22% 透明玻璃，引擎沒有半透明所以不畫。
+     換彈照真槍：按彈匣卡榫 → 彈匣沿著前傾角往下抽出 → 新彈匣插入 → 拉左側拉柄上膛；右手握握把、左手托在前下方導軌 */
+  else if(skinId==='vector')M={muz:-0.2273,rlm:{tilt:0.14,bh:[0.032,0.022,-0.045]},sight:{y:.071,z:.078,dot:[0,.071,-.021]},lh:[-0.005,-0.075,-0.115],parts:[[0.0,0.02,-0.025,0.036,0.053,0.248,"vrec"],[0.0,0.045,-0.025,0.032,0.005,0.23,"vstl"],[0.0,0.049,0.075,0.032,0.004,0.008,"vstl"],[0.0,0.049,0.057,0.032,0.004,0.008,"vstl"],[0.0,0.049,0.039,0.032,0.004,0.008,"vstl"],[0.0,0.049,0.021,0.032,0.004,0.008,"vstl"],[0.0,0.049,0.003,0.032,0.004,0.008,"vstl"],[0.0,0.049,-0.015,0.032,0.004,0.008,"vstl"],[0.0,0.049,-0.033,0.032,0.004,0.008,"vstl"],[0.0,0.049,-0.051,0.032,0.004,0.008,"vstl"],[0.0,0.049,-0.069,0.032,0.004,0.008,"vstl"],[0.0,0.049,-0.087,0.032,0.004,0.008,"vstl"],[0.0,0.049,-0.105,0.032,0.004,0.008,"vstl"],[0.0,0.049,-0.123,0.032,0.004,0.008,"vstl"],[0.0,0.052,-0.123,0.022,0.015,0.022,"vrec"],[0.0,0.052,0.071,0.022,0.015,0.022,"vrec"],[0.0,-0.044,-0.06,0.043,0,0,"vtan",0,"",0,"ext",[[0.06,0.052],[0.01,0.052],[-0.01,0.032],[-0.074,0.032],[-0.074,-0.002],[-0.034,-0.016],[-0.02,-0.052],[0.06,-0.052],[0.074,0.012]]],[-0.0215,-0.038,-0.033,0.0015,0,0,"vrcs",0,"",0,"ext",[[0.014,0.01],[-0.014,0.01],[0.0,-0.014]]],[-0.0217,-0.038,-0.033,0.002,0,0,"vtan",0,"",0,"ext",[[0.007,0.006],[-0.007,0.006],[0.0,-0.006]]],[-0.021,-0.044,-0.073,0.0025,0.044,0.014,"vrcs"],[-0.022,-0.018,-0.013,0.0064,0.0064,0.0032,"vstl",0,"",0,"cylx"],[-0.022,-0.025,-0.057,0.0064,0.0064,0.0032,"vstl",0,"",0,"cylx"],[-0.022,-0.028,-0.111,0.0064,0.0064,0.0032,"vstl",0,"",0,"cylx"],[-0.022,-0.084,-0.011,0.0064,0.0064,0.0032,"vstl",0,"",0,"cylx"],[-0.022,-0.084,-0.061,0.0064,0.0064,0.0032,"vstl",0,"",0,"cylx"],[-0.022,-0.048,-0.091,0.0064,0.0064,0.0032,"vstl",0,"",0,"cylx"],[0.0215,-0.038,-0.033,0.0015,0,0,"vrcs",0,"",0,"ext",[[0.014,0.01],[-0.014,0.01],[0.0,-0.014]]],[0.0218,-0.038,-0.033,0.002,0,0,"vtan",0,"",0,"ext",[[0.007,0.006],[-0.007,0.006],[0.0,-0.006]]],[0.021,-0.044,-0.073,0.0025,0.044,0.014,"vrcs"],[0.022,-0.018,-0.013,0.0064,0.0064,0.0032,"vstl",0,"",0,"cylx"],[0.022,-0.025,-0.057,0.0064,0.0064,0.0032,"vstl",0,"",0,"cylx"],[0.022,-0.028,-0.111,0.0064,0.0064,0.0032,"vstl",0,"",0,"cylx"],[0.022,-0.084,-0.011,0.0064,0.0064,0.0032,"vstl",0,"",0,"cylx"],[0.022,-0.084,-0.061,0.0064,0.0064,0.0032,"vstl",0,"",0,"cylx"],[0.022,-0.048,-0.091,0.0064,0.0064,0.0032,"vstl",0,"",0,"cylx"],[0.0,-0.054,-0.111,0.026,0.0045,0.046,"vrec",-0.32],[0.0,-0.0521,-0.0958,0.026,0.0035,0.006,"vstl",-0.32],[0.0,-0.0553,-0.1053,0.026,0.0035,0.006,"vstl",-0.32],[0.0,-0.0584,-0.1148,0.026,0.0035,0.006,"vstl",-0.32],[0.0,-0.0616,-0.1243,0.026,0.0035,0.006,"vstl",-0.32],[0.0,0.02,-0.17,0.018,0.018,0.08,"vbar",0,"",0,"cyl"],[0.0,0.02,-0.215,0.022,0.022,0.022,"vstl",0,"",0,"cyl"],[0.0,0.02,-0.226,0.012,0.012,0.0025,"vblk",0,"",0,"cyl"],[0.0,-0.052,0.045,0.03,0.098,0.044,"vrec",-0.22],[0.0,-0.092,0.013,0.028,0.022,0.064,"vrec",-0.08],[0.002,-0.022,0.007,0.016,0,0,"vstl",0,"",0,"ext",[[0.022,0.0],[0.0216,0.0043],[0.0203,0.0084],[0.0183,0.0122],[0.0156,0.0156],[0.0122,0.0183],[0.0084,0.0203],[0.0043,0.0216],[-0.0,0.022],[-0.0043,0.0216],[-0.0084,0.0203],[-0.0122,0.0183],[-0.0156,0.0156],[-0.0183,0.0122],[-0.0203,0.0084],[-0.0216,0.0043],[-0.022,0.0]]],[0.0,-0.026,0.009,0.006,0.017,0.0045,"vstl",0.2],[0.0,-0.124,-0.067,0.022,0.111,0.036,"vmag",0.14,"mag"],[-0.0112,-0.1232,-0.0583,0.002,0.078,0.0035,"vrec",0.14,"mag"],[-0.0112,-0.122,-0.0667,0.002,0.078,0.0035,"vrec",0.14,"mag"],[-0.0112,-0.1208,-0.0751,0.002,0.078,0.0035,"vrec",0.14,"mag"],[0.0112,-0.1232,-0.0583,0.002,0.078,0.0035,"vrec",0.14,"mag"],[0.0112,-0.122,-0.0667,0.002,0.078,0.0035,"vrec",0.14,"mag"],[0.0112,-0.1208,-0.0751,0.002,0.078,0.0035,"vrec",0.14,"mag"],[0.0,-0.1795,-0.0748,0.027,0.019,0.041,"vrec",0.14,"mag"],[0.0,-0.0742,-0.062,0.0084,0.0084,0.014,"vbrs",0,"mag",0,"cylx"],[0.0,0.017,0.09,0.032,0.032,0.032,"vstl",0,"",0,"cylx"],[0.0,0.017,0.155,0.014,0.014,0.13,"vrec",0,"",0,"cyl"],[0.0,0.0,0.22,0.036,0.105,0.032,"vtan"],[0.0,0.052,-0.015,0.036,0.014,0.072,"vstl"],[0.0145,0.071,-0.015,0.0045,0.0304,0.0644,"vrec"],[-0.0145,0.071,-0.015,0.0045,0.0304,0.0644,"vrec"],[0.0,0.0845,-0.015,0.034,0.008,0.067,"vrec"],[0.0,0.071,-0.021,0.0036,0.0036,0.0036,"red"],[0.0055,0.071,-0.021,0.0012,0.0023,0.0012,"red",0,"",0.0],[0.0051,0.0731,-0.021,0.0012,0.0023,0.0012,"red",0,"",0.3927],[0.0039,0.0749,-0.021,0.0012,0.0023,0.0012,"red",0,"",0.7854],[0.0021,0.0761,-0.021,0.0012,0.0023,0.0012,"red",0,"",1.1781],[0.0,0.0765,-0.021,0.0012,0.0023,0.0012,"red",0,"",1.5708],[-0.0021,0.0761,-0.021,0.0012,0.0023,0.0012,"red",0,"",1.9635],[-0.0039,0.0749,-0.021,0.0012,0.0023,0.0012,"red",0,"",2.3562],[-0.0051,0.0731,-0.021,0.0012,0.0023,0.0012,"red",0,"",2.7489],[-0.0055,0.071,-0.021,0.0012,0.0023,0.0012,"red",0,"",3.1416],[-0.0051,0.0689,-0.021,0.0012,0.0023,0.0012,"red",0,"",3.5343],[-0.0039,0.0671,-0.021,0.0012,0.0023,0.0012,"red",0,"",3.927],[-0.0021,0.0659,-0.021,0.0012,0.0023,0.0012,"red",0,"",4.3197],[-0.0,0.0655,-0.021,0.0012,0.0023,0.0012,"red",0,"",4.7124],[0.0021,0.0659,-0.021,0.0012,0.0023,0.0012,"red",0,"",5.1051],[0.0039,0.0671,-0.021,0.0012,0.0023,0.0012,"red",0,"",5.4978],[0.0051,0.0689,-0.021,0.0012,0.0023,0.0012,"red",0,"",5.8905],[0.022,0.022,-0.045,0.01,0.01,0.015,"vstl",0,"bolt",0,"cylx"],[0.02,-0.025,-0.0,0.003,0.005,0.012,"vstl",0.5]]};
   else if(skinId==='minigun'){var P=[[0,0,.0,.11,.11,.22,'mat'],[0,0,-.13,.09,.09,.04,'mat'],[0,0,.13,.1,.1,.04,'blk'],
       [0,.095,-.02,.014,.014,.17,'stl'],[0,.073,.05,.012,.034,.012,'stl'],[0,.073,-.09,.012,.034,.012,'stl'],[0,.075,.0,.026,.012,.03,'blk'],
       [-.1,-.035,.0,.07,.1,.13,'mat',0,'mag'],[-.1,.02,.0,.074,.012,.134,'stl',0,'mag'],
@@ -4012,6 +4014,7 @@ var GMESH={},GPART={};
 function cylPush(V,I,q,col){
   var rx=q[3]/2,ry=q[4]/2,hz=q[5]/2,N=16,cx=q[0],cy=q[1],cz=q[2],ra=q[7]||0,ca=Math.cos(ra),sa=Math.sin(ra),i,a;
   var put=function(x,y,z,nx,ny,nz){V.push(cx+x,cy+y*ca-z*sa,cz+y*sa+z*ca,nx,ny*ca-nz*sa,ny*sa+nz*ca,col[0],col[1],col[2]);};
+  if(q[10]==='cylx'){put=function(x,y,z,nx,ny,nz){V.push(cx+z,cy+y,cz-x,nz,ny,-nx,col[0],col[1],col[2]);};}   /* v4.1.2 左右方向的圓柱（鉚釘、拉柄、槍托轉軸） */
   var b=V.length/9;
   for(i=0;i<=N;i++){a=i/N*TAU;var c=Math.cos(a),s=Math.sin(a),l=Math.sqrt(c*c/(rx*rx)+s*s/(ry*ry))||1;put(c*rx,s*ry,-hz,c/rx/l,s/ry/l,0);put(c*rx,s*ry,hz,c/rx/l,s/ry/l,0);}
   for(i=0;i<N;i++){var k=b+i*2;I.push(k,k+2,k+1,k+1,k+2,k+3);}
@@ -4019,8 +4022,27 @@ function cylPush(V,I,q,col){
     for(i=0;i<=N;i++){a=i/N*TAU;put(Math.cos(a)*rx,Math.sin(a)*ry,z,0,0,nz);}
     for(i=0;i<N;i++){if(en)I.push(c0,c0+1+i,c0+2+i);else I.push(c0,c0+2+i,c0+1+i);}}
 }
+/* v4.1.2 擠出多邊形：q[11] 是 [z,y] 點（以零件中心為原點），厚度 q[3] 是左右方向；可凹多邊形用耳切法切三角形 */
+function extTri(P){var n=P.length,idx=[],i,area=0,out=[];for(i=0;i<n;i++){idx.push(i);var a=P[i],b=P[(i+1)%n];area+=a[0]*b[1]-b[0]*a[1];}
+  if(area<0)idx.reverse();
+  var cross=function(a,b,c){return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);},inT=function(p,a,b,c){return cross(a,b,p)>=0&&cross(b,c,p)>=0&&cross(c,a,p)>=0;};
+  var guard=0;while(idx.length>3&&guard++<500){var ok=false;for(i=0;i<idx.length;i++){var i0=idx[(i+idx.length-1)%idx.length],i1=idx[i],i2=idx[(i+1)%idx.length],A=P[i0],B=P[i1],Cc=P[i2];
+      if(cross(A,B,Cc)<=1e-9)continue;var bad=false;for(var j=0;j<idx.length;j++){var k=idx[j];if(k===i0||k===i1||k===i2)continue;if(inT(P[k],A,B,Cc)){bad=true;break;}}
+      if(bad)continue;out.push([i0,i1,i2]);idx.splice(i,1);ok=true;break;}if(!ok)break;}
+  if(idx.length===3)out.push([idx[0],idx[1],idx[2]]);return out;}
+function extPush(V,I,q,col){
+  var P=q[11]||[],n=P.length,hx=q[3]/2,cx=q[0],cy=q[1],cz=q[2],ra=q[7]||0,ca=Math.cos(ra),sa=Math.sin(ra),i;if(n<3)return;
+  var put=function(x,y,z,nx,ny,nz){V.push(cx+x,cy+y*ca-z*sa,cz+y*sa+z*ca,nx,ny*ca-nz*sa,ny*sa+nz*ca,col[0],col[1],col[2]);};
+  var T=extTri(P.map(function(p){return [-p[0],p[1]];}));   /* 換成 (前方, 上方) 判斷方向 */
+  for(var sd=0;sd<2;sd++){var x=sd?hx:-hx,b=V.length/9;for(i=0;i<n;i++)put(x,P[i][1],P[i][0],sd?1:-1,0,0);
+    T.forEach(function(t){if(sd)I.push(b+t[0],b+t[1],b+t[2]);else I.push(b+t[0],b+t[2],b+t[1]);});}
+  for(i=0;i<n;i++){var p=P[i],p2=P[(i+1)%n],dz=p2[0]-p[0],dy=p2[1]-p[1],L=Math.sqrt(dz*dz+dy*dy)||1,ny=dz/L,nz=-dy/L,b2=V.length/9;
+    put(-hx,p[1],p[0],0,ny,nz);put(hx,p[1],p[0],0,ny,nz);put(-hx,p2[1],p2[0],0,ny,nz);put(hx,p2[1],p2[0],0,ny,nz);
+    I.push(b2,b2+1,b2+3,b2,b2+3,b2+2,b2,b2+3,b2+1,b2,b2+2,b2+3);}   /* 兩面都畫，不用管點的順序 */
+}
 function rboxPush(V,I,q,col){
-  if(q[10]==='cyl'){cylPush(V,I,q,col);return;}
+  if(q[10]==='cyl'||q[10]==='cylx'){cylPush(V,I,q,col);return;}
+  if(q[10]==='ext'){extPush(V,I,q,col);return;}
   var hx=q[3]/2,hy=q[4]/2,hz=q[5]/2,h=[hx,hy,hz],r=Math.min(0.0085,0.48*Math.min(hx,hy,hz)),cx=q[0],cy=q[1],cz=q[2],ra=q[7]||0,ca=Math.cos(ra),sa=Math.sin(ra),zr=q[9]||0,zc=Math.cos(zr),zs=Math.sin(zr);
   var F=[[0,1,2,1],[0,1,2,-1],[1,2,0,1],[1,2,0,-1],[2,0,1,1],[2,0,1,-1]];
   for(var f=0;f<6;f++){var A=F[f],base=V.length/9,P1=[-h[A[1]],-h[A[1]]+r*0.29,-h[A[1]]+r,h[A[1]]-r,h[A[1]]-r*0.29,h[A[1]]],P2=[-h[A[2]],-h[A[2]]+r*0.29,-h[A[2]]+r,h[A[2]]-r,h[A[2]]-r*0.29,h[A[2]]];
@@ -4035,7 +4057,7 @@ function rboxPush(V,I,q,col){
     for(i=0;i<5;i++)for(j=0;j<5;j++){var a=base+i*6+j,b=a+1,cc=a+6,dd=cc+1;if(A[3]>0)I.push(a,cc,dd,a,dd,b);else I.push(a,b,dd,a,dd,cc);}
   }
 }
-function partMesh(q){var k=q[3]+','+q[4]+','+q[5]+','+(q[9]||0)+','+(q[10]||'');if(GPART[k])return GPART[k];var V=[],I=[];rboxPush(V,I,[0,0,0,q[3],q[4],q[5],null,0,'',q[9]||0,q[10]||''],[1,1,1]);return GPART[k]=mkMesh(V,I);}
+function partMesh(q){var k=q[3]+','+q[4]+','+q[5]+','+(q[9]||0)+','+(q[10]||'')+(q[11]?JSON.stringify(q[11]):'');if(GPART[k])return GPART[k];var V=[],I=[];rboxPush(V,I,[0,0,0,q[3],q[4],q[5],null,0,'',q[9]||0,q[10]||'',q[11]],[1,1,1]);return GPART[k]=mkMesh(V,I);}
 function gunScheme(o,w){return o.phxT>0?'phx':(w==='revolver'?'gold':(o.skin||'std'));}
 function gunMesh(w,o){
   var key=w+'|'+gunScheme(o,w),M=GMESH[key];if(M)return M;
@@ -4048,7 +4070,7 @@ function drawGun(F,o,w,A,fl){
   var M=gunMesh(w,o),q,e;
   if(M.st){bindMesh(M.st);e=gunEm(o,'dark');setEm(e);gl.uniformMatrix4fv(U.uMd,false,F);if(fl)gl.uniform3f(U.uCol,1+fl,1+fl,1+fl);else gl.uniform3f(U.uCol,1,1,1);gl.drawElements(gl.TRIANGLES,M.st.n,gl.UNSIGNED_SHORT,0);}
   for(var i=0;i<M.dyn.length;i++){q=M.dyn[i];var tg=q[8],oy=0,oz=0;
-    var ox=0,orx=0;if(A){if(tg==='mag'){oy=A.mag||0;ox=A.magX||0;orx=A.magR||0;}else if(tg==='bolt')oz=A.bolt||0;else if(tg==='pump')oz=A.pump||0;}
+    var ox=0,orx=0;if(A){if(tg==='mag'){oy=A.mag||0;ox=A.magX||0;orx=A.magR||0;oz=A.magZ||0;}else if(tg==='bolt')oz=A.bolt||0;else if(tg==='pump')oz=A.pump||0;}
     var pm=partMesh(q);bindMesh(pm);MX.set(F);
     if(tg==='spin'){var sc_=WEAP[w].spinC||[0,0];mT(MX,sc_[0],sc_[1],q[2]);mRZ(MX,o.spin||0);mT(MX,q[0]-sc_[0],q[1]-sc_[1],0);}   /* Minigun 槍管群組繞軸轉 */
     else{mT(MX,q[0]+ox,q[1]+oy,q[2]+oz);if(q[7]||orx)mRX(MX,(q[7]||0)+orx);}
@@ -4261,7 +4283,7 @@ function drawVM(p,asp){
   if(W.shell){   /* 打完或裝完上膛時拉泵 */
     if(!p.reloading&&(p.lastShot<0.75||p.rackT>0)){t=p.rackT>0?clamp((0.5-p.rackT)/0.45,0,1):clamp((p.lastShot-0.1)/0.5,0,1);cyc=Math.sin(t*PI);pumpZ=cyc*0.09;cyc*=0.4;}}
   else if(p.reloading&&!W.bow){t=clamp(1-p.reloadT/p.reloadMax,0,1);var MPr=magPart(W);
-    if(MPr&&gripOf(W).mode!=='cup'){rlAnim(t,MPr,gripOf(W));rlq=RLA.rt;magY=RLA.my;boltZ=RLA.bolt;cyc=RLA.bump;rlOn=true;bx-=rlq*0.06;by+=rlq*0.085;bz+=rlq*0.04;}   /* v3.7 新的換彈動作 */
+    if(MPr&&gripOf(W).mode!=='cup'){rlAnim(t,MPr,gripOf(W),W.rlm);rlq=RLA.rt;magY=RLA.my;boltZ=RLA.bolt;cyc=RLA.bump;rlOn=true;bx-=rlq*0.06;by+=rlq*0.085;bz+=rlq*0.04;}   /* v3.7 新的換彈動作 */
     else{rt=Math.sin(t*PI);if(t>0.15&&t<0.8)magY=-Math.sin((t-0.15)/0.65*PI)*0.24;}}
   else if(W.bolt&&p.lastShot<1.1){t=clamp((p.lastShot-0.25)/0.75,0,1);cyc=Math.sin(t*PI);boltZ=cyc*0.08;}
   else if(W.pump&&p.lastShot<0.75){t=clamp((p.lastShot-0.1)/0.5,0,1);cyc=Math.sin(t*PI);pumpZ=cyc*0.09;cyc*=0.4;}
@@ -4272,7 +4294,7 @@ function drawVM(p,asp){
     var mir=g===1,me=ak?(p.akS===(mir?1:0)):true,gx=ak?(mir?-(0.2-v.sx):0.2+v.sx):bx;   /* 不狂戰士：左右各一把，剛開火的那把後座力大 */
     mId(MB);mT(MB,gx,by,bz+(ak?0.03:0));mRX(MB,rX*(ak&&!me?0.35:1));mRY(MB,mir?-rY:rY);mRZ(MB,mir?-rZ:rZ);mS(MB,mir?-vs:vs,vs,vs);
     if(mir)gl.frontFace(gl.CW);   /* 鏡像的那把三角形方向相反 */
-    drawGun(MB,p,visW(p),{mag:magY,magX:rlOn?RLA.mx:0,magR:rlOn?RLA.mr:0,bolt:boltZ,pump:pumpZ},0);
+    drawGun(MB,p,visW(p),{mag:magY,magX:rlOn?RLA.mx:0,magR:rlOn?RLA.mr:0,magZ:rlOn?RLA.mz:0,bolt:boltZ,pump:pumpZ},0);
     if(SG.dot&&!ak){setEm(1);MC.set(MB);mT(MC,SG.dot[0],SG.dot[1],SG.dot[2]);mS(MC,0.0045,0.0045,0.002);cube3(MC,1,.15,.15);setEm(0);}
     bindMesh(MRnd);
     if(W.bow){   /* 弓：右手捏著弦往後拉，左手握弓身 */
@@ -4307,8 +4329,11 @@ function drawVM(p,asp){
 var RLA={rt:0,my:0,mx:0,mr:0,bolt:0,bump:0,h:[0,0,0,0]};
 function magPart(W){if(W._mp!==undefined)return W._mp;var P=W.parts||[];W._mp=null;for(var i=0;i<P.length;i++)if(P[i][8]==='mag'){W._mp=P[i];break;}return W._mp;}
 function sm_(u){u=clamp(u,0,1);return u*u*(3-2*u);}
-function rlAnim(t,MP,gp){
-  var R=RLA,mx=MP[0],my=MP[1],mz=MP[2],mh=MP[4],mw=MP[3]/2,u,hx,hy,hz,hw=mw;
+var RLM={tilt:0};
+function rlAnim(t,MP,gp,MG_){
+  var R=RLA;R.mz=0;
+  if(MG_&&MG_.tilt!=null){rlStraight(t,MP,gp,MG_);return;}
+  var mx=MP[0],my=MP[1],mz=MP[2],mh=MP[4],mw=MP[3]/2,u,hx,hy,hz,hw=mw;
   R.rt=t<0.12?sm_(t/0.12):(t>0.88?1-sm_((t-0.88)/0.12):1);R.mx=0;R.mr=0;R.bolt=0;R.bump=0;
   var well=[mx,my-mh/2,mz],belt=[mx-0.12,my-0.55,mz+0.1],grip=[gp.lx,gp.bot,gp.lz];
   if(t<0.12){R.my=0;u=sm_(t/0.12);hx=lerp(grip[0],well[0],u);hy=lerp(grip[1],well[1],u);hz=lerp(grip[2],well[2],u);hw=lerp(gp.hw,mw,u);}
@@ -4322,6 +4347,24 @@ function rlAnim(t,MP,gp){
     var u3=(t-0.76)/0.12;if(u3>0&&u3<1){R.bolt=Math.sin(u3*PI)*0.07;if(u3>0.55)R.bump=Math.sin((u3-0.55)/0.45*PI)*0.25;}}   /* 拉一下拉機柄 */
   else{R.my=0;hx=grip[0];hy=grip[1];hz=grip[2];hw=gp.hw;}
   if(t>=0.9||t<0.015){R.h=null;}else{R.h=[hx,hy,hz,hw];}
+}
+/* v4.1.2 直插式彈匣（Vector）照真槍：左手到彈匣 → 按卡榫、彈匣沿著自己的前傾角直直往下抽出 → 拿新彈匣從下面沿同一條線推進去、拍一下底板
+   → 左手到拉柄往後拉、放開上膛 → 回到前方導軌。彈匣不會甩動或歪掉 */
+function rlStraight(t,MP,gp,MG_){
+  var tilt=MG_.tilt,BHp=MG_.bh,R=RLA,c=Math.cos(tilt),s=Math.sin(tilt),mx=MP[0],my=MP[1],mz=MP[2],mh=MP[4],mw=MP[3]/2,u,d=0,hx,hy,hz,hw=mw;
+  R.rt=t<0.12?sm_(t/0.12):(t>0.88?1-sm_((t-0.88)/0.12):1);R.mx=0;R.mr=0;R.bolt=0;R.bump=0;
+  var bot=function(dd){return [mx,my-(mh/2+dd)*c,mz-(mh/2+dd)*s];},grip=[gp.lx,gp.bot,gp.lz],P0=bot(0),B;
+  if(t<0.12){u=sm_(t/0.12);B=P0;hx=lerp(grip[0],B[0],u);hy=lerp(grip[1],B[1],u);hz=lerp(grip[2],B[2],u);hw=lerp(gp.hw,mw,u);}
+  else if(t<0.36){u=sm_((t-0.12)/0.24);d=0.5*u;B=bot(d);hx=B[0];hy=B[1];hz=B[2];}          /* 抽出舊彈匣 */
+  else if(t<0.46){d=0.5;B=bot(d);u=sm_((t-0.36)/0.1);hx=B[0]-0.03*Math.sin(u*PI);hy=B[1]-0.04*Math.sin(u*PI);hz=B[2];}   /* 丟掉、換新的 */
+  else if(t<0.66){u=sm_((t-0.46)/0.2);d=0.5*(1-u);B=bot(d);hx=B[0];hy=B[1];hz=B[2];}      /* 新彈匣沿同一條線推進去 */
+  else if(t<0.7){d=0;B=bot(0);u=(t-0.66)/0.04;R.bump=Math.sin(u*PI)*0.5;hx=B[0];hy=B[1]-0.01*Math.sin(u*PI);hz=B[2];}   /* 拍底板 */
+  else if(t<0.9){var BH=BHp||[gp.lx,gp.bot+0.07,gp.lz+0.05];u=sm_((t-0.7)/0.08);var u3=(t-0.78)/0.1;
+    hx=lerp(P0[0],BH[0],u);hy=lerp(P0[1],BH[1],u);hz=lerp(P0[2],BH[2],u);hw=lerp(mw,0.02,u);
+    if(u3>0){var pull=u3<0.5?sm_(u3/0.5):1-sm_((u3-0.5)/0.5);R.bolt=pull*0.07;hz+=pull*0.07;if(u3>0.5)R.bump=Math.sin((u3-0.5)/0.5*PI)*0.25;}}   /* 拉柄往後拉、放開 */
+  else{u=sm_((t-0.9)/0.1);var BH2=BHp||[gp.lx,gp.bot,gp.lz];hx=lerp(BH2[0],grip[0],u);hy=lerp(BH2[1],grip[1],u);hz=lerp(BH2[2],grip[2],u);hw=gp.hw;}
+  R.my=-d*c;R.mz=-d*s;
+  if(t>=0.97||t<0.015)R.h=null;else R.h=[hx,hy,hz,hw];
 }
 /* v3.4 霰彈槍裝填：每一顆的循環 = 左手去拿子彈 → 移到槍身下面的裝填口 → 往上往前推進去 */
 var SHQ=[0,0,0,0];SHQ.vis=false;SHQ.sx=0;SHQ.sy=0;SHQ.sz=0;
@@ -5598,7 +5641,9 @@ function shopIcon(wk){
     g.save();g.translate(ox-q[2]*s,oy-q[1]*s);g.rotate(q[7]||0);
     g.fillStyle='rgb('+Math.min(255,c[0]*255*(em?1.2:sh)|0)+','+Math.min(255,c[1]*255*(em?1.2:sh)|0)+','+Math.min(255,c[2]*255*(em?1.2:sh)|0)+')';
     var w=q[5]*s,h=q[4]*s;
-    if(q[10]==='cyl'){var gr=g.createLinearGradient(0,-h/2,0,h/2);gr.addColorStop(0,g.fillStyle);gr.addColorStop(0.5,'rgba(255,255,255,0.55)');gr.addColorStop(1,g.fillStyle);g.fillRect(-w/2,-h/2,w,h);g.globalAlpha=0.35;g.fillStyle=gr;g.fillRect(-w/2,-h/2,w,h);}
+    if(q[10]==='ext'){g.beginPath();(q[11]||[]).forEach(function(p,i){if(i)g.lineTo(-p[0]*s,-p[1]*s);else g.moveTo(-p[0]*s,-p[1]*s);});g.closePath();g.fill();}
+    else if(q[10]==='cylx'){g.beginPath();g.arc(0,0,q[4]*s/2,0,Math.PI*2);g.fill();}
+    else if(q[10]==='cyl'){var gr=g.createLinearGradient(0,-h/2,0,h/2);gr.addColorStop(0,g.fillStyle);gr.addColorStop(0.5,'rgba(255,255,255,0.55)');gr.addColorStop(1,g.fillStyle);g.fillRect(-w/2,-h/2,w,h);g.globalAlpha=0.35;g.fillStyle=gr;g.fillRect(-w/2,-h/2,w,h);}
     else g.fillRect(-w/2,-h/2,w,h);
     g.restore();});
   return SHOPC.ic[wk]=cv.toDataURL();
