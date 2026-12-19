@@ -150,6 +150,7 @@ body.touch .stat{bottom:auto;top:calc(12.5*var(--u))}
 .tagl{font-size:calc(2.2*var(--u));letter-spacing:calc(.6*var(--u));opacity:.7;margin:calc(1*var(--u)) 0 calc(2.4*var(--u))}
 .modes{display:flex;margin-bottom:calc(2.5*var(--u))}
 .no2p{display:none!important}
+#skRow{display:none!important}   /* v4.1.5 選槍畫面不再選塗裝／造型（改到商店） */
 /* v4.1.1 好友系統 */
 .fdSearch{display:flex;align-items:center;gap:calc(.8*var(--u))}.fdSearch .lgInp{flex:1;font-size:max(16px,calc(1.8*var(--u)));padding:calc(.9*var(--u)) calc(1.2*var(--u))}.fdSearch .acGb{margin:0}
 .fdRow{display:flex;align-items:center;gap:calc(.6*var(--u));padding:calc(.7*var(--u)) 0;border-bottom:1px solid #E3E4DE;font-size:calc(1.6*var(--u))}.fdRow .acGb{margin-left:0}
@@ -991,7 +992,7 @@ body{background:var(--paper-l);color:var(--ink)}
 
 <div id="menu" class="ov show"><div class="panel">
   <div class="logo"><span class="b">赤星</span><span class="o">火線</span><span class="by">By Nicken and Justin</span></div>
-  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v4.1.4</div>
+  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v4.1.5</div>
   <button class="acChip" id="acChip">登入／建立帳號</button>
   <div class="modes m3">
     <button class="mode sq k1" id="goC">經典模式<br><small>原本的 1v1 對戰</small></button>
@@ -1970,7 +1971,9 @@ function tpPt(tb,ay,cp,sp,kick,x,y,z,mir,out){var gx=(mir?-1:1)*(tb.px+x*tb.s),g
 function tpLeft(G2,HK,tb,ay,cp,sp,kick,Sy,out){var wq=[0,0,0],ldz=0;
   for(var k=0;k<12;k++){wristLeft(G2,HK,ldz,wq);tpPt(tb,ay,cp,sp,kick,wq[0],wq[1],wq[2],false,out);var dx=out[0]+0.31,dy=out[1]-Sy,dz=out[2];if(dx*dx+dy*dy+dz*dz<=0.8*0.8)break;ldz+=0.05/tb.s;}
   return ldz;}
-function gunCol(p,k){if(p.phxT>0)return GOLD;if(p.w==='revolver')return GOLDW[k]||GOLD;if(MSC[k])return MSC[k];var S=SKINS[p.skin]||SKINS.std;return S.c[k]||WCOL[k]||WCOL.dark;}
+/* v4.1.5 槍模（商店造型）的材質對到塗裝的顏色：機匣深色、金屬中間色、黑色細節、沙色／橄欖色；黃銅、彈殼、發光的瞄具不變 */
+var MSROLE={mat:'dark',vrec:'dark',vmag:'dark',grp:'blk',stl:'mid',vstl:'mid',vbar:'mid',tan:'olive',vtan:'olive',vrcs:'wood',blk:'blk',vblk:'blk'};
+function gunCol(p,k){if(p.phxT>0)return GOLD;if(p.w==='revolver')return GOLDW[k]||GOLD;if(MSC[k]){var sk_=p.skin&&p.skin!=='std'?SKINS[p.skin]:null,ro_=MSROLE[k];return sk_&&ro_&&sk_.c[ro_]?sk_.c[ro_]:MSC[k];}var S=SKINS[p.skin]||SKINS.std;return S.c[k]||WCOL[k]||WCOL.dark;}
 function gunEm(p,k){if(p.phxT>0)return 0.3;if(p.w==='revolver')return 0.18;if(k==='red')return 1;if(k==='lens')return 0.35;return k==='acc'?((SKINS[p.skin]||SKINS.std).em):0;}
 var GOLD=[1,.78,.22],GOLDT={torso:[1,.78,.22],arm:[.94,.68,.16],head:[1,.86,.42],visor:[1,.97,.78],leg:[.84,.6,.13]};
 var WKEYS=['rifle','smg','lmg','sniper','shotgun'];
@@ -4852,7 +4855,7 @@ function renderCards(){
 }
 [0,1].forEach(function(s){$('#pc'+s+' .cards').addEventListener('click',function(e){if(RM.stage==='pick'&&RM.ready[rmMe()])return;var c=e.target;while(c&&c!==this&&!(c.classList&&c.classList.contains('card')))c=c.parentNode;if(!c||c===this)return;SET['w'+s]=c.getAttribute('data-k');saveSet();if(s===0)skRender();renderCards();});});
 function showPick(two,ev){
-  $('#mapPick').classList.remove('show');skRender();$('#skRow').style.display=two?'none':'flex';$('#pickGo').textContent='開始對戰';$('#pickGo').disabled=false;$('#pickBack').textContent='返回';$('#pickNet').style.display='none';$('#pick').classList.remove('rdy');
+  $('#mapPick').classList.remove('show');skRender();$('#skRow').style.display='none';   /* v4.1.5 塗裝和造型改到商店買、在商店裝備 */$('#pickGo').textContent='開始對戰';$('#pickGo').disabled=false;$('#pickBack').textContent='返回';$('#pickNet').style.display='none';$('#pick').classList.remove('rdy');
   pickTwo=two;pickEvent=ev||false;$('#pickEv').style.display='block';$('#pickEv').textContent=modeLabel(pickEvent);$('#evMenu').classList.remove('show');$('#clMenu').classList.remove('show');$('.pickbox').classList.toggle('two',two);
   $('#pc1').style.display=two?'block':'none';$('#botRow').style.display=two?'none':'flex';
   var h0=$('#pc0 .ph');h0.textContent=two?'藍方 P1 選武器':'選擇你的武器';h0.style.color=two?'#2f6fd6':'#20213F';
@@ -4969,7 +4972,7 @@ function sha256(str){
 
 var AC={pro:null,id:null,h:null,u:null,uk:null,board:{w:null,l:null},tab:'w',cloudOK:null,busy:false,boardT:0};
 var AC_KEY='rsf_acct_v1',AC_SESS='rsf_sess_v1',AC_PEP='redstar-fireline|acct|v1|';
-var APP_VER='v4.1.4';
+var APP_VER='v4.1.5';
 /* ---------- 段位：每 300 分一個段位，每段位分 III／II／I 三級（每級 100 分），大師不分級 ---------- */
 /* ---------- 等級：每場都有經驗值（練習也有），升一級要的經驗值逐級增加 ---------- */
 function lvNeed(lv){return 150+50*lv;}
@@ -5003,7 +5006,7 @@ function dmEnsure(p){
   return p.dm;
 }
 /* ---------- 武器塗裝：隨等級解鎖 ---------- */
-function skinOK(k,lv){var S=SKINS[k];return !!S&&lv>=S.lv&&(!S.shop||rkOwn(k));}
+function skinOK(k,lv){var S=SKINS[k];return !!S&&(k==='std'||rkOwn(k));}   /* v4.1.5 紙白以外的塗裝都要在商店買 */
 function mySkin(){var lv=AC.pro?lvOf(AC.pro.xp).lv:1;return skinOK(SET.skin,lv)?SET.skin:'std';}
 function acHash(pw){var h=sha256(AC_PEP+pw);for(var i=0;i<1999;i++)h=sha256(h+'|'+pw);return h;}
 function acLoad(){try{var d=JSON.parse(localStorage.getItem(AC_KEY)||'null');if(d&&d.acc&&d.pro)return d;}catch(e){}return {acc:{},pro:{}};}
@@ -5012,7 +5015,7 @@ function acSave(d){try{localStorage.setItem(AC_KEY,JSON.stringify(d));}catch(e){
 var CREATORS={'jmzptt6hwm':'Beta','5ucrqzras8':'JC'};
 function isCre(id){return !!(id&&Object.prototype.hasOwnProperty.call(CREATORS,id));}
 function creTag(id){return isCre(id)?'<em class="cre">創作者</em>':'';}
-function acNew(name){var t=Date.now();return {n:name,gl:false,pts:0,mp:0,w:0,l:0,k:0,d:0,hs:0,sh:0,hit:0,dmg:0,st:0,bs:0,xp:0,sp:0,pf:0,cr:100,ing:0,rs:0,fw:'',dm:{d:'',m:[]},m:{c:[0,0],e:[0,0],p:[0,0],o:[0,0],r:[0,0]},mmr:1000,sz:0,ss:0,coin:300,rc:0,inv:[],eq:{t:'',pl:''},fr:{},c0:t,t:t};}
+function acNew(name){var t=Date.now();return {n:name,gl:false,pts:0,mp:0,w:0,l:0,k:0,d:0,hs:0,sh:0,hit:0,dmg:0,st:0,bs:0,xp:0,sp:0,pf:0,cr:100,ing:0,pg:0,rs:0,fw:'',dm:{d:'',m:[]},m:{c:[0,0],e:[0,0],p:[0,0],o:[0,0],r:[0,0]},mmr:1000,sz:0,ss:0,coin:300,rc:0,inv:[],eq:{t:'',pl:''},fr:{},c0:t,t:t};}
 function acFix(p){if(!p||typeof p!=='object')return null;var n=acNew(String(p.n||'玩家').slice(0,12));for(var k in n)if(k!=='m'&&typeof p[k]===typeof n[k])n[k]=p[k];if(p.m)for(var q in n.m)if(p.m[q]&&p.m[q].length===2)n.m[q]=[+p.m[q][0]||0,+p.m[q][1]||0];return rkMig(n);}
 function acRid(){var s='',c='abcdefghjkmnpqrstuvwxyz23456789';for(var i=0;i<10;i++)s+=c[(Math.random()*c.length)|0];return s;}
 function acName(){return AC.pro?AC.pro.n:'';}
@@ -5415,7 +5418,7 @@ function acRecord(){
   var dm=dmEnsure(p),fact={win:win,k:me.st.k,hs:me.st.hs,mk:mk,w:me.w0||me.w,sh:me.st.sh,hit:me.st.hit,ranked:!!G.rk&&!G.rk.warm,online:G.online},done=[];
   dm.m.forEach(function(x){var M=misOf(x[0]);if(!M||x[2])return;x[1]=Math.min(M.n,x[1]+(M.f(fact)||0));if(x[1]>=M.n){x[2]=1;done.push(M);add('任務：'+M.t,M.xp,true);}});
   var x0=p.xp,l0=lvOf(x0).lv;p.xp=x0+sum;var l1=lvOf(p.xp).lv;
-  var unlock=[];for(var lv=l0+1;lv<=l1;lv++){TITLES.forEach(function(t){if(t[0]===lv)unlock.push('稱號「'+t[1]+'」');});SKIN_KEYS.forEach(function(k){if(SKINS[k].lv===lv)unlock.push('武器塗裝「'+SKINS[k].name+'」');});}
+  var unlock=[];for(var lv=l0+1;lv<=l1;lv++){TITLES.forEach(function(t){if(t[0]===lv)unlock.push('稱號「'+t[1]+'」');});}
   p.t=Date.now();
   var d=acLoad();d.pro[AC.id]=p;if(AC.h&&!acIsG(AC.h))d.acc[AC.h]=AC.id;acSave(d);acPush();
   AC.board.l=acLocalBoard();acRender();
@@ -5558,6 +5561,7 @@ function rkTierFloor(p){return rkBase(tierIdx(p),0);}
 function rkMMRof(p){return 900+60*divIdx(p);}   /* 這個段位「應該有」的 MMR */
 /* 舊帳號換新賽季：段位從青銅 V 重新開始，舊的排位分換算成一開始的 MMR */
 function rkMig(p){
+  if(!p.pg){p.pg=1;if(!Array.isArray(p.inv))p.inv=[];var lv_=lvOf(+p.xp||0).lv;['night','mars','lava','gold'].forEach(function(k){if(lv_>=SKINS[k].lv&&p.inv.indexOf(k)<0)p.inv.push(k);});}   /* v4.1.5：以前靠等級解鎖的塗裝直接送給已經解鎖的人 */
   if(!p)return p;
   if(p.sz!==1){if((+p.pts||0)>0)p.mmr=Math.round(clamp(1000+((+p.pts||0)-300)*0.5,700,1700));p.pts=0;p.sp=0;p.rs=0;p.sz=1;}
   if(!(p.mmr>0))p.mmr=1000;if(!(p.coin>=0))p.coin=300;
@@ -5605,8 +5609,12 @@ var SHOP_PACKS=[
   */
 ];
 /* 其他商品：用排位幣買 */
+/* v4.1.5 塗裝：用金幣買（排位幣 7 折），一般槍和商店槍模都會套用 */
+var SHOP_PAINT=[
+  {id:'night',k:'skin',name:'暗夜塗裝',p:150},{id:'mars',k:'skin',name:'火星塗裝',p:250},{id:'lava',k:'skin',name:'熔岩塗裝',p:400},{id:'gold',k:'skin',name:'黃金塗裝',p:600},
+  {id:'neon',k:'skin',name:'霓虹塗裝',p:450},{id:'obs',k:'skin',name:'黑曜塗裝',p:550},{id:'nova',k:'skin',name:'幻星塗裝',p:800}
+];
 var SHOP_OTHER=[
-  {id:'neon',k:'skin',name:'霓虹塗裝',p:250},{id:'obs',k:'skin',name:'黑曜塗裝',p:400},{id:'nova',k:'skin',name:'幻星塗裝',p:800},
   {id:'t1',k:'title',name:'稱號「排位新星」',v:'排位新星',p:150},{id:'t2',k:'title',name:'稱號「團隊核心」',v:'團隊核心',p:300},{id:'t3',k:'title',name:'稱號「幻星獵人」',v:'幻星獵人',p:600},
   {id:'pl1',k:'plate',name:'赤焰名牌',v:'#D9583A',p:120},{id:'pl2',k:'plate',name:'金色名牌',v:'#C9A227',p:200},{id:'pl3',k:'plate',name:'星紫名牌',v:'#7B4FD6',p:200}
 ];
@@ -5615,6 +5623,7 @@ var SHOP=[];
 SHOP_PACKS.forEach(function(pk){
   pk.items.forEach(function(it){SHOP.push({id:it.id,k:'ms',w:it.w,m:it.m,name:it.name,p:it.p,pack:pk.id});});
   SHOP.push({id:pk.id,k:'pack',name:pk.name,p:pk.p,items:pk.items.map(function(it){return it.id;})});});
+SHOP_PAINT.forEach(function(it){var o={};for(var k in it)o[k]=it[k];SHOP.push(o);});
 SHOP_OTHER.forEach(function(it){var o={};for(var k in it)o[k]=it[k];o.rc=true;SHOP.push(o);});
 function shopItem(id){for(var i=0;i<SHOP.length;i++)if(SHOP[i].id===id)return SHOP[i];return null;}
 function rkOwn(id){return !!(AC.pro&&AC.pro.inv&&AC.pro.inv.indexOf(id)>=0);}
@@ -5634,7 +5643,7 @@ function shopIcon(wk){
   P.sort(function(a,b){return a[0]-b[0];});
   P.forEach(function(q){var c=MSC[q[6]]||WCOL[q[6]]||WCOL.dark,em=q[6]==='red'||q[6]==='lens'||q[6]==='acc';
     var sh=0.75+0.35*Math.max(0,Math.min(1,(q[0]+0.06)/0.12));
-    g.save();g.translate(ox-q[2]*s,oy-q[1]*s);g.rotate(q[7]||0);
+    g.save();g.translate(ox-q[2]*s,oy-q[1]*s);g.rotate(-(q[7]||0));   /* 畫面上 x = -z、y = -y，所以前後傾斜要反過來轉 */
     g.fillStyle='rgb('+Math.min(255,c[0]*255*(em?1.2:sh)|0)+','+Math.min(255,c[1]*255*(em?1.2:sh)|0)+','+Math.min(255,c[2]*255*(em?1.2:sh)|0)+')';
     var w=q[5]*s,h=q[4]*s;
     if(q[10]==='ext'){g.beginPath();(q[11]||[]).forEach(function(p,i){if(i)g.lineTo(-p[0]*s,-p[1]*s);else g.moveTo(-p[0]*s,-p[1]*s);});g.closePath();g.fill();}
@@ -5682,7 +5691,14 @@ function shopRender(){
         '<div class="pkBtns"><button class="pkDet" data-pk="'+pk.id+'">細賣選項</button>'+
         (pr===0?'<button class="pkBuy own" disabled>已擁有</button>':'<button class="pkBuy shAct" data-id="'+pk.id+'"'+(have<price?' disabled':'')+'>'+shopCoin(price,cur)+(part?'<small>已有部分</small>':'')+'</button>')+'</div></div>';});
     h+='</div>';
-    h+='<div class="shPk"><div class="shPkH"><span class="shPkN">塗裝・稱號・名牌</span><span class="shPkS">用排位幣買</span></div>';
+    h+='<div class="shPk"><div class="shPkH"><span class="shPkN">塗裝</span><span class="shPkS">'+(cur==='r'?'用排位幣買（7 折）':'用金幣買')+' · 一般槍和槍模都會套用</span></div>';
+    h+='<div class="shRow'+(SET.skin==='std'||!SKINS[SET.skin]?' on':'')+'"><span class="shIc"><i class="shSw" style="background:linear-gradient(135deg,#ECECE6 55%,#D9583A 56%)"></i></span><span class="shNm">紙白（預設）</span>'+((SET.skin==='std'||!SKINS[SET.skin])?shopBtn('std','已裝備','on',true):shopBtn('std','裝備','eq'))+'</div>';
+    SHOP_PAINT.forEach(function(x){var S=shopItem(x.id),own=rkOwn(x.id),on=shopOn(S),K=SKINS[x.id],c=K.c.mid,a=K.c.acc,bp=cur==='r'?shopRc(x.p):x.p;
+      var sw='background:linear-gradient(135deg,rgb('+(c[0]*255|0)+','+(c[1]*255|0)+','+(c[2]*255|0)+') 55%,rgb('+(a[0]*255|0)+','+(a[1]*255|0)+','+(a[2]*255|0)+') 56%)';
+      h+='<div class="shRow'+(on?' on':'')+'"><span class="shIc"><i class="shSw" style="'+sw+'"></i></span><span class="shNm">'+acEsc(x.name)+'</span>'+
+        (on?shopBtn(x.id,'已裝備','on'):(own?shopBtn(x.id,'裝備','eq'):shopBtn(x.id,shopCoin(bp,cur),'buy',have<bp)))+'</div>';});
+    h+='</div>';
+    h+='<div class="shPk"><div class="shPkH"><span class="shPkN">稱號・名牌</span><span class="shPkS">用排位幣買</span></div>';
     SHOP_OTHER.forEach(function(x){var S=shopItem(x.id),own=rkOwn(x.id),on=shopOn(S),sw;
       if(x.k==='skin'){var K=SKINS[x.id],c=K.c.mid,a=K.c.acc;sw='background:linear-gradient(135deg,rgb('+(c[0]*255|0)+','+(c[1]*255|0)+','+(c[2]*255|0)+') 55%,rgb('+(a[0]*255|0)+','+(a[1]*255|0)+','+(a[2]*255|0)+') 56%)';}
       else if(x.k==='plate')sw='background:'+x.v;else sw='background:#20213F';
@@ -5701,7 +5717,7 @@ function shopPay(p,g,cur){
 }
 /* 一顆按鈕：沒買 → 扣款買下（買了直接裝備）；買了 → 裝備；已裝備的槍模再按 → 取消裝備 */
 function shopAct(id){
-  var p=AC.pro,it=shopItem(id);if(!p||!it)return;
+  var p=AC.pro,it=shopItem(id);if(id==='std'&&p){SET.skin='std';saveSet();shopRender();return;}if(!p||!it)return;
   if(it.k==='pack'){var pr=shopPrice(it);if(pr<=0){toast('整組都已經擁有了');return;}var paid=shopPay(p,pr,SHOPC.cur);if(!paid)return;
     it.items.forEach(function(x){if(!rkOwn(x))p.inv.push(x);});sfx('card',true);toast('買到了：'+it.name+'組合包（扣 '+paid+'）');p.t=Date.now();acSaveMe();shopRender();return;}
   if(!rkOwn(id)){
@@ -5711,6 +5727,7 @@ function shopAct(id){
     p.inv.push(id);sfx('card',true);toast('買到了：'+it.name+'（扣 '+paid2+'）');}
   if(shopOn(it)){   /* v4.0.9：已裝備的槍模再按一次 → 取消裝備，換回原本的槍 */
     if(it.k==='ms'){var mo0=msGet();delete mo0[it.w];msSet(mo0);toast('已取消裝備：'+WEAP[it.w].name+' 換回原本的樣子');p.t=Date.now();acSaveMe();}
+    else if(it.k==='skin'){SET.skin='std';saveSet();toast('已取消塗裝，換回紙白');}
     shopRender();return;}
   if(it.k==='ms'){var mo=msGet();mo[it.w]=it.m;msSet(mo);toast('已裝備：'+WEAP[it.w].name+' — '+it.name);}
   else if(it.k==='skin'){SET.skin=id;saveSet();}
@@ -6729,7 +6746,7 @@ function rmStartPick(){
   $('.pickbox').classList.remove('two');$('#pc1').style.display='none';$('#botRow').style.display='none';
   var h0=$('#pc0 .ph');h0.textContent='選擇你的武器';h0.style.color='#20213F';
   renderCards();
-  $('#pickBack').textContent='離開房間';$('#pickNet').style.display='block';rmPickUI();skRender();$('#skRow').style.display='flex';
+  $('#pickBack').textContent='離開房間';$('#pickNet').style.display='block';rmPickUI();skRender();$('#skRow').style.display='none';
   $('#pick').classList.add('show');sfx('beep',false);
 }
 function rmPickUI(){
