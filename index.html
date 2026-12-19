@@ -1001,7 +1001,7 @@ body{background:var(--paper-l);color:var(--ink)}
 
 <div id="menu" class="ov show"><div class="panel">
   <div class="logo"><span class="b">赤星</span><span class="o">火線</span><span class="by">By Nicken and Justin</span></div>
-  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v4.2.2</div>
+  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v4.2.3</div>
   <button class="acChip" id="acChip">登入／建立帳號</button>
   <div class="modes m3">
     <button class="mode sq k1" id="goC">經典模式<br><small>原本的 1v1 對戰</small></button>
@@ -1345,6 +1345,13 @@ body{background:var(--paper-l);color:var(--ink)}
 <script>
 (function(){
 'use strict';
+/* v4.2.3 Ultra 和大屏版（v3.9）放在同一個網域 nickenvsjcc-workspace.github.io，瀏覽器的本機存檔是共用的；
+   Ultra 的存檔一律加上 u4: 開頭，跟大屏版分開，不會再互相蓋掉。
+   第一次讀不到 u4: 的存檔時，把原本（共用時期）的那份複製過來當起點，之後兩邊各存各的 */
+var LS_P='u4:';
+function lsGet(k){try{var v=localStorage.getItem(LS_P+k);if(v===null){var o=localStorage.getItem(k);if(o!==null){localStorage.setItem(LS_P+k,o);v=o;}}return v;}catch(e){return null;}}
+function lsSet(k,v){localStorage.setItem(LS_P+k,v);}
+function lsDel(k){localStorage.removeItem(LS_P+k);}
 var PI=Math.PI,TAU=PI*2;
 function clamp(v,a,b){return v<a?a:(v>b?b:v);}
 function lerp(a,b,t){return a+(b-a)*t;}
@@ -1359,10 +1366,10 @@ var TSPEED=TEST?3:1;
 
 /* ================= 設定 ================= */
 var SET={ms:'',cloud:'',cv:'0',vol:'2',mvol:'2',intro:'1',gkey:'',shake:'1',sens:'1',quality:'auto',assist:'1',fps:'0',cap:'60',rounds:'5',diff:'auto',dv:'0',skin:'std',motion:'1',map:'classic',style:'mars',w0:'rifle',w1:'rifle',bw:'rand',split:'lr'};
-try{var sv=JSON.parse(localStorage.getItem('blockduel1')||'{}');for(var sk in sv){if(SET.hasOwnProperty(sk))SET[sk]=String(sv[sk]);}}catch(e){}
+try{var sv=JSON.parse(lsGet('blockduel1')||'{}');for(var sk in sv){if(SET.hasOwnProperty(sk))SET[sk]=String(sv[sk]);}}catch(e){}
 /* v2.4：電腦難度預設改成「自動（依段位）」，只套用一次 */
-if(SET.dv!=='24'){SET.diff='auto';SET.dv='24';try{localStorage.setItem('blockduel1',JSON.stringify(SET));}catch(e){}}
-function saveSet(){try{localStorage.setItem('blockduel1',JSON.stringify(SET));}catch(e){}}
+if(SET.dv!=='24'){SET.diff='auto';SET.dv='24';try{lsSet('blockduel1',JSON.stringify(SET));}catch(e){}}
+function saveSet(){try{lsSet('blockduel1',JSON.stringify(SET));}catch(e){}}
 
 /* ================= 矩陣 ================= */
 function M4(){var m=new Float32Array(16);m[0]=m[5]=m[10]=m[15]=1;return m;}
@@ -2949,8 +2956,8 @@ function tmBuild(two,w0,w1,opts){
    獎勵 = 這段時間造成的傷害 − 受到的傷害（每 100 算 1）＋ 擊倒 1.5；被擊倒 −2；回合贏 +1、輸 −1。
    學到的 Q 表存在這台裝置（localStorage），電腦會越打越會選打法。探索率依段位：段位越高越少亂試。 */
 var QL={Q:null,dirty:false},QL_A=['rush','flank','hold','roam'];
-function qlLoad(){if(QL.Q)return;try{QL.Q=JSON.parse(localStorage.getItem('rsf_ql1')||'{}')||{};}catch(e){QL.Q={};}if(typeof QL.Q!=='object')QL.Q={};}
-function qlSave(){if(!QL.dirty)return;QL.dirty=false;try{localStorage.setItem('rsf_ql1',JSON.stringify(QL.Q));}catch(e){}}
+function qlLoad(){if(QL.Q)return;try{QL.Q=JSON.parse(lsGet('rsf_ql1')||'{}')||{};}catch(e){QL.Q={};}if(typeof QL.Q!=='object')QL.Q={};}
+function qlSave(){if(!QL.dirty)return;QL.dirty=false;try{lsSet('rsf_ql1',JSON.stringify(QL.Q));}catch(e){}}
 function qlRow(s){qlLoad();var r=QL.Q[s];if(!r||r.length!==4){r=QL.Q[s]=[0,0,0,0];}return r;}
 function qlState(p){
   var W=WEAP[p.w]||WEAP.rifle,hpR=p.hp/Math.max(1,p.maxHP),h=hpR<0.35?0:(hpR<0.7?1:2),w=(W.scope||W.bow)?0:((W.pel>1||p.w==='smg')?1:2);
@@ -3399,8 +3406,8 @@ function pollPads(){
    標準手把（Xbox、PS4/PS5、Switch Pro、多數藍牙手把）瀏覽器會自動對好按鍵，直接用。
    非標準手把（例如 DragonRise 晶片的 USB 手把，按鍵是 Y/B/A/X、L1/L2/R1/R2、SELECT/START）先用常見排法自動猜；
    按鍵不對的話，到「設定 → 操作 → 手把按鍵」照畫面一步一步按一次，就會記住這支手把的按鍵（存在這台裝置）。 */
-var PADK='rsf_pad_v1',PADCFG={};try{PADCFG=JSON.parse(localStorage.getItem(PADK)||'{}')||{};}catch(e){PADCFG={};}
-function padSave(){try{localStorage.setItem(PADK,JSON.stringify(PADCFG));}catch(e){}}
+var PADK='rsf_pad_v1',PADCFG={};try{PADCFG=JSON.parse(lsGet(PADK)||'{}')||{};}catch(e){PADCFG={};}
+function padSave(){try{lsSet(PADK,JSON.stringify(PADCFG));}catch(e){}}
 function padStd(){return {k:'std',lx:[0,1],ly:[1,1],rx:[2,1],ry:[3,1],dp:'std',b:{fire:[{t:'b',i:7},{t:'b',i:5}],scope:[{t:'b',i:6},{t:'b',i:4}],jump:[{t:'b',i:0}],reload:[{t:'b',i:2}],swap:[{t:'b',i:3}],pause:[{t:'b',i:9}],back:[{t:'b',i:1}],crouch:[{t:'b',i:1},{t:'b',i:11}]}};}
 /* PS2 樣式 USB 手把常見排法：0 Y、1 B、2 A、3 X、4 L1、5 R1、6 L2、7 R2、8 SELECT、9 START；右搖桿在第 2、5 軸（只有 4 軸時是 2、3）；十字鍵常是第 9 軸 */
 function padGen(gp){var n=gp.axes.length;return {k:'gen',lx:[0,1],ly:[1,1],rx:[2,1],ry:[n>=6?5:3,1],dp:'auto',b:{fire:[{t:'b',i:7},{t:'b',i:5}],scope:[{t:'b',i:6},{t:'b',i:4}],jump:[{t:'b',i:2}],reload:[{t:'b',i:3}],swap:[{t:'b',i:0}],pause:[{t:'b',i:9}],back:[{t:'b',i:1}],crouch:[{t:'b',i:1},{t:'b',i:11}]}};}
@@ -3496,13 +3503,13 @@ var PADSEEN={};
 setInterval(function(){if(!navigator.getGamepads||(G.state==='play'&&!G.paused))return;var L=padList();
   for(var i=0;i<L.length;i++){var k=L[i].index+'|'+L[i].id;if(!PADSEEN[k]){PADSEEN[k]=1;padConn(L[i]);}}},1000);
 /* 第一次接上非標準手把時問要不要設定按鍵 */
-var PADASK={};try{PADASK=JSON.parse(localStorage.getItem('rsf_pad_ask')||'{}')||{};}catch(e){}
+var PADASK={};try{PADASK=JSON.parse(lsGet('rsf_pad_ask')||'{}')||{};}catch(e){}
 window.addEventListener('gamepadconnected',function(e){var gp=e.gamepad;if(!gp)return;var k=gp.index+'|'+gp.id;if(PADSEEN[k])return;PADSEEN[k]=1;padConn(gp);});
 function padConn(gp){
   padStatUI();toast('偵測到手把：'+padName(gp));
   if(gp.mapping==='standard'||PADCFG[gp.id]||PADASK[gp.id]||TEST)return;
   var ask=function(){if(G.state!=='menu'||PC||$('#cfOv').classList.contains('show')||$('#login').classList.contains('show')){setTimeout(ask,1500);return;}
-    PADASK[gp.id]=1;try{localStorage.setItem('rsf_pad_ask',JSON.stringify(PADASK));}catch(e){}
+    PADASK[gp.id]=1;try{lsSet('rsf_pad_ask',JSON.stringify(PADASK));}catch(e){}
     cfOpen({t:'偵測到新手把',m:'「<b>'+acEsc(padName(gp))+'</b>」的按鍵位置和一般手把不一樣。要現在設定按鍵嗎？大約 20 秒，照畫面按一次就好。<br>之後也可以在「設定 → 操作 → 手把按鍵」重新設定。',yes:'設定按鍵',no:'先不用',go:function(){cfClose();padOpen();}});};
   setTimeout(ask,600);
 }
@@ -4697,13 +4704,13 @@ var KB_DEF={
   p1:{fw:['KeyW'],bk:['KeyS'],lf:[],rt:[],tl:['KeyA'],tr:['KeyD'],fire:['Space'],jump:['ShiftLeft'],reload:['KeyR'],scope:['KeyE'],swap:['KeyQ'],crouch:['KeyC']},
   p2:{fw:['ArrowUp'],bk:['ArrowDown'],lf:[],rt:[],tl:['ArrowLeft'],tr:['ArrowRight'],fire:['Enter','NumpadEnter'],jump:['ShiftRight'],reload:['Comma'],scope:['Period','Numpad0'],swap:['Slash'],crouch:['Semicolon']}};
 var KB_RES=['Escape','KeyP'];
-function kbLoad(){var o={},sv=null;try{sv=JSON.parse(localStorage.getItem('rsf_kb')||'null');}catch(e){}
+function kbLoad(){var o={},sv=null;try{sv=JSON.parse(lsGet('rsf_kb')||'null');}catch(e){}
   for(var st in KB_DEF){o[st]={};for(var a in KB_DEF[st]){var v=sv&&sv[st]&&sv[st][a];o[st][a]=(Array.isArray(v)&&v.every(function(x){return typeof x==='string'&&KB_RES.indexOf(x)<0;}))?v.slice(0,3):KB_DEF[st][a].slice();}}
   /* 舊的設定沒有「蹲下」：預設鍵如果已經被別的動作用掉，就先不設定 */
   [['s'],['p1','p2']].forEach(function(grp){grp.forEach(function(st){if(sv&&!(sv[st]&&sv[st].crouch))o[st].crouch=o[st].crouch.filter(function(c){return !grp.some(function(g){return Object.keys(o[g]).some(function(a){return (g!==st||a!=='crouch')&&o[g][a].indexOf(c)>=0;});});});});});
   return o;}
 var KB=kbLoad();
-function kbSave(){try{localStorage.setItem('rsf_kb',JSON.stringify(KB));}catch(e){}}
+function kbSave(){try{lsSet('rsf_kb',JSON.stringify(KB));}catch(e){}}
 function kh(st,a){var v=KB[st][a];for(var i=0;i<v.length;i++)if(KEYS[v[i]])return true;return false;}
 function kis(c,st,a){return KB[st][a].indexOf(c)>=0;}
 function kbCodes(st){var r=[];for(var a in KB[st])r=r.concat(KB[st][a]);return r;}
@@ -5073,7 +5080,7 @@ function sha256(str){
 
 var AC={pro:null,id:null,h:null,u:null,uk:null,board:{w:null,l:null},tab:'w',cloudOK:null,busy:false,boardT:0};
 var AC_KEY='rsf_acct_v1',AC_SESS='rsf_sess_v1',AC_PEP='redstar-fireline|acct|v1|';
-var APP_VER='v4.2.2';
+var APP_VER='v4.2.3';
 /* ---------- 段位：每 300 分一個段位，每段位分 III／II／I 三級（每級 100 分），大師不分級 ---------- */
 /* ---------- 等級：每場都有經驗值（練習也有），升一級要的經驗值逐級增加 ---------- */
 function lvNeed(lv){return 150+50*lv;}
@@ -5110,8 +5117,8 @@ function dmEnsure(p){
 function skinOK(k,lv){var S=SKINS[k];return !!S&&(k==='std'||rkOwn(k));}   /* v4.1.5 紙白以外的塗裝都要在商店買 */
 function mySkin(){var lv=AC.pro?lvOf(AC.pro.xp).lv:1;return skinOK(SET.skin,lv)?SET.skin:'std';}
 function acHash(pw){var h=sha256(AC_PEP+pw);for(var i=0;i<1999;i++)h=sha256(h+'|'+pw);return h;}
-function acLoad(){try{var d=JSON.parse(localStorage.getItem(AC_KEY)||'null');if(d&&d.acc&&d.pro)return d;}catch(e){}return {acc:{},pro:{}};}
-function acSave(d){try{localStorage.setItem(AC_KEY,JSON.stringify(d));}catch(e){}}
+function acLoad(){try{var d=JSON.parse(lsGet(AC_KEY)||'null');if(d&&d.acc&&d.pro)return d;}catch(e){}return {acc:{},pro:{}};}
+function acSave(d){try{lsSet(AC_KEY,JSON.stringify(d));}catch(e){}}
 /* v3.8 創作者帳號：用帳號編號認（暱稱可以跟別人重複，所以不能用名字認）。名字後面加一個紅色的「創作者」 */
 var CREATORS={'jmzptt6hwm':'Beta','5ucrqzras8':'JC'};
 function isCre(id){return !!(id&&Object.prototype.hasOwnProperty.call(CREATORS,id));}
@@ -5123,7 +5130,21 @@ function acName(){return AC.pro?AC.pro.n:'';}
 function acEsc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 /* ---------- 世界排位伺服器（選填） ---------- */
 function acCloud(){var u=String(SET.cloud||CLOUD_DB||'').trim().replace(/\/+$/,'');return /^https:\/\/[\w.\-]+\.(firebaseio\.com|firebasedatabase\.app)$/.test(u)?u:'';}
+/* v4.2.3 世界伺服器：帳號登記（acc、gid）跟大屏版共用，所以同一組帳號密碼兩邊都能登入；
+   但戰績、金幣、造型、排位這些帳號資料，Ultra 改存在 rsf1/pro4，不會再被大屏版蓋掉（大屏版照舊用 rsf1/pro）。
+   - 讀某個帳號：pro4 還沒有（還沒在 Ultra 玩過）→ 先讀 pro 的舊資料當起點，之後只寫 pro4
+   - 排行榜、找好友：pro4 和 pro 合在一起看，同一個帳號以 pro4 為準
+   - 資料庫規則還沒加 pro4（被拒絕）→ 先照舊用 pro，遊戲不會壞 */
+var P4={on:true};
 function acFetch(path,opt){
+  if(!/^pro(?=[\/.])/.test(path)||!P4.on)return acFetch0(path,opt);
+  var p4=path.replace(/^pro/,'pro4'),get=!opt||!opt.method||opt.method==='GET';
+  var deny=function(e){if(e===401||e===403){P4.on=false;return acFetch0(path,opt);}throw e;};
+  if(get&&/^pro\.json/.test(path))return Promise.all([acFetch0(p4,opt),acFetch0(path,{}).then(null,function(){return null;})]).then(function(r){
+    var a=r[0],b=r[1];if(!b||typeof b!=='object')return a;if(!a||typeof a!=='object')return b;var o={},k;for(k in b)o[k]=b[k];for(k in a)o[k]=a[k];return o;},deny);
+  return acFetch0(p4,opt).then(function(v){if(get&&v==null&&path.indexOf('?')<0)return acFetch0(path,{});return v;},deny);
+}
+function acFetch0(path,opt){
   var u=acCloud();if(!u||!window.fetch)return Promise.reject('nocloud');
   opt=opt||{};var ctl=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ctl)ctl.abort();},7000);
   if(ctl)opt.signal=ctl.signal;
@@ -5149,7 +5170,7 @@ function lgBusy(b){AC.busy=b;$('#lgGo').disabled=b;$('#lgMake').disabled=b;$('#u
 function acDone(h,id,pro,keep,d,un){
   d=d||acLoad();if(acIsG(h)){d.gl=d.gl||{};d.gl[id]=1;}else d.acc[h]=id;d.pro[id]=pro;if(un&&un.u){d.un=d.un||{};d.un[id]=un;}acSave(d);
   AC.h=h;AC.id=id;AC.pro=pro;AC.board={w:null,l:null};acUnSet(d,id);giftCheck();
-  try{if(keep)localStorage.setItem(AC_SESS,h);else localStorage.removeItem(AC_SESS);}catch(e){}
+  try{if(keep)lsSet(AC_SESS,h);else lsDel(AC_SESS);}catch(e){}
   lgBusy(false);lgHide();sfx('card',true);acRender();acBoards();
 }
 /* ---------- v4.0 登入：帳號＋密碼 ----------
@@ -5301,7 +5322,7 @@ function pwGo(){
     var uk=m==='set'?acUK(u):AC.uk,k0=m==='chg'?acLK(u,old):null,k1=acLK(u,n1);
     var fin=function(){
       if(AC.id!==id)return;var d=acLoad();if(k0&&d.acc[k0]===id)delete d.acc[k0];d.acc[k1]=id;d.un=d.un||{};d.un[id]={u:u,uk:uk||acUK(u)};acSave(d);acUnSet(d,id);
-      if(!acIsG(AC.h)){AC.h=k1;try{if(localStorage.getItem(AC_SESS))localStorage.setItem(AC_SESS,k1);}catch(e){}}
+      if(!acIsG(AC.h)){AC.h=k1;try{if(lsGet(AC_SESS))lsSet(AC_SESS,k1);}catch(e){}}
       if(AC.g&&Date.now()-AC.g.at<45*60000)acPut(gPath(AC.g.uid,AC.g.tok),{i:id,h:k1,u:AC.uk||'',n:AC.u||''}).then(null,function(){});
       busy(false);pwClose();pwRender();pwMsg(m==='set'?'設定好了：以後也能用帳號「'+u+'」＋密碼登入':'密碼已更改，下次請用新密碼登入',true);
     };
@@ -5340,12 +5361,12 @@ function acNetUI(){
   var c=$('#cvNet');if(c){c.className='cvNet '+st;c.textContent='LINK '+({ok:'OK',bad:'LOST',ing:'…',off:'—'}[st])+' · '+t;}
 }
 function showKnMenu(t){var n=$('#acNote');if(n){n.textContent=t;n.style.display='block';}}
-function acLogout(){fdReset();AC.pro=null;AC.id=null;AC.h=null;AC.u=null;AC.uk=null;AC.g=null;pwClose();gOut();try{localStorage.removeItem(AC_SESS);}catch(e){}acRender();lgShow();}
+function acLogout(){fdReset();AC.pro=null;AC.id=null;AC.h=null;AC.u=null;AC.uk=null;AC.g=null;pwClose();gOut();try{lsDel(AC_SESS);}catch(e){}acRender();lgShow();}
 function acRestore(){
-  var h=null;try{h=localStorage.getItem(AC_SESS);}catch(e){}
+  var h=null;try{h=lsGet(AC_SESS);}catch(e){}
   if(!h)return false;var d=acLoad(),id=acIsG(h)?h.slice(2):d.acc[h];if(!id||!d.pro[id])return false;
   AC.h=h;AC.id=id;AC.pro=acFix(d.pro[id]);acUnSet(d,id);
-  var kick=function(msg){AC.pro=null;AC.id=null;AC.h=null;AC.u=null;AC.uk=null;try{localStorage.removeItem(AC_SESS);}catch(e){}acRender();lgShow();lgErr(msg);};
+  var kick=function(msg){AC.pro=null;AC.id=null;AC.h=null;AC.u=null;AC.uk=null;try{lsDel(AC_SESS);}catch(e){}acRender();lgShow();lgErr(msg);};
   if(acCloud())acFetch('pro/'+id+'.json').then(function(cp){
     if(AC.id!==id)return;
     if(acDead(cp)){acGone(id,'這個帳號已經在別的裝置註銷了。');return;}
@@ -5371,7 +5392,7 @@ function acDead(raw){return !!(raw&&typeof raw==='object'&&raw.del);}
 function acWipe(id){
   var d=acLoad();for(var h in d.acc)if(d.acc[h]===id)delete d.acc[h];delete d.pro[id];if(d.gm)delete d.gm[id];if(d.gl)delete d.gl[id];acSave(d);
   if(d.un)delete d.un[id];acSave(d);
-  if(AC.id===id){AC.pro=null;AC.id=null;AC.h=null;AC.u=null;AC.uk=null;AC.g=null;try{localStorage.removeItem(AC_SESS);}catch(e){}}
+  if(AC.id===id){AC.pro=null;AC.id=null;AC.h=null;AC.u=null;AC.uk=null;AC.g=null;try{lsDel(AC_SESS);}catch(e){}}
 }
 function acGone(id,msg){acWipe(id);AC.board={w:null,l:null};acRender();acBoards();lgShow();lgErr(msg||'這個帳號已經註銷了。');}
 /* 確認框 */
@@ -5683,13 +5704,13 @@ function acSaveMe(){if(!AC.pro)return;var d=acLoad();d.pro[AC.id]=AC.pro;acSave(
 function myTitle(lv){var t=AC.pro&&AC.pro.eq&&AC.pro.eq.t;return t||titleOf(lv);}
 /* ---------- 獎池：存在世界伺服器 pro/~pool（排行榜會略過它）；連不上時先記在這台裝置 ---------- */
 var RKP={v:null};
-function rkPoolLocal(){var v=0;try{v=+localStorage.getItem('rsf_pool')||0;}catch(e){}return v;}
+function rkPoolLocal(){var v=0;try{v=+lsGet('rsf_pool')||0;}catch(e){}return v;}
 function rkPoolGet(){
   if(!acCloud())return Promise.resolve(RKP.v=rkPoolLocal());
   return acFetch('pro/~pool.json').then(function(o){RKP.v=(o&&typeof o==='object')?(+o.pool||0):0;return RKP.v;},function(){return RKP.v=rkPoolLocal();});
 }
 function rkPoolAdd(n){
-  try{localStorage.setItem('rsf_pool',String(rkPoolLocal()+n));}catch(e){}
+  try{lsSet('rsf_pool',String(rkPoolLocal()+n));}catch(e){}
   if(RKP.v!=null)RKP.v+=n;
   if(!acCloud())return;
   acFetch('pro/~pool.json').then(function(o){var v=((o&&typeof o==='object')?(+o.pool||0):0)+n;RKP.v=v;return acPut('pro/~pool.json',{n:'獎池',pts:-1,pool:v,t:Date.now()});}).then(null,function(){});
@@ -6534,7 +6555,7 @@ window.addEventListener('appinstalled',function(){PWA.evt=null;pwaUI();toast('�
 if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))){
   window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(r){try{r.update();}catch(e){}},function(){});});
 }
-(function(){var v=APP_VER,old=null;try{old=localStorage.getItem('rsf_ver');localStorage.setItem('rsf_ver',v);}catch(e){}
+(function(){var v=APP_VER,old=null;try{old=lsGet('rsf_ver');lsSet('rsf_ver',v);}catch(e){}
   if(old&&old!==v)setTimeout(function(){toast('已更新到 '+v);},900);})();
 
 $('#lgGo').addEventListener('click',acLogin);
@@ -6567,12 +6588,12 @@ $('#kbBtn').addEventListener('click',kbOpen);
 /* ---------- v3.8 觸控按鈕位置：存每個按鈕的中心點（佔 HUD 寬高的比例）和大小倍率 ----------
    單人是全螢幕；雙人分割時一樣的比例套在各自那一半（上下對坐時跟著轉 180 度） */
 var TLAY_K='rsf_tlay',TLAY={},TLAYM={joy:'jh',fire:'bf',jump:'bj',reload:'br',zoom:'bz',swap:'bw',crouch:'bc'};
-try{TLAY=JSON.parse(localStorage.getItem(TLAY_K)||'{}')||{};}catch(e){TLAY={};}
+try{TLAY=JSON.parse(lsGet(TLAY_K)||'{}')||{};}catch(e){TLAY={};}
 function tlayStyle(el,q){
   if(q){el.style.left=(q.x*100).toFixed(2)+'%';el.style.top=(q.y*100).toFixed(2)+'%';el.style.right='auto';el.style.bottom='auto';el.style.transform='translate(-50%,-50%) scale('+(q.s||1)+')';}
   else{el.style.left=el.style.top=el.style.right=el.style.bottom=el.style.transform='';}}
 function tlayApply(){if(!TLAYM||!HUD)return;for(var s=0;s<2;s++){var H_=HUD[s];if(!H_)continue;for(var k in TLAYM){var el=H_[TLAYM[k]];if(el)tlayStyle(el,TLAY[k]);}}rectsDirty=true;}
-function tlaySave(){try{localStorage.setItem(TLAY_K,JSON.stringify(TLAY));}catch(e){}}
+function tlaySave(){try{lsSet(TLAY_K,JSON.stringify(TLAY));}catch(e){}}
 var TLE={sel:null,drag:null};
 function tlayEls(){return [].slice.call(document.querySelectorAll('#tlayHud [data-k]'));}
 function tlayRender(){tlayEls().forEach(function(el){var k=el.getAttribute('data-k');tlayStyle(el,TLAY[k]);el.classList.toggle('sel',TLE.sel===k);});
@@ -6628,7 +6649,8 @@ $('#skRow').addEventListener('click',function(e){var b=e.target.closest?e.target
    只有按「開房」或「加入」才會連網，單人、雙人同機完全不連線。 */
 var NET={on:false,host:false,cl:false,applying:false,buf:[],off:null,sendT:0,gT:0,tp:0,rtp:-1,cfg:null,remW:'rifle',myW:'rifle',mode:'classic',phx:0,rqT:0,pRx:0,stallW:false};
 var RM={ex:[],pl:[],g4:false,role:null,stage:'idle',code:'',peer:null,cp:null,conn:null,mode:'classic',cfg:null,ready:[false,false],w:['rifle','rifle'],sid:0,lastRx:0,kaT:0,pickT:0,uiT:0,note:'',err:'',retry:false,tries:0};
-var NET_VER='rsf30',RM_PFX='redstarfl22-',NET_DELAY=110,PICK_TIME=20,MM_NAME={classic:'經典模式',event:'應變措施'};
+var NET_VER='rsf30',RM_PFX='redstarflu4-',NET_DELAY=110,   /* v4.2.3 房間代碼前綴改成 redstarflu4-：Ultra 的開房、排位配對跟大屏版（redstarfl22-）分開，不會配到另一個版本 */
+ PICK_TIME=20,MM_NAME={classic:'經典模式',event:'應變措施'};
 function r2(v){return Math.round(v*100)/100;}
 function r3(v){return Math.round(v*1000)/1000;}
 function isLoc(p){return !p.bot&&!p.remote;}
