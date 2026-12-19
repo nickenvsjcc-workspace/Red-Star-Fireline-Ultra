@@ -149,7 +149,19 @@ body.touch .stat{bottom:auto;top:calc(12.5*var(--u))}
 .logo .b{color:#ff5a36}.logo .o{color:#ffb328}
 .tagl{font-size:calc(2.2*var(--u));letter-spacing:calc(.6*var(--u));opacity:.7;margin:calc(1*var(--u)) 0 calc(2.4*var(--u))}
 .modes{display:flex;margin-bottom:calc(2.5*var(--u))}
-.no2p{display:none!important}   /* v4.0.8：雙人同機整個拿掉 */
+.no2p{display:none!important}
+/* v4.1.1 好友系統 */
+.fdSearch{display:flex;align-items:center;gap:calc(.8*var(--u))}.fdSearch .lgInp{flex:1;font-size:max(16px,calc(1.8*var(--u)));padding:calc(.9*var(--u)) calc(1.2*var(--u))}.fdSearch .acGb{margin:0}
+.fdRow{display:flex;align-items:center;gap:calc(.6*var(--u));padding:calc(.7*var(--u)) 0;border-bottom:1px solid #E3E4DE;font-size:calc(1.6*var(--u))}.fdRow .acGb{margin-left:0}
+.fdN{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fdDot{width:calc(1*var(--u));height:calc(1*var(--u));border-radius:50%;background:#B9BAB2;flex:none}.fdDot.on{background:#3CB371}
+.acGb.pri{background:#F97657;border-color:transparent;color:#20213F;font-weight:700}.acGb.dis{opacity:.45;cursor:default}
+.fdT{font-size:calc(1.4*var(--u));font-weight:700;color:#5D5E73;margin:calc(1.4*var(--u)) 0 calc(.3*var(--u))}
+.fdE{font-size:calc(1.4*var(--u));color:#8A8B99;padding:calc(.6*var(--u)) 0}
+#ptBox{margin:0 0 calc(1.2*var(--u));text-align:left}.ptMem{display:flex;flex-wrap:wrap;gap:calc(.6*var(--u));margin:calc(.4*var(--u)) 0}.ptMem span{background:#20213F;color:#fff;border-radius:980px;padding:calc(.4*var(--u)) calc(1.2*var(--u));font-size:calc(1.4*var(--u))}
+#fdPop{position:fixed;z-index:9500;left:50%;top:calc(9*var(--u));transform:translate(-50%,-30%);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s;background:#20213F;color:#fff;border-radius:calc(1.4*var(--u));padding:calc(1.6*var(--u)) calc(2.2*var(--u));box-shadow:0 8px 30px rgba(0,0,0,.35);font-size:calc(1.8*var(--u));text-align:center;max-width:80vw}
+#fdPop.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.fdPopB{display:flex;gap:calc(1*var(--u));justify-content:center;margin-top:calc(1.2*var(--u))}.fdPopB button{font-family:inherit;font-size:calc(1.7*var(--u));border:0;border-radius:980px;padding:calc(.7*var(--u)) calc(2.6*var(--u));cursor:pointer;background:#F97657;color:#20213F;font-weight:700}.fdPopB button+button{background:#fff3;color:#fff}   /* v4.0.8：雙人同機整個拿掉 */
 button{font-family:inherit;cursor:pointer}
 .mode{flex:1;margin-right:calc(2*var(--u));padding:calc(2.6*var(--u)) calc(1*var(--u));border-radius:calc(1.6*var(--u));border:none;color:#fff;font-size:calc(3.6*var(--u));font-weight:900;line-height:1.25}
 .mode:last-child{margin-right:0}
@@ -977,7 +989,7 @@ body{background:var(--paper-l);color:var(--ink)}
 
 <div id="menu" class="ov show"><div class="panel">
   <div class="logo"><span class="b">赤星</span><span class="o">火線</span><span class="by">By Nicken and Justin</span></div>
-  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v4.1.0</div>
+  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v4.1.1</div>
   <button class="acChip" id="acChip">登入／建立帳號</button>
   <div class="modes m3">
     <button class="mode sq k1" id="goC">經典模式<br><small>原本的 1v1 對戰</small></button>
@@ -1043,6 +1055,9 @@ body{background:var(--paper-l);color:var(--ink)}
     <div class="acGrid" id="acGrid"></div>
     <div class="acSec">個人排名</div>
     <div class="acRank" id="acRank"></div>
+    <div class="acSec">好友</div>
+    <div id="fdBox"><div class="fdSearch"><input id="fdQ" class="lgInp" type="text" placeholder="輸入玩家名稱搜尋" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="acGb" id="fdGo">搜尋</button></div>
+      <div id="fdRes"></div><div id="fdReq"></div><div id="fdList"></div></div>
     <div class="acSec">帳號</div>
     <div class="acG"><div class="acGt"><svg class="gIco" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span id="acGs">尚未連動 Google</span></div><button class="acGb" id="acGb">連動 Google</button></div>
     <div class="acGm" id="acGm"></div>
@@ -1140,6 +1155,7 @@ body{background:var(--paper-l);color:var(--ink)}
     <button class="mode p1" id="rk1">一鍵匹配<br><small>贏一場 +20 金幣、+10 排位幣</small></button>
     <button class="mode p2 no2p" id="rk2">雙人同機<br><small>兩人同隊</small></button>
   </div>
+  <div id="ptBox"></div>
   <div class="lgErr" id="rkErr"></div>
   <div class="rkBtns"><button class="big alt" id="rkShop">排位商店</button><button class="big alt" id="rkBack">返回</button></div>
 </div></div>
@@ -1270,6 +1286,7 @@ body{background:var(--paper-l);color:var(--ink)}
   <div class="itSnd"><b>🔇</b> 點一下畫面開聲音</div><div class="itOn"><b>🔊</b> 聲音已開啟</div>
   <button class="itSkip" type="button">跳過 ›</button><div class="itLoad">開頭動畫載入中…<span>右下角可以跳過</span></div></div>
 <div id="toast"></div>
+<div id="fdPop"><div id="fdPopT"></div><div class="fdPopB"><button id="fdPopY">接受</button><button id="fdPopN">拒絕</button></div></div>
 <div id="cfOv" class="ov"><div class="cfBox" role="alertdialog" aria-labelledby="cfT"><div class="cfT" id="cfT">你確定嗎？</div><div class="cfM" id="cfM"></div><div class="cfBtns"><button class="cfNo" id="cfNo">否</button><button class="cfYes" id="cfYes">是</button></div><div class="cfErr" id="cfErr"></div></div></div>
 
 <div id="pause" class="ov"><div class="box" style="min-width:calc(50*var(--u))">
@@ -4894,7 +4911,7 @@ function sha256(str){
 
 var AC={pro:null,id:null,h:null,u:null,uk:null,board:{w:null,l:null},tab:'w',cloudOK:null,busy:false,boardT:0};
 var AC_KEY='rsf_acct_v1',AC_SESS='rsf_sess_v1',AC_PEP='redstar-fireline|acct|v1|';
-var APP_VER='v4.1.0';
+var APP_VER='v4.1.1';
 /* ---------- 段位：每 300 分一個段位，每段位分 III／II／I 三級（每級 100 分），大師不分級 ---------- */
 /* ---------- 等級：每場都有經驗值（練習也有），升一級要的經驗值逐級增加 ---------- */
 function lvNeed(lv){return 150+50*lv;}
@@ -4937,7 +4954,7 @@ function acSave(d){try{localStorage.setItem(AC_KEY,JSON.stringify(d));}catch(e){
 var CREATORS={'jmzptt6hwm':'Beta','5ucrqzras8':'JC'};
 function isCre(id){return !!(id&&Object.prototype.hasOwnProperty.call(CREATORS,id));}
 function creTag(id){return isCre(id)?'<em class="cre">創作者</em>':'';}
-function acNew(name){var t=Date.now();return {n:name,gl:false,pts:0,mp:0,w:0,l:0,k:0,d:0,hs:0,sh:0,hit:0,dmg:0,st:0,bs:0,xp:0,sp:0,pf:0,cr:100,ing:0,rs:0,fw:'',dm:{d:'',m:[]},m:{c:[0,0],e:[0,0],p:[0,0],o:[0,0],r:[0,0]},mmr:1000,sz:0,ss:0,coin:300,rc:0,inv:[],eq:{t:'',pl:''},c0:t,t:t};}
+function acNew(name){var t=Date.now();return {n:name,gl:false,pts:0,mp:0,w:0,l:0,k:0,d:0,hs:0,sh:0,hit:0,dmg:0,st:0,bs:0,xp:0,sp:0,pf:0,cr:100,ing:0,rs:0,fw:'',dm:{d:'',m:[]},m:{c:[0,0],e:[0,0],p:[0,0],o:[0,0],r:[0,0]},mmr:1000,sz:0,ss:0,coin:300,rc:0,inv:[],eq:{t:'',pl:''},fr:{},c0:t,t:t};}
 function acFix(p){if(!p||typeof p!=='object')return null;var n=acNew(String(p.n||'玩家').slice(0,12));for(var k in n)if(k!=='m'&&typeof p[k]===typeof n[k])n[k]=p[k];if(p.m)for(var q in n.m)if(p.m[q]&&p.m[q].length===2)n.m[q]=[+p.m[q][0]||0,+p.m[q][1]||0];return rkMig(n);}
 function acRid(){var s='',c='abcdefghjkmnpqrstuvwxyz23456789';for(var i=0;i<10;i++)s+=c[(Math.random()*c.length)|0];return s;}
 function acName(){return AC.pro?AC.pro.n:'';}
@@ -5161,7 +5178,7 @@ function acNetUI(){
   var c=$('#cvNet');if(c){c.className='cvNet '+st;c.textContent='LINK '+({ok:'OK',bad:'LOST',ing:'…',off:'—'}[st])+' · '+t;}
 }
 function showKnMenu(t){var n=$('#acNote');if(n){n.textContent=t;n.style.display='block';}}
-function acLogout(){AC.pro=null;AC.id=null;AC.h=null;AC.u=null;AC.uk=null;AC.g=null;pwClose();gOut();try{localStorage.removeItem(AC_SESS);}catch(e){}acRender();lgShow();}
+function acLogout(){fdReset();AC.pro=null;AC.id=null;AC.h=null;AC.u=null;AC.uk=null;AC.g=null;pwClose();gOut();try{localStorage.removeItem(AC_SESS);}catch(e){}acRender();lgShow();}
 function acRestore(){
   var h=null;try{h=localStorage.getItem(AC_SESS);}catch(e){}
   if(!h)return false;var d=acLoad(),id=acIsG(h)?h.slice(2):d.acc[h];if(!id||!d.pro[id])return false;
@@ -5400,7 +5417,7 @@ function acBoards(){
 function acPos(board){if(!board||!AC.id)return 0;for(var i=0;i<board.length;i++)if(board[i].id===AC.id)return i+1;return 0;}
 /* ---------- 右邊的帳號面板 ---------- */
 function acRender(){
-  var el=$('#acct');if(!el)return;
+  var el=$('#acct');if(!el)return;setTimeout(fdRender,0);
   var p=AC.pro,cloud=!!acCloud(),tab=cloud?AC.tab:'l';
   $('#acAv').firstChild.textContent=p?Array.from(p.n)[0]:'?';$('#acAv').style.background=p&&p.eq&&p.eq.pl?p.eq.pl:'';
   $('#acName').innerHTML=p?acEsc(p.n)+creTag(AC.id):'尚未登入';
@@ -5490,6 +5507,7 @@ function rkMig(p){
     if(p.ss>=109&&p.ss<sk){var r0=rkOf(p.pts),t0=r0.t-3,d0=r0.d;if(t0<0){t0=0;d0=0;}p.pts=rkBase(t0,d0);}else p.pts=0;
     p.sp=0;p.pf=0;p.rs=0;p.ss=sk;}
   if(!(p.cr>=0))p.cr=100;p.cr=Math.min(100,p.cr);if(!(p.rc>=0))p.rc=0;
+  if(!p.fr||typeof p.fr!=='object'||Array.isArray(p.fr))p.fr={};for(var fk in p.fr){if(!/^[A-Za-z0-9_-]{4,24}$/.test(fk)||typeof p.fr[fk]!=='string')delete p.fr[fk];else p.fr[fk]=p.fr[fk].slice(0,12);}
   if(!Array.isArray(p.inv))p.inv=[];p.inv=p.inv.filter(function(x){return typeof x==='string';}).slice(0,60);
   if(!p.eq||typeof p.eq!=='object'||Array.isArray(p.eq))p.eq={t:'',pl:''};p.eq={t:String(p.eq.t||'').slice(0,12),pl:String(p.eq.pl||'').slice(0,12)};
   return p;
@@ -5642,6 +5660,171 @@ function shopAct(id){
 }
 function shopOpen(from){if(!AC.pro){lgShow();lgErr('商店要先登入帳號');return;}SHOPC.from=from==='menu'?'menu':'rk';SHOPC.view='';
   ['#rkOv','#menu','#setBox'].forEach(function(s){$(s).classList.remove('show');});$('#setBox').classList.remove('open');shopRender();$('#shopOv').classList.add('show');$('#shopList').scrollTop=0;}
+/* ---------- v4.1.1 好友系統 ----------
+   每個玩家在世界伺服器有一個信箱 pro/~s<帳號ID>（~ 開頭，排行榜不會算進去）：
+     on / nm：上線時間（每 30 秒更新）、名稱
+     fq/<ID>：好友邀請　ac/<ID>：對方接受了　rm/<ID>：對方刪除好友
+     iv/<ID>：對戰或隊伍邀請（k:'duel' 帶房間代碼；k:'party' 排位組隊）
+     pj/<ID>、pl/<ID>：有人加入／離開我的隊伍　go：隊長開好大廳，叫隊員過去
+   好友名單存在自己的帳號資料 p.fr（ID → 名稱）。不用改資料庫規則。 */
+var FD={req:[],res:null,on:{},onAt:0,beat:0,busy:false,pop:null,q:''};
+var PT={lead:'',mem:[],go:null};   /* lead=''：沒有隊伍；lead===AC.id：我是隊長；其他：我在別人的隊伍 */
+var FD_MAXP=5;
+function fdOk(){return !!(acCloud()&&AC.id&&AC.pro);}
+function fdId(k){return /^[A-Za-z0-9_-]{4,24}$/.test(String(k));}
+function fdUrl(id){return 'pro/~s'+id+'.json';}
+function fdPatch(id,o){var b={n:'s',pts:-1};for(var k in o)b[k]=o[k];return acFetch(fdUrl(id),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});}
+function fdKV(k,v){var o={};o[k]=v;return o;}
+function fdList(){var p=AC.pro;if(!p)return {};if(!p.fr||typeof p.fr!=='object'||Array.isArray(p.fr))p.fr={};for(var k in p.fr)if(!fdId(k)||k===AC.id)delete p.fr[k];return p.fr;}
+function fdMe(){return {n:acName()||'玩家',t:Date.now()};}
+function fdIsOn(id){return Date.now()-(FD.on[id]||0)<80000;}
+function ptLeader(){return !!(PT.lead&&PT.lead===AC.id&&PT.mem.length);}
+function ptMember(){return !!(PT.lead&&AC.id&&PT.lead!==AC.id);}
+function fdReset(){FD.req=[];FD.res=null;FD.on={};FD.onAt=0;PT.lead='';PT.mem=[];PT.go=null;fdPopHide();}
+/* 定時：更新上線時間、讀自己的信箱 */
+function fdTick(){
+  if(!fdOk()||FD.busy)return;var now=Date.now(),id=AC.id;
+  if(now-FD.beat>30000){FD.beat=now;fdPatch(id,{on:now,nm:acName()||'玩家'}).then(null,function(){});}
+  if(G.state==='play')return;
+  FD.busy=true;
+  acFetch(fdUrl(id)).then(function(b){FD.busy=false;if(AC.id===id)fdMail(b||{});},function(){FD.busy=false;});
+  if(now-FD.onAt>20000&&(($('#acMine')&&$('#acMine').offsetParent)||$('#rkOv').classList.contains('show')))fdOnline();
+}
+setInterval(fdTick,4000);
+function fdOnline(){
+  var fr=fdList(),ids=Object.keys(fr);FD.onAt=Date.now();if(!ids.length)return;
+  Promise.all(ids.map(function(k){return acFetch('pro/~s'+k+'/on.json').then(function(v){FD.on[k]=+v||0;},function(){});})).then(function(){fdRender();rkPtRender();});
+}
+function fdMail(b){
+  var fr=fdList(),ch=false,del={},now=Date.now(),me=AC.id,k;
+  var q=b.fq||{};FD.req=[];
+  for(k in q){if(!fdId(k)||k===me){del['fq/'+k]=null;continue;}if(fr[k]){del['fq/'+k]=null;continue;}FD.req.push({id:k,n:String(q[k]&&q[k].n||'玩家').slice(0,12)});}
+  var a=b.ac||{};for(k in a){del['ac/'+k]=null;if(!fdId(k)||k===me)continue;var an=String(a[k]&&a[k].n||'玩家').slice(0,12);if(!fr[k]){fr[k]=an;ch=true;toast(an+' 接受了你的好友邀請，現在是好友了');}}
+  var r=b.rm||{};for(k in r){del['rm/'+k]=null;if(fr[k]){delete fr[k];ch=true;}}
+  var pj=b.pj||{};for(k in pj){del['pj/'+k]=null;
+    if(PT.lead===me&&fr[k]&&!PT.mem.some(function(m){return m.id===k;})){
+      if(PT.mem.length+1>=FD_MAXP){fdPatch(k,fdKV('pl/'+me,{t:now})).then(null,function(){});continue;}
+      PT.mem.push({id:k,n:fr[k]});toast(fr[k]+' 加入了你的排位隊伍');}}
+  var pl=b.pl||{};for(k in pl){del['pl/'+k]=null;
+    if(PT.lead===k&&k!==me){PT.lead='';PT.mem=[];toast('隊長解散了隊伍');continue;}
+    var n0=PT.mem.length;PT.mem=PT.mem.filter(function(m){return m.id!==k;});if(PT.mem.length!==n0)toast((fr[k]||'隊員')+' 離開了隊伍');}
+  if(b.go){del.go=null;if(ptMember()&&b.go.f===PT.lead)fdGo(b.go);}
+  var iv=b.iv||{};for(k in iv){del['iv/'+k]=null;var v=iv[k];if(!v||!fr[k]||Math.abs(now-(+v.t||0))>120000)continue;fdPopShow(k,fr[k],v);}
+  if(Object.keys(del).length)acFetch(fdUrl(me),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(del)}).then(null,function(){});
+  if(ch)acSaveMe();
+  fdRender();rkPtRender();
+}
+/* ---------- 個人檔案：搜尋、邀請、好友名單 ---------- */
+function fdSet(sel,h){var e=$(sel);if(e&&e._h!==h){e.innerHTML=h;e._h=h;}}
+function fdRow(id,n,btns,dot){return '<div class="fdRow">'+(dot==null?'':'<i class="fdDot'+(dot?' on':'')+'"></i>')+'<span class="fdN">'+acEsc(n)+'</span>'+btns.map(function(b){return '<button class="acGb'+(b[2]?' '+b[2]:'')+'" data-a="'+b[0]+'" data-id="'+id+'" data-n="'+acEsc(n)+'">'+b[1]+'</button>';}).join('')+'</div>';}
+function fdRender(){
+  var box=$('#fdBox');if(!box)return;
+  if(!AC.pro){box.style.display='none';return;}box.style.display='block';
+  if(!acCloud()){fdSet('#fdRes','');fdSet('#fdReq','');fdSet('#fdList','<div class="fdE">好友系統要連上世界排位伺服器才能用</div>');return;}
+  var fr=fdList(),me=AC.id,h='';
+  if(FD.res){if(!FD.res.length)h='<div class="fdE">找不到「'+acEsc(FD.q)+'」</div>';
+    FD.res.forEach(function(x){h+=fdRow(x.id,x.n+' · '+x.r,[x.id===me?['','自己','dis']:(fr[x.id]?['','已是好友','dis']:['add','加好友'])]);});}
+  fdSet('#fdRes',h);
+  h='';if(FD.req.length){h='<div class="fdT">好友邀請</div>';FD.req.forEach(function(x){h+=fdRow(x.id,x.n,[['ok','同意','pri'],['no','拒絕']]);});}
+  fdSet('#fdReq',h);
+  var ids=Object.keys(fr).sort(function(a,b){return (fdIsOn(b)?1:0)-(fdIsOn(a)?1:0);});
+  h='<div class="fdT">我的好友 '+ids.length+'</div>';
+  if(!ids.length)h+='<div class="fdE">還沒有好友：在上面搜尋玩家名稱，按「加好友」，對方同意後就是好友</div>';
+  ids.forEach(function(k){var on=fdIsOn(k);h+=fdRow(k,fr[k]+(on?'':' · 離線'),[on?['duel','邀請對戰','pri']:['','邀請對戰','dis'],['del','刪除']],on);});
+  fdSet('#fdList',h);
+}
+function fdSearch(){
+  var q=String($('#fdQ').value||'').trim();FD.q=q;if(!q){FD.res=null;fdRender();return;}
+  if(!acCloud()){toast('連不到世界排位伺服器');return;}
+  fdSet('#fdRes','<div class="fdE">搜尋中…</div>');
+  acFetch('pro.json').then(function(o){var a=[],ql=q.toLowerCase();
+    if(o&&typeof o==='object')for(var id in o){var p=o[id];if(!p||typeof p!=='object'||p.del||id.charAt(0)==='~')continue;var n=String(p.n||'');
+      if(n.toLowerCase().indexOf(ql)>=0||id===q)a.push({id:id,n:n.slice(0,12),r:rankName(p.ss===ssKey()?(+p.pts||0):0),ex:n.toLowerCase()===ql});}
+    a.sort(function(x,y){return (y.ex?1:0)-(x.ex?1:0)||x.n.length-y.n.length;});FD.res=a.slice(0,8);fdRender();
+  },function(){fdSet('#fdRes','<div class="fdE">連不到世界排位伺服器，稍後再試</div>');});
+}
+function fdAct(a,id,n){
+  var me=AC.id,fr=fdList();if(!fdOk()||!fdId(id))return;
+  if(a==='add'){
+    if(FD.req.some(function(x){return x.id===id;})){fdAct('ok',id,n);return;}
+    fdPatch(id,fdKV('fq/'+me,fdMe())).then(function(){toast('已送出好友邀請給 '+n+'，等對方同意');},function(){toast('送出失敗，稍後再試');});return;}
+  if(a==='ok'){fr[id]=String(n).slice(0,12);FD.req=FD.req.filter(function(x){return x.id!==id;});acSaveMe();
+    fdPatch(id,fdKV('ac/'+me,fdMe())).then(null,function(){});fdPatch(me,fdKV('fq/'+id,null)).then(null,function(){});toast('你和 '+n+' 成為好友了');FD.onAt=0;fdRender();return;}
+  if(a==='no'){FD.req=FD.req.filter(function(x){return x.id!==id;});fdPatch(me,fdKV('fq/'+id,null)).then(null,function(){});fdRender();return;}
+  if(a==='del'){if(!confirm('要把 '+n+' 從好友刪除嗎？'))return;delete fr[id];acSaveMe();fdPatch(id,fdKV('rm/'+me,{t:Date.now()})).then(null,function(){});fdRender();return;}
+  if(a==='duel'){fdDuel(id,fr[id]||n);return;}
+  if(a==='ptinv'){if(ptMember()){toast('你在別人的隊伍裡，先離開才能邀請');return;}
+    if(PT.mem.length+1>=FD_MAXP){toast('隊伍最多 '+FD_MAXP+' 人');return;}
+    PT.lead=me;var o=fdMe();o.k='party';fdPatch(id,fdKV('iv/'+me,o)).then(function(){toast('已邀請 '+(fr[id]||n)+' 加入隊伍');},function(){toast('送出失敗，稍後再試');});rkPtRender();return;}
+  if(a==='ptleave'){if(PT.lead&&PT.lead!==me)fdPatch(PT.lead,fdKV('pl/'+me,{t:Date.now()})).then(null,function(){});PT.lead='';PT.mem=[];rkPtRender();rkRender();return;}
+  if(a==='ptdis'){PT.mem.forEach(function(m){fdPatch(m.id,fdKV('pl/'+me,{t:Date.now()})).then(null,function(){});});PT.lead='';PT.mem=[];rkPtRender();return;}
+}
+/* 邀請對戰：開一間經典模式房間，把房間代碼寄給好友 */
+function fdDuel(id,n){
+  if(!fdIsOn(id)){toast(n+' 目前不在線上');return;}
+  ['#rkOv','#shopOv'].forEach(function(s){$(s).classList.remove('show');});
+  initAudio();goFull(true);rmCreate('classic');
+  var t0=Date.now(),sid=RM.sid;
+  (function wait(){if(RM.sid!==sid)return;if(RM.stage==='lobby'&&RM.code){var o=fdMe();o.k='duel';o.c=RM.code;o.m='classic';
+      fdPatch(id,fdKV('iv/'+AC.id,o)).then(function(){toast('已邀請 '+n+'，等他加入房間 '+RM.code,4000);},function(){toast('邀請送不出去，可以把房間代碼 '+RM.code+' 直接告訴他',5000);});return;}
+    if(Date.now()-t0<20000)setTimeout(wait,300);})();
+}
+/* 收到邀請的小視窗 */
+function fdPopShow(id,n,v){
+  var e=$('#fdPop');if(!e)return;FD.pop={id:id,n:n,v:v};
+  $('#fdPopT').textContent=v.k==='party'?n+' 邀請你加入排位隊伍':n+' 邀請你 1v1 對戰（經典模式，房間 '+String(v.c||'')+'）';
+  e.classList.add('show');clearTimeout(fdPopShow.tm);fdPopShow.tm=setTimeout(fdPopHide,30000);sfx('tick');
+}
+function fdPopHide(){var e=$('#fdPop');if(e)e.classList.remove('show');FD.pop=null;}
+function fdPopYes(){
+  var P=FD.pop;fdPopHide();if(!P||!fdOk())return;
+  if(G.state==='play'){toast('對戰中不能接受邀請');return;}
+  if(P.v.k==='duel'){if(!/^\d{4}$/.test(String(P.v.c))){toast('邀請已經失效');return;}
+    ['#rkOv','#shopOv','#rkSearch'].forEach(function(s){$(s).classList.remove('show');});initAudio();goFull(true);rmJoin(String(P.v.c),P.v.m==='event'?'event':'classic');return;}
+  if(P.v.k==='party'){
+    if(PT.lead===AC.id&&PT.mem.length)fdAct('ptdis');
+    else if(ptMember()&&PT.lead!==P.id)fdPatch(PT.lead,fdKV('pl/'+AC.id,{t:Date.now()})).then(null,function(){});
+    PT.lead=P.id;PT.mem=[];fdPatch(P.id,fdKV('pj/'+AC.id,fdMe())).then(null,function(){});
+    toast('已加入 '+P.n+' 的排位隊伍，等隊長按「一鍵匹配」',4000);rkOpen();}
+}
+/* 隊員：隊長開好大廳了 → 自動跟過去 */
+function fdGo(g){
+  if(G.state==='play'||RK.slots)return;
+  PT.go={lt:clamp(+g.lt||0,0,5),ls:clamp(+g.ls||0,0,MP_SLOTS-1)};
+  ['#menu','#shopOv','#roomOv','#over'].forEach(function(s){$(s).classList.remove('show');});
+  toast('隊長開始配對了，加入隊長的大廳…');rkStart(false,true);
+}
+function ptSendGo(){
+  if(!ptLeader())return;var g={f:AC.id,t:Date.now(),lt:MP.tier,ls:MP.slot};
+  PT.mem.forEach(function(m){fdPatch(m.id,{go:g}).then(null,function(){});});
+}
+/* 排位畫面的隊伍區 */
+function rkPtRender(){
+  var b=$('#ptBox');if(!b)return;
+  if(!fdOk()){fdSet('#ptBox','');return;}
+  var fr=fdList(),me=AC.id,h='';
+  if(ptMember()){
+    h='<div class="fdT">排位隊伍</div><div class="fdE">你在 <b>'+acEsc(fr[PT.lead]||'好友')+'</b> 的隊伍裡，隊長按「一鍵匹配」後會自動一起進場（同一隊）</div>'+
+      '<div class="fdRow"><span class="fdN"></span><button class="acGb" data-a="ptleave" data-id="'+PT.lead+'" data-n="">離開隊伍</button></div>';
+  }else{
+    h='<div class="fdT">排位隊伍 '+(PT.mem.length+1)+' / '+FD_MAXP+'</div><div class="ptMem"><span>'+acEsc(acName())+'（隊長）</span>'+PT.mem.map(function(m){return '<span>'+acEsc(m.n)+'</span>';}).join('')+'</div>';
+    var ids=Object.keys(fr).filter(function(k){return fdIsOn(k)&&!PT.mem.some(function(m){return m.id===k;});});
+    if(!Object.keys(fr).length)h+='<div class="fdE">到個人檔案加好友後，可以邀請好友一起組隊排位</div>';
+    else if(!ids.length)h+='<div class="fdE">現在沒有好友在線上</div>';
+    ids.forEach(function(k){h+=fdRow(k,fr[k],[['ptinv','邀請入隊','pri']],true);});
+    if(PT.mem.length)h+='<div class="fdRow"><span class="fdN"></span><button class="acGb" data-a="ptdis" data-id="'+me+'" data-n="">解散隊伍</button></div>';
+  }
+  fdSet('#ptBox',h);
+  var r1=$('#rk1');if(r1&&ptMember()){r1.disabled=true;$('#rk1 small').textContent='等隊長開始配對';}
+}
+(function(){
+  var hdl=function(e){var t=e.target.closest?e.target.closest('button[data-a]'):null;if(!t||t.classList.contains('dis'))return;e.preventDefault();e.stopPropagation();fdAct(t.getAttribute('data-a'),t.getAttribute('data-id'),t.getAttribute('data-n'));};
+  ['#fdBox','#ptBox'].forEach(function(s){var b=$(s);if(b)b.addEventListener('click',hdl);});
+  var go=$('#fdGo');if(go)go.addEventListener('click',fdSearch);
+  var q=$('#fdQ');if(q)q.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter')fdSearch();});
+  $('#fdPopY').addEventListener('click',fdPopYes);$('#fdPopN').addEventListener('click',fdPopHide);
+})();
+
 /* ---------- 排位大廳 ---------- */
 var RK={two:false,pick:false,timer:0,slots:null};
 function rkFee(p){return 0;}   /* v4.0.3：排位不收報名費 */
@@ -5659,16 +5842,17 @@ function rkRender(){
   $('#rk1').disabled=!on;$('#rk2').disabled=!on;
   $('#rk1').firstChild.textContent='一鍵匹配';
   $('#rk1 small').textContent=tst?'26T 測試 · 不給金幣、排位幣':'贏一場 +20 金幣、+10 排位幣';$('#rk2 small').textContent='兩人同隊';
-  $('#rkErr').textContent='';
+  $('#rkErr').textContent='';rkPtRender();
 }
 function rkOpen(){
   if(!AC.pro){lgShow();lgErr('排位要先登入帳號（段位、金幣和排位幣都存在帳號裡）');return;}
   ['#menu','#clMenu','#evMenu','#shopOv','#rkSearch','#pick','#mapPick','#over'].forEach(function(id){$(id).classList.remove('show');});
-  rkPending();rkRender();$('#rkOv').classList.add('show');cvLock($('#rkOv'));
+  rkPending();FD.onAt=0;rkRender();$('#rkOv').classList.add('show');cvLock($('#rkOv'));fdTick();
   clearInterval(RK.cd);RK.cd=setInterval(function(){if(!$('#rkOv').classList.contains('show')){clearInterval(RK.cd);return;}if(AC.pro)rkRender();},1000);
 }
 function rkStart(two){
   var p=AC.pro;if(!p){rkOpen();return;}
+  if(ptMember()&&!PT.go){toast('你在好友的隊伍裡，等隊長按「一鍵匹配」');return;}
   rkMig(p);rkPending();if(p.cr<RK_CRMIN){toast('信譽 '+p.cr+'，低於 '+RK_CRMIN+' 暫時不能打排位；打經典模式或應變措施，每打完一場 +5');rkRender();return;}
   /* v4.0.8 一鍵匹配：不用再選槍（沿用上次的武器），按下去直接開始找人；雙人同機已拿掉 */
   RK.two=false;RK.pick=true;$('#rkOv').classList.remove('show');showPick(false,false);
@@ -5776,15 +5960,16 @@ function mpClose(){
   MP.peer=null;MP.cp=null;MP.hc=null;MP.conns=[];MP.on=false;MP.host=false;MP.ap=false;MP.stage='idle';MP.mem=[];MP.started=false;MP.byG=[];
   clearInterval(MP.tick);
 }
-function mpMine(){var p=AC.pro,w0=SET.w0,w1=SET.w1;return {name:acName()||'玩家',id:AC.pro?AC.id:'',mmr:p?p.mmr:1000,n:RK.two?2:1,w:[WEAP[w0]?w0:'rifle',WEAP[w1]?w1:'rifle'],sk:mySkin(),ms:myMs()[w0]||''};}
+function mpMine(){var p=AC.pro,w0=SET.w0,w1=SET.w1;return {name:acName()||'玩家',id:AC.pro?AC.id:'',mmr:p?p.mmr:1000,n:RK.two?2:1,w:[WEAP[w0]?w0:'rifle',WEAP[w1]?w1:'rifle'],sk:mySkin(),ms:myMs()[w0]||'',pt:PT.lead&&(ptLeader()||ptMember())?PT.lead:''};}
 /* ---------- 搜尋：依序試每個大廳編號 ---------- */
 function mpSearch(){
   mpClose();var sid=MP.sid,t=tierIdx(AC.pro.pts);MP.tier=t;MP.own=t;MP.ownSlot=-1;MP.ph='own';MP.adj=[t-1,t+1].filter(function(x){return x>=0&&x<6;});MP.stage='search';MP.slot=0;
+  if(PT.go&&ptMember()){MP.tier=PT.go.lt;MP.slot=PT.go.ls;MP.ph='pjoin';}else if(ptLeader())MP.ph='party';PT.go=null;   /* v4.1.1 組隊：隊長一定自己開大廳，隊員直接連過去 */
   $('#rkSt').textContent='連線到 '+RK_N[t]+' 段位大廳…';rkSlotsMp();
   var cp;try{cp=new window.peerjs.Peer(netOpts());}catch(e){mpOffline('連不到配對伺服器');return;}
   MP.cp=cp;
   var to=setTimeout(function(){if(MP.sid===sid&&MP.stage==='search')mpOffline('連不到配對伺服器');},15000);
-  cp.on('open',function(){if(MP.sid!==sid)return;clearTimeout(to);mpTrySlot(sid);});
+  cp.on('open',function(){if(MP.sid!==sid)return;clearTimeout(to);if(MP.ph==='party')mpHostTry(sid);else mpTrySlot(sid);});
   cp.on('error',function(e){
     if(MP.sid!==sid)return;
     if(e&&e.type==='peer-unavailable'&&MP.stage==='search'){mpMiss(sid);return;}   /* 這個編號沒人 */
@@ -5797,6 +5982,7 @@ function mpOffline(why){
 }
 /* v4.0.4：先找自己段位的大廳；沒有就找相鄰段位已經開的大廳；都沒有才自己開（60 秒後補機器人） */
 function mpMiss(sid){
+  if(MP.ph==='pjoin'){MP.ph='own';MP.tier=MP.own;MP.slot=0;$('#rkSt').textContent='找不到隊長的大廳，改成自己找…';mpTrySlot(sid);return;}
   if(MP.ph==='own'){MP.ownSlot=MP.slot;MP.ph='adj';}
   if(MP.ph==='adj'){var n=MP.adj.shift();if(n!=null){MP.tier=n;MP.slot=0;$('#rkSt').textContent='自己段位沒有大廳，找 '+RK_N[n]+' 段位…';mpTrySlot(sid);return;}
     MP.ph='host';MP.tier=MP.own;if(MP.ownSlot<0){mpOffline('大廳都滿了');return;}MP.slot=MP.ownSlot;}
@@ -5809,7 +5995,7 @@ function mpTrySlot(sid){
   try{c=MP.cp.connect(id,{reliable:true,serialization:'json'});}catch(e){mpOffline('連線失敗');return;}
   MP.hc=c;var answered=false;
   var to=setTimeout(function(){if(MP.sid===sid&&MP.hc===c&&!answered){try{c.close();}catch(e){}MP.hc=null;MP.slot++;mpTrySlot(sid);}},7000);
-  c.on('open',function(){var m=mpMine();try{c.send({t:'jh',v:NET_VER,name:m.name,id:m.id,mmr:m.mmr,n:m.n,w:m.w,sk:m.sk,ms:m.ms});}catch(e){}});
+  c.on('open',function(){var m=mpMine();try{c.send({t:'jh',v:NET_VER,name:m.name,id:m.id,mmr:m.mmr,n:m.n,w:m.w,sk:m.sk,ms:m.ms,pt:m.pt});}catch(e){}});
   c.on('data',function(m){
     if(MP.sid!==sid||MP.hc!==c||!m)return;
     if(m.t==='jbusy'||m.t==='ver'){answered=true;clearTimeout(to);MP.hc=null;setTimeout(function(){try{c.close();}catch(e){}},100);
@@ -5830,13 +6016,14 @@ function mpHostTry(sid){
   pr.on('open',function(){
     if(MP.sid!==sid||MP.peer!==pr)return;
     MP.host=true;MP.me='H';MP.stage='lobby';MP.t0=performance.now();MP.cid=0;
-    var m=mpMine();MP.mem=[{key:'H',name:m.name,id:m.id,mmr:m.mmr,n:m.n,w:m.w,sk:m.sk,ms:m.ms}];
+    var m=mpMine();MP.mem=[{key:'H',name:m.name,id:m.id,mmr:m.mmr,n:m.n,w:m.w,sk:m.sk,ms:m.ms,pt:m.pt}];if(MP.ph==='party')ptSendGo();
     $('#rkSt').textContent='你開了一個大廳，等其他玩家加入…';rkSlotsMp();
     clearInterval(MP.tick);MP.tick=setInterval(function(){mpLobbyTick(sid);},500);
   });
   pr.on('connection',function(c){if(MP.sid===sid&&MP.peer===pr)mpIncoming(c);else try{c.close();}catch(e){}});
   pr.on('error',function(e){
     if(MP.sid!==sid||MP.peer!==pr)return;
+    if(e&&e.type==='unavailable-id'&&MP.stage==='search'&&MP.ph==='party'){MP.peer=null;try{pr.destroy();}catch(x){}if(++MP.slot>=MP_SLOTS){mpOffline('大廳都滿了');return;}mpHostTry(sid);return;}
     if(e&&e.type==='unavailable-id'&&MP.stage==='search'){MP.peer=null;MP.ph='host';try{pr.destroy();}catch(x){}mpTrySlot(sid);return;}   /* 剛好有人搶先開了：連過去 */
     if(MP.stage==='search')mpOffline('建立大廳失敗');
   });
@@ -5853,7 +6040,7 @@ function mpIncoming(c){
     var key='c'+(++MP.cid);
     E={c:c,key:key};MP.conns.push(E);
     MP.mem.push({key:key,name:String(m.name||'玩家').slice(0,12),id:String(m.id||'').slice(0,16),mmr:clamp(+m.mmr||1000,100,4000),n:n,
-      w:[WEAP[m.w&&m.w[0]]?m.w[0]:'rifle',WEAP[m.w&&m.w[1]]?m.w[1]:'rifle'],sk:SKINS[m.sk]?m.sk:'std',ms:MS_DEF[m.ms]?m.ms:''});
+      w:[WEAP[m.w&&m.w[0]]?m.w[0]:'rifle',WEAP[m.w&&m.w[1]]?m.w[1]:'rifle'],sk:SKINS[m.sk]?m.sk:'std',ms:MS_DEF[m.ms]?m.ms:'',pt:fdId(m.pt)?String(m.pt):''});
     try{c.send({t:'jw',key:key,mem:mpMemPub(),rem:mpRem()});}catch(e){}
     mpAll({t:'jl',mem:mpMemPub(),rem:mpRem()});rkSlotsMp();sfx('card',true);
     if(humans+n>=10)mpLobbyGo();
@@ -5902,9 +6089,12 @@ function mpLobbyGo(){
 function mpRoster(map){
   if(!MP.host||MP.stage!=='vote')return;MP.stage='play';
   /* 依 MMR 由高到低輪流分隊（雙人同機的兩個人一定同隊），哪隊總 MMR 比較低就放哪隊 */
-  var groups=MP.mem.slice().sort(function(a,b){return b.mmr*b.n-a.mmr*a.n;}),T=[[],[]],sum=[0,0];
-  groups.forEach(function(g){var t=(T[0].length+g.n>5)?1:((T[1].length+g.n>5)?0:(sum[0]<=sum[1]?0:1));
-    for(var j=0;j<g.n;j++){T[t].push({nm:j?g.name+' P2':g.name,o:g.key,h:1,w:g.w[j],sk:g.sk,ms:j?'':(g.ms||''),mmr:g.mmr});sum[t]+=g.mmr;}});
+  /* v4.1.1：同一個好友隊伍（pt 一樣）的人綁成一組，一定同隊 */
+  var GM={},groups=[];MP.mem.forEach(function(x){var k=x.pt?'p'+x.pt:'k'+x.key;if(!GM[k]){GM[k]={m:[],n:0,mmr:0};groups.push(GM[k]);}GM[k].m.push(x);GM[k].n+=x.n;GM[k].mmr+=x.mmr*x.n;});
+  groups.slice().forEach(function(g){if(g.n>5){var ex=g.m.splice(5);ex.forEach(function(x){groups.push({m:[x],n:x.n,mmr:x.mmr*x.n});});g.n=g.m.reduce(function(s,x){return s+x.n;},0);g.mmr=g.m.reduce(function(s,x){return s+x.mmr*x.n;},0);}});
+  groups.sort(function(a,b){return b.n-a.n||b.mmr-a.mmr;});var T=[[],[]],sum=[0,0];
+  groups.forEach(function(G_){var t=(T[0].length+G_.n>5)?1:((T[1].length+G_.n>5)?0:(sum[0]<=sum[1]?0:1));
+    G_.m.forEach(function(g){for(var j=0;j<g.n;j++){T[t].push({nm:j?g.name+' P2':g.name,o:g.key,h:1,w:g.w[j],sk:g.sk,ms:j?'':(g.ms||''),mmr:g.mmr});sum[t]+=g.mmr;}});});
   var allM=MP.mem.reduce(function(s,x){return s+x.mmr*x.n;},0)/Math.max(1,MP.mem.reduce(function(s,x){return s+x.n;},0));
   var ws=['rifle','smg','lmg','sniper','shotgun'],used={},R=[],L0=rkLvl(MP.tier);
   for(var t=0;t<2;t++)while(T[t].length<5){var nm;do{nm='機器人 '+BOT_NAMES[(Math.random()*BOT_NAMES.length)|0];}while(used[nm]);used[nm]=1;
@@ -6218,7 +6408,7 @@ $('#skRow').addEventListener('click',function(e){var b=e.target.closest?e.target
    只有按「開房」或「加入」才會連網，單人、雙人同機完全不連線。 */
 var NET={on:false,host:false,cl:false,applying:false,buf:[],off:null,sendT:0,gT:0,tp:0,rtp:-1,cfg:null,remW:'rifle',myW:'rifle',mode:'classic',phx:0,rqT:0,pRx:0,stallW:false};
 var RM={role:null,stage:'idle',code:'',peer:null,cp:null,conn:null,mode:'classic',cfg:null,ready:[false,false],w:['rifle','rifle'],sid:0,lastRx:0,kaT:0,pickT:0,uiT:0,note:'',err:'',retry:false,tries:0};
-var NET_VER='rsf29',RM_PFX='redstarfl22-',NET_DELAY=110,PICK_TIME=20,MM_NAME={classic:'經典模式',event:'應變措施'};
+var NET_VER='rsf30',RM_PFX='redstarfl22-',NET_DELAY=110,PICK_TIME=20,MM_NAME={classic:'經典模式',event:'應變措施'};
 function r2(v){return Math.round(v*100)/100;}
 function r3(v){return Math.round(v*1000)/1000;}
 function isLoc(p){return !p.bot&&!p.remote;}
