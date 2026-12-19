@@ -60,7 +60,7 @@
   }
 }
 </script>
-<meta name="claude:search" content="Red Star Fireline: a blocky low-poly first-person shooter set on a daytime Mars outpost, for a 1v1 duel, played against a computer bot or by two players on one screen split left and right. Players move with a touch joystick, keyboard and mouse, or gamepad across one of five symmetric maps built from boxes (a huge open field with no cover, the classic arena, a factory, a city street, and a round arena with pillars), with red sand, white station panels and yellow light strips, fighting round by round. Plain colored cube models, competitive arena shooter in the style of Krunker or Counter-Strike.">
+<meta name="claude:search" content="Red Star Fireline: a blocky low-poly first-person shooter set on a daytime Mars outpost, for a 1v1 duel, played against a computer bot, in online rooms, or in 5v5 ranked matches with one-click matchmaking. Players move with a touch joystick, keyboard and mouse, or gamepad across one of five symmetric maps built from boxes (a huge open field with no cover, the classic arena, a factory, a city street, and a round arena with pillars), with red sand, white station panels and yellow light strips, fighting round by round. Plain colored cube models, competitive arena shooter in the style of Krunker or Counter-Strike.">
 <style>
 *{box-sizing:border-box}
 :root{--u:1vmin}
@@ -254,6 +254,7 @@ table.st th{opacity:.7;font-weight:600}
 .card{background:rgba(255,255,255,.06);border:calc(.4*var(--u)) solid rgba(255,255,255,.08);border-radius:calc(1.4*var(--u));padding:calc(1.4*var(--u));text-align:left}
 .card.on{border-color:#7dffb2;background:rgba(125,255,178,.12)}
 .card svg{width:100%;height:calc(8*var(--u));display:block}
+.card img.gsk{width:100%;height:calc(8*var(--u));display:block;object-fit:contain}.card .csk{font-size:calc(1.2*var(--u));color:#C9532F;font-weight:700}
 .cn{font-size:calc(3*var(--u));font-weight:900;margin:calc(.6*var(--u)) 0 calc(.3*var(--u))}
 .cd{font-size:calc(1.75*var(--u));opacity:.75;line-height:1.4;min-height:calc(5*var(--u))}
 .sr{display:flex;align-items:center;font-size:calc(1.6*var(--u));margin-top:calc(.5*var(--u))}
@@ -645,6 +646,7 @@ body.nomo .kt i{-webkit-animation:none;animation:none;opacity:1;-webkit-transfor
 .shNm{flex:1;font-size:calc(2.1*var(--u));font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .shAct{flex:none;min-width:calc(13*var(--u));height:calc(4.6*var(--u));border-radius:calc(.6*var(--u));border:2px solid #20213F;background:#fff;color:#20213F;font-family:inherit;font-size:calc(1.9*var(--u));font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0 calc(1.4*var(--u))}
 .shAct.buy{background:#F97657;border-color:#F97657;color:#20213F}.shAct.eq{background:#20213F;color:#fff}.shAct.on,.shAct.own{background:#EDEEEA;border-color:#C9CAC3;color:#5D5E73;cursor:default}
+.shAct.on:not([disabled]){cursor:pointer}.shAct.on:not([disabled]):hover::after{content:'（按一下取消）';font-size:.8em}
 .shAct:disabled.buy{opacity:.45;cursor:not-allowed}.shAct small{font-size:calc(1.2*var(--u));font-weight:600;margin-left:calc(.4*var(--u))}
 .shPkH .shAct{height:calc(4.2*var(--u))}
 .pkList{display:flex;flex-direction:column;align-items:center;gap:calc(2.4*var(--u));margin-bottom:calc(2.6*var(--u))}
@@ -678,7 +680,7 @@ body.nomo .kt i{-webkit-animation:none;animation:none;opacity:1;-webkit-transfor
 .tmm .kf{display:block}
 .kfr{font-size:calc(1.5*var(--u));background:rgba(245,245,247,.86);color:#20213F;border-radius:980px;padding:calc(.3*var(--u)) calc(1*var(--u));margin-bottom:calc(.4*var(--u));white-space:nowrap}
 .kfr b{font-weight:700}.kfr.a b:first-child{color:#2f6fd6}.kfr.b b:first-child{color:#e8650f}.kfr.a b:last-child{color:#e8650f}.kfr.b b:last-child{color:#2f6fd6}
-.kfr i{font-style:normal;margin:0 calc(.6*var(--u));color:#5D5E73}.kfr.me{box-shadow:inset 0 0 0 2px var(--act)}
+.kfr small{font-size:.8em;opacity:.75;font-weight:600}.kfr i{font-style:normal;margin:0 calc(.6*var(--u));color:#5D5E73}.kfr.me{box-shadow:inset 0 0 0 2px var(--act)}
 table.st tr.tmh td{font-weight:700;text-align:left;padding-top:calc(1.2*var(--u));font-size:calc(1.8*var(--u))}table.st tr.me td{font-weight:700;color:#D9583A}
 .tmm table.st,#resTbl{font-size:calc(1.9*var(--u))}
 .spc{position:absolute;left:50%;bottom:calc(16*var(--u));transform:translateX(-50%);background:rgba(32,33,63,.82);color:#fff;font-size:calc(1.8*var(--u));padding:calc(.6*var(--u)) calc(1.6*var(--u));border-radius:980px;display:none;white-space:nowrap;pointer-events:none}
@@ -970,7 +972,7 @@ body{background:var(--paper-l);color:var(--ink)}
 
 <div id="menu" class="ov show"><div class="panel">
   <div class="logo"><span class="b">赤星</span><span class="o">火線</span><span class="by">By Nicken and Justin</span></div>
-  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v4.0.8</div>
+  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v4.0.9</div>
   <button class="acChip" id="acChip">登入／建立帳號</button>
   <div class="modes m3">
     <button class="mode sq k1" id="goC">經典模式<br><small>原本的 1v1 對戰</small></button>
@@ -2770,6 +2772,7 @@ function damage(v,dmg,att,zone){
   if(hv(v,'glass'))dmg=dmg*2;
   var before=v.hp;v.hp=Math.max(0,v.hp-dmg);v.hitFlash=1;
   var dealt=before-v.hp;att.st.hit++;att.st.dmg+=dealt;v.taken=(v.taken||0)+dealt;
+  if(G.tm&&dealt>0&&att!==v&&att.team!==v.team&&att.gi!=null)(v.hb||(v.hb={}))[att.gi]=1;   /* v4.0.9：記下這條命打過他的人（算助攻） */
   if(dealt>0&&att!==v){
     if(hv(v,'counter'))v.ctrT=3;
     var vf={};if(hv(att,'poison'))vf.ps=1;if(hv(att,'cocoa'))vf.cc=1;
@@ -2849,15 +2852,25 @@ function tmRayHit(own,ox,oy,oz,dx,dy,dz,tw){
 }
 var TMH={q:null};
 function tmName(p){return p.nm||(p.bot?'機器人':'玩家');}
-function tmFeed(att,v,hs){
+function tmFeed(att,v,hs,as){
   for(var s=0;s<humanCount();s++){var H_=HUD[s];if(!H_.kf)continue;var me=G.players[s],mine=att.team===me.team;
     var d=document.createElement('div');d.className='kfr'+(mine?' a':' b')+(att===me||v===me?' me':'');
-    d.innerHTML='<b>'+acEsc(tmName(att))+'</b><i>'+(hs?'爆頭':'擊倒')+'</i><b>'+acEsc(tmName(v))+'</b>';
+    var an=(as||[]).map(function(gi){var q=tmGi(gi);return q?tmName(q):'';}).filter(Boolean);
+    d.innerHTML='<b>'+acEsc(tmName(att))+'</b>'+(an.length?'<small> + '+acEsc(an.slice(0,2).join('、'))+'</small>':'')+'<i>'+(hs?'爆頭':'擊倒')+'</i><b>'+acEsc(tmName(v))+'</b>';
     H_.kf.insertBefore(d,H_.kf.firstChild);while(H_.kf.childNodes.length>5)H_.kf.removeChild(H_.kf.lastChild);
     (function(el){setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},6000);})(d);}
 }
+/* v4.0.9 助攻：這條命有打到傷害、但不是最後殺死的人 */
+function tmGi(gi){for(var i=0;i<G.players.length;i++)if(G.players[i].gi===gi)return G.players[i];return null;}
+function tmAssist(v,att){
+  var L=[];if(v.hb)for(var k in v.hb){var q=tmGi(+k);if(q&&q!==att&&q.team===att.team)L.push(q.gi);}v.hb={};return L;
+}
+function tmAssistGot(L,v){
+  (L||[]).forEach(function(gi){var q=tmGi(gi);if(!q)return;q.st.a=(q.st.a||0)+1;if(isLoc(q)&&!q.bot)showKn(q.i,'助攻　'+tmName(v),'k');});
+}
 function tmKilled(v,att,zone){
-  v.st.d=(v.st.d||0)+1;tmFeed(att,v,zone===2);mpKill(att,v,zone);
+  var as=tmAssist(v,att);tmAssistGot(as,v);
+  v.st.d=(v.st.d||0)+1;tmFeed(att,v,zone===2,as);mpKill(att,v,zone,as);
   if(v.bot&&v.ai)qlClose(v,v.ai,true,null,-2);
   if(tmAlive(v.team)===0)roundWin(att.team,true);
 }
@@ -2944,11 +2957,11 @@ function tmOver(w){
   var rt=$('#resT'),me=G.players[0],win=w===me.team;
   rt.textContent=win?'勝利！':'落敗';rt.style.color=win?'#D9583A':'#4B4C6E';
   $('#resS').innerHTML='<span style="color:#2f6fd6">'+G.score[0]+'</span> : <span style="color:#e8650f">'+G.score[1]+'</span>';
-  var h='<tr><th></th><th>擊倒</th><th>陣亡</th><th>傷害</th></tr>';
+  var h='<tr><th></th><th>擊倒</th><th>助攻</th><th>陣亡</th><th>傷害</th></tr>';
   [me.team,1-me.team].forEach(function(t){
     h+='<tr class="tmh"><td colspan="4">'+(t===me.team?'我方':'敵方')+'</td></tr>';
     G.players.filter(function(q){return q.team===t;}).sort(function(x,y){return y.st.k-x.st.k||y.st.dmg-x.st.dmg;}).forEach(function(q){
-      h+='<tr'+(isLoc(q)?' class="me"':'')+'><td>'+acEsc(tmName(q))+'</td><td>'+q.st.k+'</td><td>'+(q.st.d||0)+'</td><td>'+Math.round(q.st.dmg)+'</td></tr>';});});
+      h+='<tr'+(isLoc(q)?' class="me"':'')+'><td>'+acEsc(tmName(q))+'</td><td>'+q.st.k+'</td><td>'+(q.st.a||0)+'</td><td>'+(q.st.d||0)+'</td><td>'+Math.round(q.st.dmg)+'</td></tr>';});});
   $('#resTbl').innerHTML=h;
   resShow(acRecord());
   $('#over').classList.add('show');
@@ -2959,7 +2972,7 @@ function tmOver(w){
 /* ================= 回合流程 ================= */
 function startRound(D){
   restoreWorld();STUCK.length=0;
-  for(var i=0;i<G.players.length;i++)resetPlayer(G.players[i]);
+  for(var i=0;i<G.players.length;i++){resetPlayer(G.players[i]);G.players[i].hb={};}
   NET.tp++;
   clearFx();G.roundT=G.tm?RT5:ROUND_TIME;G.slowT=0;G.beepN=4;
   for(var s=0;s<humanCount();s++){var H_=HUD[s];H_.hitT=0;H_.ddT=0;H_.dmgT=0;}
@@ -4730,7 +4743,9 @@ function gunSVG(k){
 function renderCards(){
   for(var s=0;s<2;s++){var cur=SET['w'+s],h='';
     for(var i=0;i<WKEYS.length;i++){var k=WKEYS[i],W=WEAP[k];
-      h+='<div class="card'+(k===cur?' on':'')+'" data-k="'+k+'">'+gunSVG(k)+'<div class="cn">'+W.name+'</div><div class="cd">'+W.desc+'</div>'+
+      /* v4.0.9：裝了槍模（商店的槍皮）就換成那把槍的圖示 */
+      var mk=s===0?msGet()[k]:'',mit=mk?SHOP.filter(function(x){return x.k==='ms'&&x.w===k&&x.m===mk;})[0]:null,msrc=mit?shopIcon(k+'@'+mk):'';
+      h+='<div class="card'+(k===cur?' on':'')+'" data-k="'+k+'">'+(msrc?'<img class="gsk" alt="" src="'+msrc+'">':gunSVG(k))+'<div class="cn">'+W.name+(mit?' <span class="csk">'+acEsc(mit.name)+'</span>':'')+'</div><div class="cd">'+W.desc+'</div>'+
         ['傷害','射速','準度','機動'].map(function(n,j){return '<div class="sr"><span>'+n+'</span><i><b style="width:'+W.stat[j]+'%"></b></i></div>';}).join('')+'</div>';}
     $('#pc'+s+' .cards').innerHTML=h;}
 }
@@ -4853,7 +4868,7 @@ function sha256(str){
 
 var AC={pro:null,id:null,h:null,u:null,uk:null,board:{w:null,l:null},tab:'w',cloudOK:null,busy:false,boardT:0};
 var AC_KEY='rsf_acct_v1',AC_SESS='rsf_sess_v1',AC_PEP='redstar-fireline|acct|v1|';
-var APP_VER='v4.0.8';
+var APP_VER='v4.0.9';
 /* ---------- 段位：每 300 分一個段位，每段位分 III／II／I 三級（每級 100 分），大師不分級 ---------- */
 /* ---------- 等級：每場都有經驗值（練習也有），升一級要的經驗值逐級增加 ---------- */
 function lvNeed(lv){return 150+50*lv;}
@@ -5541,7 +5556,7 @@ function shopRows(pk,cur,have){
   var p=AC.pro,h='';
   pk.items.forEach(function(x){var S=shopItem(x.id),own=rkOwn(x.id),on=shopOn(S),bp=cur==='r'?shopRc(x.p):x.p;
     h+='<div class="shRow'+(on?' on':'')+'"><span class="shIc"><img alt="" src="'+shopIcon(x.w+'@'+x.m)+'"></span><span class="shNm">'+WEAP[x.w].name+' — '+acEsc(x.name)+'</span>'+
-      (on?shopBtn(x.id,'已裝備','on',true):(own?shopBtn(x.id,'裝備','eq'):shopBtn(x.id,shopCoin(bp,cur),'buy',have<bp)))+'</div>';});
+      (on?shopBtn(x.id,'已裝備','on'):(own?shopBtn(x.id,'裝備','eq'):shopBtn(x.id,shopCoin(bp,cur),'buy',have<bp)))+'</div>';});
   return h;
 }
 function shopRender(){
@@ -5580,7 +5595,7 @@ function shopPay(p,g,cur){
   if(cur==='g'){if(p.coin<g){toast('金幣不夠：還差 '+(g-p.coin));return false;}p.coin-=g;return '金幣 '+g;}
   var r=shopRc(g);if(p.rc<r){toast('排位幣不夠：還差 '+(r-p.rc));return false;}p.rc-=r;return '排位幣 '+r;
 }
-/* 一顆按鈕：沒買 → 扣款買下（買了直接裝備）；買了 → 裝備；已裝備 → 不能按 */
+/* 一顆按鈕：沒買 → 扣款買下（買了直接裝備）；買了 → 裝備；已裝備的槍模再按 → 取消裝備 */
 function shopAct(id){
   var p=AC.pro,it=shopItem(id);if(!p||!it)return;
   if(it.k==='pack'){var pr=shopPrice(it);if(pr<=0){toast('整組都已經擁有了');return;}var paid=shopPay(p,pr,SHOPC.cur);if(!paid)return;
@@ -5590,7 +5605,9 @@ function shopAct(id){
     if(it.rc){if(p.rc<it.p){toast('排位幣不夠：還差 '+(it.p-p.rc));return;}p.rc-=it.p;paid2='排位幣 '+it.p;}
     else{paid2=shopPay(p,it.p,SHOPC.cur);if(!paid2)return;}
     p.inv.push(id);sfx('card',true);toast('買到了：'+it.name+'（扣 '+paid2+'）');}
-  if(shopOn(it)){shopRender();return;}
+  if(shopOn(it)){   /* v4.0.9：已裝備的槍模再按一次 → 取消裝備，換回原本的槍 */
+    if(it.k==='ms'){var mo0=msGet();delete mo0[it.w];msSet(mo0);toast('已取消裝備：'+WEAP[it.w].name+' 換回原本的樣子');p.t=Date.now();acSaveMe();}
+    shopRender();return;}
   if(it.k==='ms'){var mo=msGet();mo[it.w]=it.m;msSet(mo);toast('已裝備：'+WEAP[it.w].name+' — '+it.name);}
   else if(it.k==='skin'){SET.skin=id;saveSet();}
   else if(it.k==='title')p.eq.t=it.v;
@@ -5961,7 +5978,7 @@ function mpClientHit(v,dmg,att,zone){
     sfx(zone===2?'head':(killed?'kill':'hit'));}}
 }
 function mpHurt(v,att,zone){mpTo(v.own,{t:'hu',v:v.gi,ax:r2(att.pos[0]),az:r2(att.pos[2])});}
-function mpKill(att,v,zone){if(MP.on&&MP.host)mpAll({t:'kl',a:att.gi,v:v.gi,z:zone});}
+function mpKill(att,v,zone,as){if(MP.on&&MP.host)mpAll({t:'kl',a:att.gi,v:v.gi,z:zone,as:as||[]});}
 function mpRx(m,E){
   if(!m||!m.t)return;
   if(m.t==='jl'){if(!MP.host){MP.mem=m.mem||[];MP.rem=+m.rem||0;MP.remAt=performance.now();rkSlotsMp();}return;}
@@ -5992,7 +6009,7 @@ function mpRx(m,E){
     break;
   case 'kl':var ka=P[m.a],kv=P[m.v];if(!ka||!kv)break;
     if(kv.alive){kv.alive=false;kv.deathT=0;kv.reloading=false;kv.hp=0;kv.hitFlash=1;}
-    ka.st.k++;if(m.z===2)ka.st.hs++;kv.st.d=(kv.st.d||0)+1;tmFeed(ka,kv,m.z===2);
+    ka.st.k++;if(m.z===2)ka.st.hs++;kv.st.d=(kv.st.d||0)+1;kv.hb={};tmAssistGot(m.as,kv);tmFeed(ka,kv,m.z===2,m.as);
     if(isLoc(ka))showKn(ka.i,m.z===2?'爆頭擊殺！':'擊殺！',m.z===2?'h':'k');
     if(isLoc(kv)){showKn(kv.i,m.z===2?'你被爆頭了':'你陣亡了','d');sfx('hurt');}
     break;
@@ -6175,7 +6192,7 @@ $('#skRow').addEventListener('click',function(e){var b=e.target.closest?e.target
    只有按「開房」或「加入」才會連網，單人、雙人同機完全不連線。 */
 var NET={on:false,host:false,cl:false,applying:false,buf:[],off:null,sendT:0,gT:0,tp:0,rtp:-1,cfg:null,remW:'rifle',myW:'rifle',mode:'classic',phx:0,rqT:0,pRx:0,stallW:false};
 var RM={role:null,stage:'idle',code:'',peer:null,cp:null,conn:null,mode:'classic',cfg:null,ready:[false,false],w:['rifle','rifle'],sid:0,lastRx:0,kaT:0,pickT:0,uiT:0,note:'',err:'',retry:false,tries:0};
-var NET_VER='rsf28',RM_PFX='redstarfl22-',NET_DELAY=110,PICK_TIME=20,MM_NAME={classic:'經典模式',event:'應變措施'};
+var NET_VER='rsf29',RM_PFX='redstarfl22-',NET_DELAY=110,PICK_TIME=20,MM_NAME={classic:'經典模式',event:'應變措施'};
 function r2(v){return Math.round(v*100)/100;}
 function r3(v){return Math.round(v*1000)/1000;}
 function isLoc(p){return !p.bot&&!p.remote;}
