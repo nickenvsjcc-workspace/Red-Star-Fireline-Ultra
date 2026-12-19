@@ -4667,6 +4667,11 @@ function fsEnter(land){FS.off=false;goFull(land,true);}
 (function(){var b=$('#fsBtn');if(!b)return;if(fsCan())document.body.classList.add('fsok');if(touchMode)document.body.classList.add('fst');fsIcon();
   ['touchstart','pointerdown','mousedown'].forEach(function(ev){b.addEventListener(ev,function(e){e.stopPropagation();},{passive:true});});
   b.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();if(fsOn())fsExit();else fsEnter(true);});})();
+/* ESC：在全螢幕時由瀏覽器取消全螢幕；不在全螢幕時再按一次 ESC 就重新進入（遊戲中這一下不會暫停，暫停改按 P） */
+window.addEventListener('keydown',function(e){
+  if(e.key!=='Escape'&&e.code!=='Escape')return;if(e.repeat||INTRO.on||KBS.cap||fsOn()||!fsCan())return;
+  fsEnter(G.state==='play');if(G.state==='play'){e.preventDefault();e.stopImmediatePropagation();}
+},true);
 ['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){document.addEventListener(ev,function(){if(!fsOn())FS.off=true;fsIcon();rectsDirty=true;});});
 function goFull(land,force){var d=document.documentElement;try{if(!document.fullscreenElement&&!document.webkitFullscreenElement&&(force||(touchMode&&!FS.off))){var f=d.requestFullscreen||d.webkitRequestFullscreen;if(f){var r=f.call(d);var lk=function(){try{if(land&&screen.orientation&&screen.orientation.lock){var q=screen.orientation.lock('landscape');if(q&&q.catch)q.catch(function(){});}}catch(e){}};if(r&&r.then)r.then(lk,function(){});else lk();}}}catch(e){}}
 function startMatch(two,ev,opt){
