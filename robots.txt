@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nickenvsjcc-workspace.github.io/Red-Star-Fireline-Ultra/sitemap.xml
