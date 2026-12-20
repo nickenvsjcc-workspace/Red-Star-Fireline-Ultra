@@ -676,6 +676,9 @@ body.nomo .kt i{-webkit-animation:none;animation:none;opacity:1;-webkit-transfor
 .bpIc{flex:none;width:calc(7*var(--u));display:flex;align-items:center;justify-content:center}.bpIc img{max-width:100%;max-height:calc(3.6*var(--u))}.bpIc .shSw{margin:0}
 .bpRn{flex:1;font-weight:700;line-height:1.2}.bpTg{flex:none;font-size:calc(1.4*var(--u));color:#5D5E73}.bpCell.can .bpTg{color:#D9583A;font-weight:800}
 .bpBdg{display:inline-flex;align-items:center;justify-content:center;width:calc(3*var(--u));height:calc(3*var(--u));border-radius:50%;color:#fff;font-style:normal;font-size:calc(1.6*var(--u))}
+.honPk{border:2px solid #20213F;border-radius:calc(1*var(--u));padding:calc(1*var(--u)) calc(1.2*var(--u));background:linear-gradient(135deg,#F3F6FF,#FFF7EE)}
+.honS{display:block;font-size:calc(1.4*var(--u));color:#5D5E73;font-weight:600}.honL .shSw{filter:grayscale(.6);opacity:.7}
+.honLock{font-size:calc(1.5*var(--u));color:#5D5E73;font-weight:700;white-space:nowrap;padding:0 calc(.6*var(--u))}
 .mode.k5{background:#fff;color:#20213F;border:2px solid #20213F}.mode.k5 small{color:#D9583A;opacity:1;font-weight:700}
 .shX{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:50%;width:calc(4*var(--u));height:calc(4*var(--u));font-size:calc(2.6*var(--u));line-height:1;cursor:pointer;flex:none}
 .shCur{display:flex;align-items:center;gap:calc(.8*var(--u));padding:calc(1*var(--u)) calc(2.4*var(--u));background:#EDEEEA;font-size:calc(1.6*var(--u));border-bottom:1px solid #C9CAC3}
@@ -1027,7 +1030,7 @@ body{background:var(--paper-l);color:var(--ink)}
 
 <div id="menu" class="ov show"><div class="panel">
   <div class="logo"><span class="b">赤星</span><span class="o">火線</span><span class="by">By Nicken and Justin</span></div>
-  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v4.3.3</div>
+  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v4.3.4</div>
   <button class="acChip" id="acChip">登入／建立帳號</button>
   <div class="modes m3">
     <button class="mode sq k1" id="goC">經典模式<br><small>原本的 1v1 對戰</small></button>
@@ -1186,7 +1189,7 @@ body{background:var(--paper-l);color:var(--ink)}
   <div class="rkTop"><div class="rkBadge" id="rkBadge">V</div><div class="rkInfo"><div class="rkName" id="rkName">青銅 V</div><div class="rkBar"><i id="rkBarI"></i></div><div class="rkTx" id="rkTx"></div></div></div>
   <div class="rkSeason" id="rkSeason"></div>
   <div class="rkGrid" id="rkGrid"></div>
-  <div class="help rkHelp">5 打 5，同段位一起配對，湊不滿 10 個人就用機器人補位；開打前投票選地圖，先贏 4 回合的隊伍獲勝。<br>按「一鍵匹配」直接開始找人；排位贏一場 +20 金幣、+10 排位幣（26T 測試賽季不給；輸了不扣錢，只扣排位分）。</div>
+  <div class="help rkHelp">5 打 5，同段位一起配對，湊不滿 10 個人就用機器人補位；開打前投票選地圖，先贏 4 回合的隊伍獲勝。<br>按「一鍵匹配」直接開始找人；正式賽季每場報名費 200 金幣，全部進這一季的獎池；排位贏一場 +20 金幣、+10 排位幣（26T 測試賽季免報名費、不給獎勵）。賽季結束時全服排行榜前三名分獎池 50%／30%／20%，並拿到冠軍槍皮、亞軍塗裝、季軍塗裝（在商店最上面裝備），所有人依名次拿排位幣。</div>
   <div class="modes">
     <button class="mode p1" id="rk1">一鍵匹配<br><small>贏一場 +20 金幣、+10 排位幣</small></button>
     <button class="mode p2 no2p" id="rk2">雙人同機<br><small>兩人同隊</small></button>
@@ -1899,7 +1902,11 @@ var SKINS={
   gold:{name:'黃金',lv:15,c:{dark:[.5,.37,.1],mid:[1,.8,.26],blk:[.28,.2,.06],wood:[.9,.67,.18],olive:[.95,.75,.22],acc:[1,.97,.75]},em:.45},
   neon:{name:'霓虹',lv:1,shop:true,c:{dark:[.05,.06,.1],mid:[.1,.78,.86],blk:[.03,.03,.06],wood:[.12,.14,.2],olive:[.08,.6,.7],acc:[1,.25,.7]},em:.75},
   obs:{name:'黑曜',lv:1,shop:true,c:{dark:[.07,.05,.1],mid:[.16,.12,.22],blk:[.03,.02,.05],wood:[.22,.16,.3],olive:[.2,.14,.28],acc:[.66,.4,1]},em:.7},
-  nova:{name:'幻星',lv:1,shop:true,c:{dark:[.2,.1,.32],mid:[.55,.32,.86],blk:[.1,.05,.16],wood:[.8,.62,.2],olive:[.62,.38,.9],acc:[1,.86,.4]},em:.65}
+  nova:{name:'幻星',lv:1,shop:true,c:{dark:[.2,.1,.32],mid:[.55,.32,.86],blk:[.1,.05,.16],wood:[.8,.62,.2],olive:[.62,.38,.9],acc:[1,.86,.4]},em:.65},
+  /* v4.3.4 賽季榮譽（全服前三名，不能買）：冠軍槍皮「赤星電弧」＝深藍黑碳纖維機身、鋼件變成發光的電弧藍、子彈是藍色電光球 */
+  champ:{name:'赤星電弧',lv:1,honor:1,c:{dark:[.05,.07,.12],mid:[.2,.72,1],blk:[.02,.03,.06],wood:[.07,.11,.2],olive:[.09,.14,.26],acc:[.35,.85,1]},em:1,glow:1,orb:1},
+  silv:{name:'星銀',lv:1,honor:1,c:{dark:[.5,.54,.6],mid:[.9,.93,.97],blk:[.22,.24,.28],wood:[.72,.76,.82],olive:[.62,.66,.73],acc:[.55,.8,1]},em:.6},
+  bron:{name:'赤銅',lv:1,honor:1,c:{dark:[.3,.16,.08],mid:[.78,.46,.24],blk:[.14,.07,.04],wood:[.56,.3,.15],olive:[.66,.38,.19],acc:[1,.72,.45]},em:.55}
 };
 var SKIN_KEYS=['std','night','mars','lava','gold','neon','obs','nova'];
 /* parts: [x,y,z, 寬,高,長, 顏色, 旋轉X, 標籤] */
@@ -2025,7 +2032,8 @@ function tpLeft(G2,HK,tb,ay,cp,sp,kick,Sy,out){var wq=[0,0,0],ldz=0;
 /* v4.1.5 槍模（商店造型）的材質對到塗裝的顏色：機匣深色、金屬中間色、黑色細節、沙色／橄欖色；黃銅、彈殼、發光的瞄具不變 */
 var MSROLE={hmal:'dark',hmbl:'dark',hmod:'dark',hmpl:'blk',hmrb:'blk',hmdk:'blk',hmsp:'blk',hmbr2:'blk',hmrc:'blk',hmst:'mid',hmbr:'mid',hmwd:'wood',hmwd2:'wood',hmtn:'olive',hmtan:'olive',hmog:'olive',hmplm:'blk',cwwd:'wood',cwdw:'wood',cwbs:'dark',cwgm:'blk',mat:'dark',vrec:'dark',vmag:'dark',grp:'blk',stl:'mid',vstl:'mid',vbar:'mid',tan:'olive',vtan:'olive',vrcs:'wood',blk:'blk',vblk:'blk'};
 function gunCol(p,k){if(p.phxT>0)return GOLD;if(p.w==='revolver')return GOLDW[k]||GOLD;if(MSC[k]){var sk_=p.skin&&p.skin!=='std'?SKINS[p.skin]:null,ro_=MSROLE[k];return sk_&&ro_&&sk_.c[ro_]?sk_.c[ro_]:MSC[k];}var S=SKINS[p.skin]||SKINS.std;return S.c[k]||WCOL[k]||WCOL.dark;}
-function gunEm(p,k){if(p.phxT>0)return 0.3;if(p.w==='revolver')return 0.18;if(k==='red')return 1;if(k==='lens')return 0.35;return k==='acc'?((SKINS[p.skin]||SKINS.std).em):0;}
+function gunEm(p,k){if(p.phxT>0)return 0.3;if(p.w==='revolver')return 0.18;if(k==='red')return 1;if(k==='lens')return 0.35;var S_=SKINS[p.skin]||SKINS.std;if(S_.glow&&(k==='mid'||MSROLE[k]==='mid'))return 0.85;   /* 冠軍槍皮：鋼件發出電弧藍光 */
+  return k==='acc'?S_.em:0;}
 var GOLD=[1,.78,.22],GOLDT={torso:[1,.78,.22],arm:[.94,.68,.16],head:[1,.86,.42],visor:[1,.97,.78],leg:[.84,.6,.13]};
 var WKEYS=['rifle','smg','lmg','sniper','shotgun'];
 
@@ -2715,7 +2723,7 @@ function shoot0(p,e){
     var b=BUL[bulI++%BUL.length];
     b.on=true;b.vis=false;b.sid=sid;b.own=p.i;b.w=p.w;b.x=ex;b.y=ey;b.z=ez;b.vx=dx*V;b.vy=dy*V;b.vz=dz*V;b.d=0;b.life=2.2;
     b.bnc=hv(p,'bounce')?1:0;b.ex=hv(p,'explode')&&(!multi||k<3);b.tr=k<(multi?3:1);b.mx=mx;b.my=my;b.mz=mz;b.multi=multi;S.n++;
-    b.g=hv(p,'newton')?4:1;b.ap=hv(p,'ap')?1:0;b.wr=hv(p,'wrecker')?1:0;
+    b.g=hv(p,'newton')?4:1;b.ap=hv(p,'ap')?1:0;b.wr=hv(p,'wrecker')?1:0;b.orb=!!(SKINS[p.skin]&&SKINS[p.skin].orb)&&!W.bow;
     if(k<3)out.push([r2(ex),r2(ey),r2(ez),r2(b.vx),r2(b.vy),r2(b.vz),b.ex?1:0,b.bnc,b.g,b.ap]);
   }
   /* 後座力：每把槍有固定的上飄和左右擺動模式（壓得住就打得準），開鏡時小一點 */
@@ -2730,7 +2738,7 @@ function shoot0(p,e){
 /* 線上對戰：對手開的槍在這邊只做畫面（子彈飛行、火花），不算傷害 */
 function bulVis(pr,w,own){
   for(var i=0;i<pr.length;i++){var q=pr[i],b=BUL[bulI++%BUL.length];
-    b.on=true;b.vis=true;b.sid=0;b.own=own;b.w=w;b.x=q[0];b.y=q[1];b.z=q[2];b.vx=q[3];b.vy=q[4];b.vz=q[5];b.d=0;b.life=2.2;b.ex=!!q[6];b.bnc=q[7]|0;b.g=q[8]||1;b.ap=q[9]|0;b.wr=0;b.tr=true;b.mx=q[0];b.my=q[1]-0.1;b.mz=q[2];b.multi=WEAP[w]&&WEAP[w].pel>1;}
+    b.on=true;b.vis=true;b.sid=0;b.own=own;b.w=w;b.x=q[0];b.y=q[1];b.z=q[2];b.vx=q[3];b.vy=q[4];b.vz=q[5];b.d=0;b.life=2.2;b.ex=!!q[6];b.bnc=q[7]|0;b.g=q[8]||1;b.ap=q[9]|0;b.wr=0;b.tr=true;b.mx=q[0];b.my=q[1]-0.1;b.mz=q[2];b.multi=WEAP[w]&&WEAP[w].pel>1;var op_=G.players&&G.players[own];b.orb=!!(op_&&SKINS[op_.skin]&&SKINS[op_.skin].orb);}
 }
 function bulEnd(b){b.on=false;if(!b.vis){var S=SHOTS[b.sid];if(S)S.n--;}}
 function bulStep(dt){
@@ -2758,7 +2766,7 @@ function bulStep(dt){
       var hx=ox+dx*tw,hy=oy+dy*tw,hz=oz+dz*tw,nx0=0,ny0=0,nz0=0;if(hax===0)nx0=hsg;else if(hax===1)ny0=hsg;else nz0=hsg;
       if(b.tr||!b.multi){var dc=DECALS[decI++%DECALS.length],ds=b.multi?0.06:(W.scope?0.12:0.09);dc.on=true;dc.x=hx+nx0*0.004;dc.y=hy+ny0*0.004;dc.z=hz+nz0*0.004;
         dc.sx=hax===0?0.01:ds;dc.sy=hax===1?0.01:ds;dc.sz=hax===2?0.01:ds;
-        spawnParts(hx,hy,hz,nx0,ny0,nz0,[hb_.c[0]*0.7,hb_.c[1]*0.7,hb_.c[2]*0.7],b.multi?1:4,2.6);}
+        spawnParts(hx,hy,hz,nx0,ny0,nz0,[hb_.c[0]*0.7,hb_.c[1]*0.7,hb_.c[2]*0.7],b.multi?1:4,2.6);if(b.orb)spawnParts(hx,hy,hz,nx0,ny0,nz0,[.45,.85,1],b.multi?3:10,4.5);}
       if(b.ex){var S2=b.vis?null:SHOTS[b.sid];var dm=boomAt(hx,hy,hz,S2?S2.p:G.players[b.own],S2?tg:null,W.dmg[1]*0.6);if(S2)S2.tot+=dm;}
       if(b.wr&&!b.vis&&!hb_.hard&&!b.ap)wreckHit(hb_,[hx,hy,hz],hax,hsg,true);
       if((b.w==='bow'||b.w==='gbow')&&b.bnc<=0){if(STUCK.length>14)STUCK.shift();var sp_=Math.sqrt(b.vx*b.vx+b.vy*b.vy+b.vz*b.vz)+1e-6;STUCK.push({x:hx,y:hy,z:hz,dx:b.vx/sp_,dy:b.vy/sp_,dz:b.vz/sp_,life:6});}
@@ -2774,6 +2782,9 @@ function bulStep(dt){
 }
 function bulClear(){for(var i=0;i<BUL.length;i++)BUL[i].on=false;SHOTS={};}
 /* 子彈的光跡：從槍口拉到子彈目前的位置，最長 1.6 公尺 */
+var MSph=null;function orbMesh(){if(MSph)return MSph;var V=[],I=[],NA=14,NB=9,a,b,i,j;for(i=0;i<=NB;i++){b=i/NB*PI;for(j=0;j<=NA;j++){a=j/NA*TAU;var x=Math.sin(b)*Math.cos(a),y=Math.cos(b),z=Math.sin(b)*Math.sin(a);V.push(x*0.5,y*0.5,z*0.5,x,y,z,1,1,1);}}
+  for(i=0;i<NB;i++)for(j=0;j<NA;j++){var p0=i*(NA+1)+j,p1=p0+NA+1;I.push(p0,p0+1,p1,p0+1,p1+1,p1);}return (MSph=mkMesh(V,I));}
+function orbDraw(m,sm,r,g,b){gl.uniformMatrix4fv(U.uMd,false,m);gl.uniform3f(U.uCol,r,g,b);gl.drawElements(gl.TRIANGLES,sm.n,gl.UNSIGNED_SHORT,0);}
 function drawBul(){
   var any=false;
   for(var k=0;k<STUCK.length;k++){var st=STUCK[k];st.life-=0.016;drawArrow(st.x+st.dx*0.12,st.y+st.dy*0.12,st.z+st.dz*0.12,st.dx,st.dy,st.dz,0.62);}
@@ -2785,6 +2796,17 @@ function drawBul(){
     var tx=b.mx,ty=b.my,tz=b.mz,ddx=b.x-tx,ddy=b.y-ty,ddz=b.z-tz,dl=Math.sqrt(ddx*ddx+ddy*ddy+ddz*ddz);
     if(dl>1.6){tx=b.x-ux*1.6;ty=b.y-uy*1.6;tz=b.z-uz*1.6;dl=1.6;}if(dl<0.05)continue;
     var dx=b.x-tx,dy=b.y-ty,dz=b.z-tz,hz=Math.sqrt(dx*dx+dz*dz);
+    if(b.orb){   /* v4.3.4 冠軍槍皮：藍色電光球（藍色外殼＋亮核心＋閃爍的電弧＋淡淡的尾跡；用一般混色，亮背景上也是藍的） */
+      var ry_=Math.atan2(-dx,-dz),rx_=Math.atan2(dy,hz),fk=0.8+0.2*Math.sin(performance.now()*0.05+i),sm=orbMesh();
+      gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+      mId(MC);mT(MC,(tx+b.x)/2,(ty+b.y)/2,(tz+b.z)/2);mRY(MC,ry_);mRX(MC,rx_);mS(MC,0.035,0.035,dl);setA(0.35);cube3(MC,.2,.55,1);
+      bindMesh(sm);for(var o_=0;o_<3;o_++){var g_=o_/3,ox_=b.x-dx*g_,oy_=b.y-dy*g_,oz_=b.z-dz*g_,k_=1-g_*0.55;   /* 同一格畫面裡拉出三顆，越後面越淡（子彈速度不變） */
+        mId(MC);mT(MC,ox_,oy_,oz_);mS(MC,0.26*fk*k_,0.26*fk*k_,0.26*fk*k_);setA(0.28*k_);orbDraw(MC,sm,.1,.42,1);
+        mId(MC);mT(MC,ox_,oy_,oz_);mS(MC,0.15*k_,0.15*k_,0.15*k_);setA(0.75*k_);orbDraw(MC,sm,.12,.6,1);
+        mId(MC);mT(MC,ox_,oy_,oz_);mS(MC,0.075*k_,0.075*k_,0.075*k_);setA(0.95*k_);orbDraw(MC,sm,.78,.95,1);}
+      bindMesh(MCube);for(var a_=0;a_<4;a_++){var t1=Math.random()*TAU,t2=Math.random()*TAU,L_=0.1+Math.random()*0.12;
+        mId(MC);mT(MC,b.x,b.y,b.z);mRY(MC,t1);mRX(MC,t2);mT(MC,0,0,L_*0.5);mS(MC,0.009,0.009,L_);setA(0.95);cube3(MC,.55,.85,1);}
+      gl.blendFunc(gl.SRC_ALPHA,gl.ONE);continue;}
     mId(MC);mT(MC,(tx+b.x)/2,(ty+b.y)/2,(tz+b.z)/2);mRY(MC,Math.atan2(-dx,-dz));mRX(MC,Math.atan2(dy,hz));mS(MC,0.018,0.018,dl);
     setA(0.85);cube3(MC,1,.86,.5);}
   if(any){gl.disable(gl.BLEND);gl.depthMask(true);setEm(0);setA(1);}
@@ -3985,7 +4007,7 @@ function step(rdt){
     if(q.shk)q.shk*=Math.exp(-15*rdt);
     if(q.remote)q.lastShot=(q.lastShot||0)+dt;
     var Wq_=WEAP[visW(q)];if(Wq_&&Wq_.panC&&q.lastShot<0.15&&!q.reloading)q.pan=((q.pan||0)+dt*8)%TAU;   /* v4.1.9 DP-27 開火時圓盤彈匣轉動 */
-    if(q.msk&&q.msk.lmg==='minigun'&&q.w==='lmg'){var sT=(q.lastShot<0.2||q.vm.equip<0.98||q.scoped||q.mgWant||(q.reloading&&q.reloadT<q.reloadMax*0.1))?30:0;   /* 換完彈槍管空轉一下 */q.spinV=(q.spinV||0)+(sT-(q.spinV||0))*ek(sT?7:1.3,dt);q.spin=((q.spin||0)+Math.min(q.spinV*dt,0.3))%TAU;}   /* v4.3.3 畫面上的轉動每一格最多轉 0.3 弧度（六根槍管間隔 1.05）：避免轉太快時像車輪錯覺一樣看起來變慢、停住或倒轉；真正的轉速和射速不變 */
+    if(q.msk&&q.msk.lmg==='minigun'&&q.w==='lmg'){var sT=(q.lastShot<0.2||q.vm.equip<0.98||q.scoped||q.mgWant||(q.reloading&&q.reloadT<q.reloadMax*0.1))?30:0;   /* 換完彈槍管空轉一下 */q.spinV=(q.spinV||0)+(sT-(q.spinV||0))*ek(sT?7:1.3,dt);q.spin=((q.spin||0)+Math.min(q.spinV*dt,0.3))%TAU;if(q.lastShot<0.12&&!q.reloading)q.bph=((q.bph||0)+dt/(WEAP.lmg.dt||0.06))%1;}   /* v4.3.3 畫面上的轉動每一格最多轉 0.3 弧度（六根槍管間隔 1.05）：避免轉太快時像車輪錯覺一樣看起來變慢、停住或倒轉；真正的轉速和射速不變 */
     var v=q.vm;v.kick*=Math.exp(-14*dt);v.equip=Math.min(1,v.equip+dt*2.8);}
   bulStep(dt*wsl);if(WDIRTY){WDIRTY=false;rebuildMW();}
   updFx(dt*wsl);
@@ -4107,7 +4129,10 @@ function drawGun(F,o,w,A,fl){
   for(var i=0;i<M.dyn.length;i++){q=M.dyn[i];var tg=q[8],oy=0,oz=0;
     if(tg==='clip'&&!(A&&A.clip>=0))continue;   /* v4.2.0 莫辛-納甘裝填的子彈：只有換彈時才畫 */
     var ox=0,orx=0;if(A){if(tg==='mag'){oy=A.mag||0;ox=A.magX||0;orx=A.magR||0;oz=A.magZ||0;}else if(tg==='bolt')oz=A.bolt||0;else if(tg==='pump')oz=A.pump||0;else if(tg==='clip')oy=A.clip;else if(tg==='hammer')orx=-(A.ham||0)*0.7;
-      else if(tg==='belt'&&A.belt!=null&&A.belt<1){var Bt=WEAP[w].belt,bj=beltIdx(WEAP[w],q);if(Bt&&bj>=0){var br=Bt.rest[bj],bh=Bt.hang[bj],be=A.belt;   /* v4.3.2 Minigun 彈鏈：垂下來（跟著彈箱）↔ 接回供彈口 */
+      else if(tg==='belt'){var Bt=WEAP[w].belt,bj=beltIdx(WEAP[w],q),bnL=Bt?Bt.rest.length:0;
+        if(Bt&&bj>=0&&A.bn!=null&&bj<bnL-A.bn)continue;   /* 剩下的子彈比彈鏈短：靠彈箱那邊的先沒有 */
+        if(Bt&&bj>=0&&A.bph&&!(A.belt<1)){var br0=Bt.rest[bj],bn1=bj<bnL-1?Bt.rest[bj+1]:[2*br0[0]-Bt.rest[bj-1][0],2*br0[1]-Bt.rest[bj-1][1]];ox=(bn1[0]-br0[0])*A.bph;oy=(bn1[1]-br0[1])*A.bph;}   /* 開火時每打一發，彈鏈往供彈口前進一節 */
+        if(Bt&&bj>=0&&A.belt!=null&&A.belt<1){var br=Bt.rest[bj],bh=Bt.hang[bj],be=A.belt;   /* v4.3.2 Minigun 彈鏈：垂下來（跟著彈箱）↔ 接回供彈口 */
         ox=lerp(bh[0]+(A.magX||0),br[0],be)-br[0];oy=lerp(bh[1]+(A.mag||0),br[1],be)-br[1];oz=lerp(A.magZ||0,0,be);}}}
     var pm=partMesh(q);bindMesh(pm);MX.set(F);
     if(tg==='spin'){var sc_=WEAP[w].spinC||[0,0];mT(MX,sc_[0],sc_[1],q[2]);mRZ(MX,o.spin||0);mT(MX,q[0]-sc_[0],q[1]-sc_[1],0);}   /* Minigun 槍管群組繞軸轉 */
@@ -4335,7 +4360,7 @@ function drawVM(p,asp){
     if(!p.reloading&&(p.lastShot<0.75||p.rackT>0)){t=p.rackT>0?clamp((0.5-p.rackT)/0.45,0,1):clamp((p.lastShot-0.1)/0.5,0,1);cyc=Math.sin(t*PI);if(W.rc==='win'&&p.rackT>0)cyc=Math.abs(Math.sin(t*2*PI));pumpZ=cyc*0.09;cyc*=0.4;}}   /* v4.2.0 溫徹斯特裝完：泵動護木前後抽兩次再歸零 */
   else if(p.reloading&&!W.bow){t=clamp(1-p.reloadT/p.reloadMax,0,1);var MPr=magPart(W);
     if(W.rc&&RC[W.rc]){RC[W.rc](t,!!p.rlEmpty,RLA,W,gripOf(W));rlOn=true;magY=RLA.my;boltZ=RLA.bolt;boltR=RLA.boltR;cyc=RLA.bump;bx+=RLA.g[3];by+=RLA.g[4];bz+=RLA.g[5];}   /* v4.2.0 冷戰之前：每把槍自己的換彈時間軸 */
-    else if(MPr&&gripOf(W).mode!=='cup'){rlAnim(t,MPr,gripOf(W),W.rlm,W);rlq=RLA.rt;magY=RLA.my;boltZ=RLA.bolt;cyc=RLA.bump;rlOn=true;if(W.tap){var tp_=(t-0.72)/0.07;if(tp_>0&&tp_<1){tp_=Math.sin(tp_*PI);magY-=0.01*tp_;cyc+=0.3*tp_;}}   /* v4.2.5 P90：插好後敲一下彈匣（只有 P90） */if(W.rlm&&W.rlm.drop){by+=rlq*0.06;bx-=rlq*0.03;}else{var nc_=W.rlm&&W.rlm.nocant?0.35:1;bx-=rlq*0.06*nc_;by+=rlq*0.085*nc_;bz+=rlq*0.04*nc_;}}   /* v4.1.8 Vector 換彈時把槍微微舉起，看得到彈匣掉下來 */   /* v3.7 新的換彈動作 */
+    else if(MPr&&gripOf(W).mode!=='cup'){RLA.em=!!p.rlEmpty;rlAnim(t,MPr,gripOf(W),W.rlm,W);rlq=RLA.rt;magY=RLA.my;boltZ=RLA.bolt;cyc=RLA.bump;rlOn=true;if(W.tap){var tp_=(t-0.72)/0.07;if(tp_>0&&tp_<1){tp_=Math.sin(tp_*PI);magY-=0.01*tp_;cyc+=0.3*tp_;}}   /* v4.2.5 P90：插好後敲一下彈匣（只有 P90） */if(W.rlm&&W.rlm.drop){by+=rlq*0.06;bx-=rlq*0.03;}else{var nc_=W.rlm&&W.rlm.nocant?0.35:1;bx-=rlq*0.06*nc_;by+=rlq*0.085*nc_;bz+=rlq*0.04*nc_;}}   /* v4.1.8 Vector 換彈時把槍微微舉起，看得到彈匣掉下來 */   /* v3.7 新的換彈動作 */
     else{rt=Math.sin(t*PI);if(t>0.15&&t<0.8)magY=-Math.sin((t-0.15)/0.65*PI)*0.24;}}
   else if(W.bolt&&p.lastShot<1.1){t=clamp((p.lastShot-0.25)/0.75,0,1);cyc=Math.sin(t*PI);if(W.rc==='mosin'){var mb_=mosinBolt(t);boltR=mb_[0];boltZ=mb_[1];cyc*=0.6;}else boltZ=cyc*0.08;}   /* v4.2.0 莫辛-納甘每發都是：抬起 → 後拉 → 前推 → 壓下 */
   else if(W.pump&&p.lastShot<0.75){t=clamp((p.lastShot-0.1)/0.5,0,1);cyc=Math.sin(t*PI);pumpZ=cyc*0.09;cyc*=0.4;}
@@ -4347,7 +4372,7 @@ function drawVM(p,asp){
     var mir=g===1,me=ak?(p.akS===(mir?1:0)):true,gx=ak?(mir?-(0.2-v.sx):0.2+v.sx):bx;   /* 不狂戰士：左右各一把，剛開火的那把後座力大 */
     mId(MB);mT(MB,gx,by,bz+(ak?0.03:0));mRX(MB,rX*(ak&&!me?0.35:1));mRY(MB,mir?-rY:rY);mRZ(MB,mir?-rZ:rZ);mS(MB,mir?-vs:vs,vs,vs);
     if(mir)gl.frontFace(gl.CW);   /* 鏡像的那把三角形方向相反 */
-    drawGun(MB,p,visW(p),{belt:rlOn&&RLA.bl!=null?RLA.bl:1,mag:magY,magX:rlOn?RLA.mx:0,magR:rlOn?RLA.mr:0,magZ:rlOn?RLA.mz:0,bolt:boltZ,boltR:boltR,pump:pumpZ,ham:W.rc==='win'?clamp(pumpZ/0.09,0,1):0,clip:(rlOn&&W.rc)?RLA.clip:-1},0);
+    drawGun(MB,p,visW(p),{belt:rlOn&&RLA.bl!=null?RLA.bl:1,bn:rlOn&&RLA.bl!=null?(RLA.bn>=0?RLA.bn:p.ammo):p.ammo,bph:rlOn?0:(p.bph||0),mag:magY,magX:rlOn?RLA.mx:0,magR:rlOn?RLA.mr:0,magZ:rlOn?RLA.mz:0,bolt:boltZ,boltR:boltR,pump:pumpZ,ham:W.rc==='win'?clamp(pumpZ/0.09,0,1):0,clip:(rlOn&&W.rc)?RLA.clip:-1},0);
     if(SG.dot&&!ak){setEm(1);MC.set(MB);mT(MC,SG.dot[0],SG.dot[1],SG.dot[2]);mS(MC,0.0045,0.0045,0.002);cube3(MC,1,.15,.15);setEm(0);}
     bindMesh(MRnd);
     if(W.bow){   /* 弓：右手捏著弦往後拉，左手握弓身 */
@@ -4461,7 +4486,9 @@ function rlBelt(t,MP,gp,W){
   R.rt=t<0.12?sm_(t/0.12):(t>0.88?1-sm_((t-0.88)/0.12):1);
   var G=[gp.lx,gp.bot,gp.lz],tip=function(e,dy){return [lerp(B.hang[n][0],B.rest[n][0],e)-0.004,lerp(B.hang[n][1]+dy,B.rest[n][1],e),bz];},
       han=function(dy){return [mx,my+mh/2+0.008+dy,mz];};
-  if(t<0.08){u=sm_(t/0.08);h=rcL(G,tip(1,0),u);hw=lerp(gp.hw,0.016,u);}                             /* 左手去抓供彈口的彈鏈 */
+  var em=!!R.em;R.bn=t<0.45?(em?0:-1):99;   /* 打光了（空倉）：彈鏈已經全部被吃進槍裡 */
+  if(em&&t<0.24){u=sm_(t/0.24);bl=0;h=rcL(G,han(0),u);hw=lerp(gp.hw,mw*0.5,u);}                     /* 空倉：左手直接去提彈箱 */
+  else if(t<0.08){u=sm_(t/0.08);h=rcL(G,tip(1,0),u);hw=lerp(gp.hw,0.016,u);}                             /* 左手去抓供彈口的彈鏈 */
   else if(t<0.18){u=sm_((t-0.08)/0.1);bl=1-u;h=tip(bl,0);}                                            /* 拔下來，彈鏈垂到彈箱旁邊 */
   else if(t<0.24){u=sm_((t-0.18)/0.06);bl=0;h=rcL(tip(0,0),han(0),u);hw=lerp(0.016,mw*0.5,u);}       /* 手移到彈箱把手 */
   else if(t<0.42){u=(t-0.24)/0.18;bl=0;d=1.05*u*u;h=han(-d);hw=mw*0.5;}                             /* 舊彈箱連彈鏈拿到畫面外 */
@@ -5142,7 +5169,7 @@ function sha256(str){
 
 var AC={pro:null,id:null,h:null,u:null,uk:null,board:{w:null,l:null},tab:'w',cloudOK:null,busy:false,boardT:0};
 var AC_KEY='rsf_acct_v1',AC_SESS='rsf_sess_v1',AC_PEP='redstar-fireline|acct|v1|';
-var APP_VER='v4.3.3';
+var APP_VER='v4.3.4';
 /* ---------- 段位：每 300 分一個段位，每段位分 III／II／I 三級（每級 100 分），大師不分級 ---------- */
 /* ---------- 等級：每場都有經驗值（練習也有），升一級要的經驗值逐級增加 ---------- */
 function lvNeed(lv){return 150+50*lv;}
@@ -5750,6 +5777,7 @@ function rkMig(p){
   if(p.sz!==1){if((+p.pts||0)>0)p.mmr=Math.round(clamp(1000+((+p.pts||0)-300)*0.5,700,1700));p.pts=0;p.sp=0;p.rs=0;p.sz=1;}
   if(!(p.mmr>0))p.mmr=1000;if(!(p.coin>=0))p.coin=300;
   var sk=ssKey();if(sk&&p.ss!==sk){   /* 換賽季：上一季的段位往下三段（級數不變），最低青銅 V；第一季從青銅 V 開始 */
+    if(p.sz===1&&p.ss&&(+p.pts||0)>0)p.lsp={s:p.ss,pts:+p.pts||0};   /* v4.3.4 上一季最後的排位分，賽季結算排名用 */
     if(p.ss>=109&&p.ss<sk){var r0=rkOf(p.pts),t0=r0.t-3,d0=r0.d;if(t0<0){t0=0;d0=0;}p.pts=rkBase(t0,d0);}else p.pts=0;
     p.sp=0;p.pf=0;p.rs=0;p.ss=sk;}
   if(!(p.cr>=0))p.cr=100;p.cr=Math.min(100,p.cr);if(!(p.rc>=0))p.rc=0;
@@ -5761,7 +5789,7 @@ function rkMig(p){
 }
 /* v4.1.7 作者贈送：JC、Beta 各 100,000 金幣（每個帳號只會加一次） */
 var GIFTS=[{id:'g20261219',to:['5ucrqzras8','jmzptt6hwm'],coin:100000}];
-function giftCheck(){var p=AC.pro;if(!p||!AC.id)return;var got=false;GIFTS.forEach(function(g){if(g.to.indexOf(AC.id)<0||String(p.gf||'').indexOf(g.id+',')>=0)return;p.gf=String(p.gf||'')+g.id+',';p.coin=(+p.coin||0)+g.coin;got=g;});
+function giftCheck(){try{ssSettle();}catch(e){}var p=AC.pro;if(!p||!AC.id)return;var got=false;GIFTS.forEach(function(g){if(g.to.indexOf(AC.id)<0||String(p.gf||'').indexOf(g.id+',')>=0)return;p.gf=String(p.gf||'')+g.id+',';p.coin=(+p.coin||0)+g.coin;got=g;});
   if(got){p.t=Date.now();var d=acLoad();d.pro[AC.id]=p;acSave(d);acPush();setTimeout(function(){toast('收到作者贈送的 '+got.coin.toLocaleString()+' 金幣！');},600);}}
 function acSaveMe(){if(!AC.pro)return;var d=acLoad();d.pro[AC.id]=AC.pro;acSave(d);acPush();acRender();}
 function myTitle(lv){var t=AC.pro&&AC.pro.eq&&AC.pro.eq.t;return t||titleOf(lv);}
@@ -5770,14 +5798,69 @@ var RKP={v:null};
 function rkPoolLocal(){var v=0;try{v=+lsGet('rsf_pool')||0;}catch(e){}return v;}
 function rkPoolGet(){
   if(!acCloud())return Promise.resolve(RKP.v=rkPoolLocal());
-  return acFetch('pro/~pool.json').then(function(o){RKP.v=(o&&typeof o==='object')?(+o.pool||0):0;return RKP.v;},function(){return RKP.v=rkPoolLocal();});
+  return acFetch(ssPoolPath()).then(function(o){RKP.v=(o&&typeof o==='object')?(+o.pool||0):0;return RKP.v;},function(){return RKP.v=rkPoolLocal();});
 }
 function rkPoolAdd(n){
   try{lsSet('rsf_pool',String(rkPoolLocal()+n));}catch(e){}
   if(RKP.v!=null)RKP.v+=n;
   if(!acCloud())return;
-  acFetch('pro/~pool.json').then(function(o){var v=((o&&typeof o==='object')?(+o.pool||0):0)+n;RKP.v=v;return acPut('pro/~pool.json',{n:'獎池',pts:-1,pool:v,t:Date.now()});}).then(null,function(){});
+  var pth=ssPoolPath(),sk=ssKey();SSP.v=null;acFetch(pth).then(function(o){var v=((o&&typeof o==='object')?(+o.pool||0):0)+n;RKP.v=v;return acPut(pth,{n:'獎池',pts:-1,s:sk,pool:v,t:Date.now()});}).then(null,function(){});
 }
+/* ================= v4.3.4 賽季結算：全服前三名的榮譽外觀、獎池、依名次給排位幣 =================
+   報名費：正式賽季（27S1 起）每打一場排位收 200 金幣，全部進這一季的獎池（世界伺服器 pro/~pool<賽季代號>）。
+   賽季結束時（全服排行榜，只算真人，機器人不在排行榜上）：
+     第 1 名：冠軍槍皮「赤星電弧」（所有槍都能用，子彈變成藍色電光球）＋ 獎池 50%
+     第 2 名：亞軍塗裝「星銀」＋ 獎池 30%
+     第 3 名：季軍塗裝「赤銅」＋ 獎池 20%
+   排位幣（依名次）：1 名 1500、2 名 1000、3 名 800、4–10 名 400、11–30 名 200、31–100 名 100；
+     100 名以外、這一季有打排位的人依最後段位：青銅 20、白銀 40、黃金 60、鑽石 100、黑曜 150、幻星（含星系傳奇）200。
+   榮譽外觀永久擁有，在商店最上面「賽季榮譽」裝備。
+   怎麼算排名：換賽季時每個帳號會把上一季最後的排位分存進 p.lsp（{s:賽季, pts}），
+   還沒換季的帳號 p.ss 還是上一季、p.pts 就是最後的分數；兩種一起排，誰先算都會得到一樣的結果。
+   第一個在新賽季上線的人把結果寫到 pro/~ssr<賽季代號>，之後每個人上線時照這份結算領自己的獎勵（p.srw 記已領過的賽季）。 */
+var HON_IDS=['champ','silv','bron'];
+var HON_RC=function(r){return r===1?1500:r===2?1000:r===3?800:r<=10?400:r<=30?200:r<=100?100:0;};
+var HON_TIER_RC=[20,40,60,100,150,200];
+var HON_POOL=[0.5,0.3,0.2];
+var RK_ENTRY=200;
+function ssPoolPath(k){return 'pro/~pool'+(k||ssKey())+'.json';}
+function ssFinalPts(p,k){if(!p||typeof p!=='object')return 0;if(p.sz===1&&p.ss===k)return +p.pts||0;if(p.lsp&&p.lsp.s===k)return +p.lsp.pts||0;return 0;}
+function ssStandings(all,k){var a=[];for(var id in all){var p=all[id];if(!p||typeof p!=='object'||p.del||id.charAt(0)==='~'||p.bot)continue;var v=ssFinalPts(p,k);if(v>0)a.push([id,String(p.n||'玩家').slice(0,12),v,+p.w||0]);}
+  a.sort(function(x,y){return y[2]-x[2]||y[3]-x[3]||(x[0]<y[0]?-1:1);});return a.slice(0,100).map(function(e){return [e[0],e[1],e[2]];});}
+var SSR={busy:false};
+function ssSettle(){
+  var p=AC.pro;if(!p||!AC.id||SSR.busy)return;rkMig(p);
+  var k=ssKey()-1;if(ssTest()||k<109)return;   /* 26T 測試賽季不結算；第一次結算是 27S1 結束（2027/04/01） */
+  if(!Array.isArray(p.srw))p.srw=[];if(p.srw.indexOf(k)>=0)return;
+  if(!acCloud())return;SSR.busy=true;
+  var path='pro/~ssr'+k+'.json';
+  acFetch(path).then(function(r){
+    if(r&&typeof r==='object'&&Array.isArray(r.top))return r;
+    return acFetch('pro.json').then(function(all){var top=ssStandings(all,k);
+      return acFetch(ssPoolPath(k)).then(function(o){return (o&&typeof o==='object')?(+o.pool||0):0;},function(){return 0;}).then(function(pool){
+        var rec={n:'賽季結算',pts:-1,k:k,top:top,pool:pool,t:Date.now()};return acPut(path,rec).then(function(){return rec;},function(){return rec;});});});
+  }).then(function(rec){SSR.busy=false;ssGrant(rec);},function(){SSR.busy=false;});
+}
+function ssGrant(rec){
+  var p=AC.pro;if(!p||!rec||!Array.isArray(rec.top))return;var k=rec.k;if(!Array.isArray(p.srw))p.srw=[];if(p.srw.indexOf(k)>=0)return;
+  var r=0;for(var i=0;i<rec.top.length;i++)if(rec.top[i][0]===AC.id){r=i+1;break;}
+  var mine=ssFinalPts(p,k),lines=[],rc=0,coin=0,item=null;
+  if(r){rc=HON_RC(r);if(r<=3){item=HON_IDS[r-1];coin=Math.floor((+rec.pool||0)*HON_POOL[r-1]);}}
+  else if(mine>0)rc=HON_TIER_RC[rkOf(mine).t];
+  p.srw.push(k);if(p.srw.length>12)p.srw=p.srw.slice(-12);
+  if(!r&&!mine){p.t=Date.now();acSaveMe();return;}   /* 這一季沒打排位：沒有獎勵 */
+  if(item){var had=rkOwn(item);if(!had)p.inv.push(item);var S=SHOP.filter(function(x){return x.id===item;})[0];
+    lines.push('<b>'+['冠軍槍皮','亞軍塗裝','季軍塗裝'][r-1]+'「'+SKINS[item].name+'」</b>'+(had?'（已經有了）':'')+'：永久擁有，可以在<b>商店最上面「賽季榮譽」</b>裝備'+(item==='champ'?'，開槍的子彈會變成藍色電光球':''));}
+  if(coin>0){p.coin+=coin;lines.push('獎池 '+Math.round(HON_POOL[r-1]*100)+'%：<b>'+coin.toLocaleString()+'</b> 金幣（這一季獎池共 '+(+rec.pool||0).toLocaleString()+'）');}
+  if(rc>0){p.rc+=rc;lines.push('排位幣 <b>+'+rc+'</b>'+(r?'（全服第 '+r+' 名）':'（最後段位 '+rankName(mine)+'）'));}
+  p.t=Date.now();acSaveMe();sfx('card',true);
+  var head=r&&r<=3?'恭喜！'+ssName(k)+' 全服第 '+r+' 名':ssName(k)+' 賽季結算';
+  setTimeout(function(){uiConfirm(head,(r?'你在 '+ssName(k)+' 全服排行榜排第 <b>'+r+'</b> 名（'+rankName(mine)+'）。\n':'你在 '+ssName(k)+' 的最後段位：<b>'+rankName(mine)+'</b>。\n')+lines.join('\n'),item?'去商店裝備':'好',function(){if(item){shopOpen('menu');SHOPC.view='';shopRender();$('#shopList').scrollTop=0;}});},900);
+}
+/* 獎池金額（排位大廳、商店顯示用） */
+var SSP={v:null,t:0};
+function ssPoolShow(cb){if(!acCloud()){cb(rkPoolLocal());return;}if(SSP.v!=null&&performance.now()-SSP.t<15000){cb(SSP.v);return;}
+  acFetch(ssPoolPath()).then(function(o){SSP.v=(o&&typeof o==='object')?(+o.pool||0):0;SSP.t=performance.now();cb(SSP.v);},function(){cb(SSP.v||0);});}
 /* ---------- 商店 ---------- */
 /* ================= 商店（v4.0.2 重新排版） =================
    版面由上往下：標題＋錢包 → 付款方式 → 一個個組合包區塊（名稱＋「整組」按鈕，下面一把槍一條長條）→ 其他商品。
@@ -5825,6 +5908,8 @@ var SHOP_OTHER=[
 ];
 /* 舊的程式（裝備、擁有判斷、選槍畫面的「造型」）用的扁平清單，從上面兩個表自動產生 */
 var SHOP=[];
+/* v4.3.4 賽季榮譽：只能靠賽季結算拿到，在商店最上面裝備 */
+['champ','silv','bron'].forEach(function(id,i){SHOP.push({id:id,k:'skin',name:['冠軍槍皮','亞軍塗裝','季軍塗裝'][i]+'「'+SKINS[id].name+'」',p:0,honor:i+1});});
 SHOP_PACKS.forEach(function(pk){
   pk.items.forEach(function(it){SHOP.push({id:it.id,k:'ms',w:it.w,m:it.m,name:it.name,p:it.p,pack:pk.id});});
   SHOP.push({id:pk.id,k:'pack',name:pk.name,p:pk.p,items:pk.items.map(function(it){return it.id;})});});
@@ -5908,6 +5993,14 @@ function shopRender(){
       '<div class="shHint">單買一把，或按「裝備」換成這把的模型，已裝備的再按一次換回原本的樣子；不要的可以出售，退還購買價的 75%</div>'+shopRows(pv,cur,have)+
       (pk_all(pv)?'<div class="shRow"><span class="shNm">整組出售（退還 '+Math.round(pv.p*SELL_RATE).toLocaleString()+' 金幣）</span><button class="shSell" data-sell="'+pv.id+'">整組出售</button></div>':'')+'</div>';
   }else{
+    var hp_=['第 1 名・子彈變成藍色電光球','第 2 名','第 3 名'];
+    h+='<div class="shPk honPk"><div class="shPkH"><span class="shPkN">賽季榮譽</span><span class="shPkS">每一季結束時全服排行榜前三名獲得・永久擁有・本季獎池 <b id="shPool">…</b> 金幣</span></div>';
+    HON_IDS.forEach(function(id,i){var K=SKINS[id],own=rkOwn(id),on=own&&SET.skin===id,c=K.c.mid,a=K.c.dark;
+      var sw='background:linear-gradient(135deg,rgb('+(a[0]*255|0)+','+(a[1]*255|0)+','+(a[2]*255|0)+') 45%,rgb('+(c[0]*255|0)+','+(c[1]*255|0)+','+(c[2]*255|0)+') 46%)'+(id==='champ'?';box-shadow:0 0 8px #3CC8FF':'');
+      h+='<div class="shRow'+(on?' on':'')+(own?'':' honL')+'"><span class="shIc"><i class="shSw" style="'+sw+'"></i></span><span class="shNm">'+['冠軍槍皮','亞軍塗裝','季軍塗裝'][i]+'「'+K.name+'」<small class="honS">'+hp_[i]+'</small></span>'+
+        (on?shopBtn(id,'已裝備','on'):(own?shopBtn(id,'裝備','eq'):'<span class="honLock">🔒 第 '+(i+1)+' 名獲得</span>'))+'</div>';});
+    h+='</div>';
+    setTimeout(function(){ssPoolShow(function(v){var e=$('#shPool');if(e)e.textContent=Number(v||0).toLocaleString();});},0);
     h+='<div class="pkList">';
     SHOP_PACKS.forEach(function(pk){
       var it=shopItem(pk.id),pr=shopPrice(it),price=shopPx(pr,cur),part=pr>0&&pr<pk.p;
@@ -5973,6 +6066,7 @@ function shopAct(id){
     shopBuy(it,pr,it.items.filter(function(x){return !rkOwn(x);}),function(paid){sfx('card',true);toast('買到了：'+it.name+'組合包（扣 '+paid+'）');shopRender();});return;}
   if(!rkOwn(id)){
     if(it.bp){toast('這是 S1 通行證的獎勵，不能用買的');return;}
+    if(it.honor){toast('賽季結束時全服第 '+it.honor+' 名才拿得到');return;}
     shopBuy(it,it.p,[id],function(paid){sfx('card',true);toast('買到了：'+it.name+'（扣 '+paid+'）');shopAct(id);});return;}
   if(shopOn(it)){   /* v4.0.9：已裝備的槍模再按一次 → 取消裝備，換回原本的槍 */
     if(it.k==='ms'){var mo0=msGet();delete mo0[it.w];msSet(mo0);toast('已取消裝備：'+WEAP[it.w].name+' 換回原本的樣子');p.t=Date.now();acSaveMe();}
@@ -6324,7 +6418,7 @@ function rkPtRender(){
 
 /* ---------- 排位大廳 ---------- */
 var RK={two:false,pick:false,timer:0,slots:null};
-function rkFee(p){return 0;}   /* v4.0.3：排位不收報名費 */
+function rkFee(p){return ssTest()?0:RK_ENTRY;}   /* v4.3.4：正式賽季每場 200 金幣，全部進這一季的獎池（26T 測試賽季免費） */
 function rkRender(){
   var p=AC.pro;if(!p)return;var R=rkOf(p.pts),fee=rkFee(p),nx=tierNext(p.pts);
   var bd=$('#rkBadge');bd.style.background=RK_C[R.t];bd.textContent=RK_R[R.d];
@@ -6338,7 +6432,8 @@ function rkRender(){
   $('#rkGrid').innerHTML=cells.map(function(c){return '<div><b>'+c[0]+'</b><i>'+c[1]+'</i></div>';}).join('');
   $('#rk1').disabled=!on;$('#rk2').disabled=!on;
   $('#rk1').firstChild.textContent='一鍵匹配';
-  $('#rk1 small').textContent=tst?'26T 測試 · 不給金幣、排位幣':'贏一場 +20 金幣、+10 排位幣';$('#rk2 small').textContent='兩人同隊';
+  $('#rk1 small').textContent=tst?'26T 測試 · 免報名費、不給金幣、排位幣':'報名費 '+fee+' 金幣（進獎池）· 贏一場 +20 金幣、+10 排位幣';
+  if(!tst){var sh_=$('#rkSeason');sh_.insertAdjacentHTML('beforeend','<br>本季獎池 <b id="rkPool">…</b> 金幣 · 結算時全服前三名分 50%／30%／20%，並拿到冠軍槍皮／亞軍塗裝／季軍塗裝；所有人依名次拿排位幣');ssPoolShow(function(v){var e=$('#rkPool');if(e)e.textContent=Number(v||0).toLocaleString();});}$('#rk2 small').textContent='兩人同隊';
   $('#rkErr').textContent='';rkPtRender();
 }
 function rkOpen(){
@@ -6350,7 +6445,7 @@ function rkOpen(){
 function rkStart(two){
   var p=AC.pro;if(!p){rkOpen();return;}
   if(ptMember()&&!PT.go){toast('你在好友的隊伍裡，等隊長按「一鍵匹配」');return;}
-  rkMig(p);rkPending();if(p.cr<RK_CRMIN){toast('信譽 '+p.cr+'，低於 '+RK_CRMIN+' 暫時不能打排位；打經典模式或應變措施，每打完一場 +5');rkRender();return;}
+  rkMig(p);rkPending();if(p.coin<rkFee(p)){toast('報名費 '+rkFee(p)+' 金幣，金幣不夠（打經典模式、應變措施贏一場 +20）');rkRender();return;}if(p.cr<RK_CRMIN){toast('信譽 '+p.cr+'，低於 '+RK_CRMIN+' 暫時不能打排位；打經典模式或應變措施，每打完一場 +5');rkRender();return;}
   /* v4.0.8 一鍵匹配：不用再選槍（沿用上次的武器），按下去直接開始找人；雙人同機已拿掉 */
   RK.two=false;RK.pick=true;$('#rkOv').classList.remove('show');showPick(false,false);
   $('#pickEv').textContent='排位 5v5';goFull(true);rkSearch();
@@ -6388,7 +6483,7 @@ function rkLaunch(map){
   var p=AC.pro;if(!p||!RK.slots){rkOpen();return;}
   var t=tierIdx(p.pts),fee=rkFee(p),gi=divIdx(p.pts);
   if(p.coin<fee){rkOpen();return;}
-  p.coin-=fee;p.ing=ssKey();p.t=Date.now();acSaveMe();
+  p.coin-=fee;p.ing=ssKey();p.t=Date.now();acSaveMe();if(fee>0)rkPoolAdd(fee);
   /* 電腦強度：看段位，再依你的 MMR 微調；兩隊同一個位置的電腦強度一樣（公平） */
   var LB=[0.2,0.8,1.3,1.8,2.3,2.7][t]+clamp((p.mmr-rkMMRof(p.pts))/500,-0.3,0.3),diffs=[],mm=[],i;
   for(i=0;i<5;i++){var L=clamp(LB+rand(-0.15,0.15),0,3),d=rkDiff(L);diffs[i]=d;diffs[5+i]=d;var m=Math.round(p.mmr+rand(-60,60));mm[i]=m;mm[5+i]=m;}
@@ -6608,7 +6703,7 @@ function mpLaunch(R,map){
   R.forEach(function(e){if(e.o===me&&e.h)mine=e.team;});
   if(mine==null)mine=0;
   if(p.coin<fee){mpClose();rkOpen();return;}
-  p.coin-=fee;p.ing=ssKey();p.t=Date.now();acSaveMe();
+  p.coin-=fee;p.ing=ssKey();p.t=Date.now();acSaveMe();if(fee>0)rkPoolAdd(fee);
   var avg=function(tm){var a=R.filter(function(e){return e.team===tm;});return a.reduce(function(s,e){return s+e.mmr;},0)/a.length;};
   if(!MAPS[map])map=RK_MAPS[0];voteClose();$('#rkSearch').classList.remove('show');RK.slots=null;
   MP.on=true;MP.stage='play';MP.ap=false;
