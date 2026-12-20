@@ -649,8 +649,34 @@ body.nomo .kt i{-webkit-animation:none;animation:none;opacity:1;-webkit-transfor
 .shTop{display:flex;align-items:center;gap:calc(1.6*var(--u));padding:calc(1.8*var(--u)) calc(2.4*var(--u));background:#20213F;color:#fff}
 .shTitle{font-size:calc(3.4*var(--u));font-weight:800;letter-spacing:.08em;flex:1}
 .shBal{display:flex;gap:calc(1.6*var(--u));font-size:calc(2.2*var(--u));font-weight:800;align-items:center}.shBal span{display:flex;align-items:center}.shBal small{font-size:calc(1.3*var(--u));font-weight:600;opacity:.7;margin-left:calc(.5*var(--u))}
-.cnG,.cnR{display:inline-block;width:calc(1.6*var(--u));height:calc(1.6*var(--u));border-radius:50%;margin-right:calc(.5*var(--u));vertical-align:-.12em;flex:none}
+.cnG,.cnR,.cnP{display:inline-block;width:calc(1.6*var(--u));height:calc(1.6*var(--u));border-radius:50%;margin-right:calc(.5*var(--u));vertical-align:-.12em;flex:none}
 .cnG{background:radial-gradient(circle at 35% 35%,#FFE08A,#E3A21A 70%);box-shadow:inset 0 0 0 1px #B57E0E}.cnR{background:radial-gradient(circle at 35% 35%,#C9B4FF,#7B4FD6 70%);box-shadow:inset 0 0 0 1px #5A33A8}
+.cnP{background:linear-gradient(135deg,#FF9C8A,#D9283A 60%,#8E1424);border-radius:2px!important;transform:rotate(45deg) scale(.82);box-shadow:inset 0 0 0 1px #7A0F1C}
+/* v4.3.1 儲值、通行證 */
+.mockTag{display:inline-block;background:#FFF1EC;color:#B8322A;border:1px solid #F3B5A5;border-radius:99px;padding:calc(.2*var(--u)) calc(1*var(--u));font-size:calc(1.4*var(--u));font-weight:700;margin-left:calc(.8*var(--u))}
+.topGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:calc(1.2*var(--u));margin:calc(1*var(--u)) 0 calc(2*var(--u))}
+.topCard{border:2px solid #20213F;border-radius:calc(1*var(--u));background:#fff;padding:calc(1.6*var(--u));text-align:center;cursor:pointer;font-family:inherit;color:#20213F}
+.topCard b{display:block;font-size:calc(3*var(--u))}.topCard small{display:block;color:#5D5E73;font-size:calc(1.5*var(--u));margin-top:calc(.3*var(--u))}.topCard em{display:block;font-style:normal;font-weight:700;margin-top:calc(.8*var(--u));color:#B8322A}
+.shTopUp{border:2px solid #D9283A;background:#fff;color:#B8322A;border-radius:99px;font-weight:800;font-family:inherit;padding:0 calc(1.4*var(--u));height:calc(4*var(--u));cursor:pointer;margin-left:calc(1*var(--u))}
+.bpHero{border:2px solid #20213F;border-radius:calc(1*var(--u));background:#fff;padding:calc(1.6*var(--u)) calc(2*var(--u));display:flex;align-items:center;gap:calc(2*var(--u));margin-bottom:calc(1.2*var(--u))}
+.bpHero.pre,.bpHero.over{flex-direction:column;align-items:flex-start;gap:calc(.4*var(--u))}.bpHero.pre b,.bpHero.over b{font-size:calc(2.6*var(--u))}.bpHero.pre small{color:#5D5E73}
+.bpLvN{font-size:calc(2*var(--u));font-weight:700;white-space:nowrap}.bpLvN b{font-size:calc(4.4*var(--u))}.bpLvN small{color:#5D5E73;margin-left:calc(.4*var(--u))}
+.bpBarW{flex:1}.bpBarW span{font-size:calc(1.5*var(--u));color:#5D5E73}.bpBar{height:calc(1.4*var(--u));background:#E2E3DD;border-radius:99px;overflow:hidden;margin-bottom:calc(.5*var(--u))}.bpBar i{display:block;height:100%;background:linear-gradient(90deg,#F97657,#D9283A)}
+.bpActs{display:flex;flex-wrap:wrap;gap:calc(1*var(--u));margin-bottom:calc(1.4*var(--u));align-items:center}
+.bpBtn{height:calc(4.6*var(--u));border-radius:99px;border:2px solid #20213F;background:#20213F;color:#fff;font-weight:800;font-family:inherit;padding:0 calc(1.8*var(--u));cursor:pointer;font-size:calc(1.8*var(--u))}
+.bpBtn.pr{background:#D9283A;border-color:#D9283A}.bpBtn.alt{background:#fff;color:#20213F}.bpBtn:disabled{opacity:.4;cursor:default}
+.bpPrOn{font-weight:800;color:#7B4FD6;padding:0 calc(1*var(--u))}
+.bpTest{background:#FFF7D6;border:1px dashed #C9A227;border-radius:calc(.6*var(--u));padding:calc(.6*var(--u)) calc(1.2*var(--u));font-size:calc(1.5*var(--u));margin-bottom:calc(1*var(--u))}
+.bpHead,.bpRow{display:grid;grid-template-columns:calc(6*var(--u)) 1fr 1fr;gap:calc(.8*var(--u));align-items:stretch}
+.bpHead{font-size:calc(1.5*var(--u));color:#5D5E73;font-weight:700;margin-bottom:calc(.4*var(--u))}.bpHead span:nth-child(3){color:#7B4FD6}
+.bpRow{margin-bottom:calc(.6*var(--u))}.bpRow.now .bpL{background:#F97657;color:#fff}
+.bpL{display:flex;align-items:center;justify-content:center;font-weight:800;border-radius:calc(.6*var(--u));background:#E2E3DD;font-size:calc(1.9*var(--u))}
+.bpCell{display:flex;align-items:center;gap:calc(.8*var(--u));min-height:calc(5.6*var(--u));border:2px solid #C9CAC3;border-radius:calc(.8*var(--u));background:#fff;padding:0 calc(1*var(--u));font-size:calc(1.6*var(--u))}
+.bpCell.can{border-color:#F97657;box-shadow:inset 0 0 0 1px #F97657;cursor:pointer}.bpCell.got{opacity:.55}.bpCell.lock{background:#F3F1F7}
+.bpIc{flex:none;width:calc(7*var(--u));display:flex;align-items:center;justify-content:center}.bpIc img{max-width:100%;max-height:calc(3.6*var(--u))}.bpIc .shSw{margin:0}
+.bpRn{flex:1;font-weight:700;line-height:1.2}.bpTg{flex:none;font-size:calc(1.4*var(--u));color:#5D5E73}.bpCell.can .bpTg{color:#D9583A;font-weight:800}
+.bpBdg{display:inline-flex;align-items:center;justify-content:center;width:calc(3*var(--u));height:calc(3*var(--u));border-radius:50%;color:#fff;font-style:normal;font-size:calc(1.6*var(--u))}
+.mode.k5{background:#fff;color:#20213F;border:2px solid #20213F}.mode.k5 small{color:#D9583A;opacity:1;font-weight:700}
 .shX{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:50%;width:calc(4*var(--u));height:calc(4*var(--u));font-size:calc(2.6*var(--u));line-height:1;cursor:pointer;flex:none}
 .shCur{display:flex;align-items:center;gap:calc(.8*var(--u));padding:calc(1*var(--u)) calc(2.4*var(--u));background:#EDEEEA;font-size:calc(1.6*var(--u));border-bottom:1px solid #C9CAC3}
 .shCur span{color:#5D5E73;margin-right:calc(.6*var(--u))}.shCur b{font-weight:600;padding:calc(.5*var(--u)) calc(1.4*var(--u));border-radius:980px;background:#fff;border:1px solid #C9CAC3;cursor:pointer}.shCur b.on{background:#20213F;color:#fff;border-color:#20213F}
@@ -1001,21 +1027,21 @@ body{background:var(--paper-l);color:var(--ink)}
 
 <div id="menu" class="ov show"><div class="panel">
   <div class="logo"><span class="b">赤星</span><span class="o">火線</span><span class="by">By Nicken and Justin</span></div>
-  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v4.3.0</div>
+  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v4.3.1</div>
   <button class="acChip" id="acChip">登入／建立帳號</button>
   <div class="modes m3">
     <button class="mode sq k1" id="goC">經典模式<br><small>原本的 1v1 對戰</small></button>
     <button class="mode sq k2" id="goE">應變措施<br><small>每回合盲抽應變卡</small></button>
     <button class="mode sq k3" id="goR">排位 5v5<br><small id="goRs">段位・MMR・排位幣</small></button>
   </div>
-  <button class="mode wide k4" id="shopBtn"><span>商店</span><small>【現代軍力】組合包上架中</small></button>
+  <button class="mode wide k4" id="shopBtn"><span>商店</span><small>【現代軍力】【現代軍力2】【冷戰之前】上架中</small></button>
+  <button class="mode wide k5" id="bpBtn"><span>S1 通行證</span><small id="bpBtnS">2027/01/01 開跑</small></button>
   <button class="setbtn" id="setBtn"><span>設定</span><i></i></button>
   <div class="setbox" id="setBox">
     <div class="sbHead"><div><b>設定</b><span>SETTINGS</span></div><button class="sbDone" id="sbDone">完成</button></div>
     <div class="sbScroll">
     <div class="sbGrp">對戰</div>
     <div class="sbCard">
-      <div class="row"><div class="sbL"><label>電腦難度</label><small>「依段位」照你的排位段位決定電腦強弱；這裡的對戰都是練習，排位分只能在主選單的「排位 5v5」拿</small></div><div class="seg" data-k="diff"><b data-v="auto">依段位</b><b data-v="easy">簡單</b><b data-v="normal">普通</b><b data-v="hard">困難</b></div></div>
       <div class="row"><div class="sbL"><label>勝利條件</label><small>先贏幾回合就拿下整場</small></div><div class="seg" data-k="rounds"><b data-v="3">先贏 3</b><b data-v="5">先贏 5</b><b data-v="7">先贏 7</b></div></div>
       <div class="row"><div class="sbL"><label>瞄準輔助</label><small>觸控和手把瞄到敵人附近時，準心會稍微吸附</small></div><div class="seg" data-k="assist"><b data-v="1">開</b><b data-v="0">關</b></div></div>
     </div>
@@ -1031,9 +1057,7 @@ body{background:var(--paper-l);color:var(--ink)}
     </div>
     <div class="sbGrp">畫面</div>
     <div class="sbCard">
-      <div class="row"><div class="sbL"><label>畫面風格</label><small>只換場景顏色，地形和玩法都一樣</small></div><div class="seg" data-k="style"><b data-v="mars">火星前哨</b><b data-v="orig">原版</b></div></div>
       <div class="row"><div class="sbL"><label>畫質</label><small>「自動」會在畫面卡頓時自動降低解析度</small></div><div class="seg" data-k="quality"><b data-v="auto">自動</b><b data-v="high">高</b><b data-v="mid">中</b><b data-v="low">低</b></div></div>
-      <div class="row"><div class="sbL"><label>幀率上限</label><small>設備比較弱時選 30，畫面會更穩</small></div><div class="seg" data-k="cap"><b data-v="60">60</b><b data-v="30">30</b></div></div>
       <div class="row"><div class="sbL"><label>鏡頭晃動</label><small>開槍、走路、落地時鏡頭微微晃動；容易頭暈可以關掉</small></div><div class="seg" data-k="shake"><b data-v="1">開</b><b data-v="0">關</b></div></div>
       <div class="row"><div class="sbL"><label>介面動態效果</label><small>選單文字進場、偵測框和掃描線；關掉比較省電</small></div><div class="seg" data-k="motion"><b data-v="1">開</b><b data-v="0">關</b></div></div>
       <div class="row"><div class="sbL"><label>開頭動畫</label><small>打開遊戲時先出現雜訊畫面，點一下開始遊戲就播放有聲音的開場動畫；右下角「跳過」可以略過。選「不播放」時點一下直接進遊戲</small></div><div class="seg" data-k="intro"><b data-v="1">播放</b><b data-v="0">不播放</b></div></div>
@@ -1189,8 +1213,13 @@ body{background:var(--paper-l);color:var(--ink)}
 
 <div id="shopOv" class="ov"><div class="box shopBox">
   <div class="shTop"><div class="shTitle">商店</div><div class="shBal" id="shopBal"></div><button class="shX" id="shopBack" aria-label="關閉">×</button></div>
-  <div class="shCur" id="shopCur"><span>付款方式</span><b data-c="g" class="on">金幣</b><b data-c="r">排位幣（便宜 30%）</b></div>
+  <div class="shCur" id="shopCur"><span>付款方式</span><b data-c="g" class="on">金幣</b><b data-c="r">排位幣（便宜 30%）</b><b data-c="p">赤星晶</b></div>
   <div class="shopList" id="shopList"></div>
+</div></div>
+
+<div id="bpOv" class="ov"><div class="box shopBox">
+  <div class="shTop"><div class="shTitle">S1 賽季通行證</div><div class="shBal" id="bpBal"></div><button class="shX" id="bpBack" aria-label="關閉">×</button></div>
+  <div class="shopList" id="bpList"></div>
 </div></div>
 
 <div id="mapPick" class="ov"><div class="pickbox">
@@ -1365,10 +1394,13 @@ var TEST=false;
 var TSPEED=TEST?3:1;
 
 /* ================= 設定 ================= */
-var SET={ms:'',cloud:'',cv:'0',vol:'2',mvol:'2',intro:'1',gkey:'',shake:'1',sens:'1',quality:'auto',assist:'1',fps:'0',cap:'60',rounds:'5',diff:'auto',dv:'0',skin:'std',motion:'1',map:'classic',style:'mars',w0:'rifle',w1:'rifle',bw:'rand',split:'lr'};
-try{var sv=JSON.parse(lsGet('blockduel1')||'{}');for(var sk in sv){if(SET.hasOwnProperty(sk))SET[sk]=String(sv[sk]);}}catch(e){}
-/* v2.4：電腦難度預設改成「自動（依段位）」，只套用一次 */
-if(SET.dv!=='24'){SET.diff='auto';SET.dv='24';try{lsSet('blockduel1',JSON.stringify(SET));}catch(e){}}
+var SET={ms:'',cloud:'',cv:'0',vol:'2',mvol:'2',intro:'1',gkey:'',shake:'1',sens:'1',quality:'auto',assist:'1',fps:'0',rounds:'5',skin:'std',motion:'1',map:'classic',w0:'rifle',w1:'rifle',bw:'rand',split:'lr'};
+/* v4.3.1 移除「電腦難度」「幀率上限」「畫面風格」三個設定：舊存檔裡的這些欄位一律忽略，其他欄位補齊預設值 */
+var SET_GONE=['diff','dv','cap','style','difficulty','fpsCap','artStyle'];
+function sanitizeSettings(raw){var o={},k,dropped=0;if(!raw||typeof raw!=='object'||Array.isArray(raw))raw={};
+  for(k in raw){if(SET_GONE.indexOf(k)>=0){dropped++;continue;}if(SET.hasOwnProperty(k)&&raw[k]!=null&&typeof raw[k]!=='object')o[k]=String(raw[k]);}
+  for(k in SET)if(!o.hasOwnProperty(k))o[k]=SET[k];return {set:o,dropped:dropped};}
+try{var sv0={};try{sv0=JSON.parse(lsGet('blockduel1')||'{}');}catch(e){}var sv=sanitizeSettings(sv0);for(var sk in sv.set)SET[sk]=sv.set[sk];if(sv.dropped)lsSet('blockduel1',JSON.stringify(SET));}catch(e){}
 function saveSet(){try{lsSet('blockduel1',JSON.stringify(SET));}catch(e){}}
 
 /* ================= 矩陣 ================= */
@@ -1596,7 +1628,7 @@ var MAP=MAPS.classic,MW=null,MCube;
 var ORIG_FOG=FOG.slice();
 var MARS={fog:[.93,.76,.62],sand:[.78,.45,.28],padB:[.6,.63,.72],padO:[.85,.57,.38],rock:[.62,.32,.19],rock2:[.54,.27,.16],
   lite:[2.0,1.6,.25],beacon:[2.6,1.2,.3],torso:[[.22,.45,.92],[1.0,.52,.12]]};
-function styleOn(){return SET.style!=='orig';}
+function styleOn(){return true;}   /* v4.3.1 畫面風格固定「火星前哨」 */
 function applyFog(){var F=styleOn()?MARS.fog:ORIG_FOG;FOG[0]=F[0];FOG[1]=F[1];FOG[2]=F[2];gl.uniform3f(U.uFog,F[0],F[1],F[2]);}
 function styleCol(b,t){var c=b.c;if(!styleOn())return [c[0]*t,c[1]*t,c[2]*t];
   var r=c[0],g=c[1],bl=c[2],l=(r+g+bl)/3,o;
@@ -1639,7 +1671,7 @@ function buildMap(id){
 }
 var MAPSVG={};
 function mapSVG(k){
-  var ck=k+'_'+SET.style;if(MAPSVG[ck])return MAPSVG[ck];
+  var ck=k+'_mars';if(MAPSVG[ck])return MAPSVG[ck];
   var M=MAPS[k],arr=[],r='',i,b;M.build(mkB(arr));
   arr.sort(function(a,c){return a.max[1]-c.max[1];});
   for(i=0;i<arr.length;i++){b=arr[i];var fl=b.min[1]<-0.5,sh=fl?0.8:Math.min(1.35,0.95+b.max[1]*0.035),c=styleCol(b,1);
@@ -1847,7 +1879,7 @@ buildMap(SET.map);
 
 /* ================= 電腦 AI 難度 ================= */
 /* 電腦難度：設定成「自動」時依段位決定（計排位分）；自己選簡單／普通／困難就是練習，不計排位分 */
-function effDiff(){if(SET.diff!=='auto')return DIFF[SET.diff]?SET.diff:'normal';if(typeof AC==='undefined'||!AC.pro)return 'normal';var t=tierIdx(AC.pro.pts);return t<1?'easy':(t<3?'normal':'hard');}
+function effDiff(){if(typeof AC==='undefined'||!AC.pro)return 'normal';var t=tierIdx(AC.pro.pts);return t<1?'easy':(t<3?'normal':'hard');}
 var DIFF={
   easy:{react:0.95,turn:2.3,err:0.18,settle:1.25,jit:0.05,head:0.03,comp:0.15,stop:0.1,bMin:0.18,bMax:0.35,pMin:0.5,pMax:0.9,fov:1.5,name:'簡單'},
   normal:{react:0.6,turn:4,err:0.125,settle:0.8,jit:0.03,head:0.07,comp:0.4,stop:0.3,bMin:0.25,bMax:0.5,pMin:0.32,pMax:0.6,fov:1.85,name:'普通'},
@@ -1927,6 +1959,22 @@ var MS_DEF={
   stg44:{base:'rifle',name:'StG 44'},ppsh:{base:'smg',name:'PPSh-41'},dp27:{base:'lmg',name:'DP-27'},mosin:{base:'sniper',name:'莫辛-納甘'},winchester:{base:'shotgun',name:'溫徹斯特'},
   m4a1:{base:'rifle',name:'M4A1'},p90:{base:'smg',name:'P90'},ultimax:{base:'lmg',name:'Ultimax 100'},sr25:{base:'sniper',name:'SR-25'},aa12:{base:'shotgun',name:'AA-12'}
 };
+/* ---------- 外觀不能改數值：武器屬性鎖 ----------
+   開遊戲時把每把槍的戰鬥數值拍一張快照；槍模（造型）建好時把這些欄位一律換回原槍的數值，
+   每場開打前再核對一次，有被改過就還原並在 console 警告。 */
+var STAT_KEYS=['auto','dt','mag','reload','pel','dmg','turn','hip','base','move','air','bloom','kick','grow','yawK','hk','hf','hph','speed','adsSpd','zoom','adsT','vel','f0','f1','fmin','pref','hp','armor','rate','rpm','spread','recoil'];
+var STAT_SNAP={};
+function statOf(W){var o={};STAT_KEYS.forEach(function(k){if(W[k]!==undefined)o[k]=JSON.stringify(W[k]);});return o;}
+function statLockInit(){for(var k in WEAP)if(k.indexOf('@')<0)STAT_SNAP[k]=statOf(WEAP[k]);}
+function statGuard(W,base){   /* 外觀覆寫回原槍數值，回傳被擋下的欄位 */
+  var bad=[];STAT_KEYS.forEach(function(k){var a=JSON.stringify(W[k]),b=JSON.stringify(base[k]);if(a!==b){bad.push(k);if(base[k]===undefined)delete W[k];else W[k]=JSON.parse(b);}});return bad;}
+function statCheck(){
+  var bad=[];for(var k in WEAP){var base=k.split('@')[0],S=STAT_SNAP[base];if(!S)continue;
+    STAT_KEYS.forEach(function(f){var v=WEAP[k][f]===undefined?undefined:JSON.stringify(WEAP[k][f]);if(v!==S[f]){bad.push(k+'.'+f);if(S[f]===undefined)delete WEAP[k][f];else WEAP[k][f]=JSON.parse(S[f]);}});}
+  if(bad.length&&window.console)console.warn('[statLock] 外觀不能改武器數值，已還原：',bad.join(', '));
+  return bad;
+}
+
 function createWeaponSkinModel(skinId){
   var M=null;
   /* v4.1.2：Vector 完全照使用者提供的 Gemini 建模（createVectorModel，含加長直彈匣）換算，不增減零件：
@@ -1953,10 +2001,12 @@ function createWeaponSkinModel(skinId){
   var D=MS_DEF[skinId],B=WEAP[D.base],W={};
   for(var k in B)if(k.charAt(0)!=='_')W[k]=B[k];
   for(k in M)W[k]=M[k];
+  var bad_=statGuard(W,B);if(bad_.length&&window.console)console.warn('[statLock] '+skinId+' 的外觀想改數值，已擋下：',bad_.join(', '));
   W.ms=skinId;W.msName=D.name;
   return W;
 }
 for(var msk in MS_DEF){var MSW_=createWeaponSkinModel(msk);if(MSW_)WEAP[MS_DEF[msk].base+'@'+msk]=MSW_;}
+statLockInit();
 /* 這個人拿的槍要畫哪一個模型（有裝備造型就用造型） */
 function visW(p){var m=p&&p.msk&&p.msk[p.w];return m&&WEAP[p.w+'@'+m]?p.w+'@'+m:p.w;}
 function msGet(){var o={};String(SET.ms||'').split(',').forEach(function(x){var a=x.split(':');if(a[0]&&a[1])o[a[0]]=a[1];});return o;}
@@ -4779,7 +4829,7 @@ function adapt(rdt){
   if(SET.quality!=='auto'||G.state!=='play'||G.paused)return;
   perfSum+=rdt;perfN++;perfT+=rdt;
   if(perfT<1)return;
-  var avg=perfSum/perfN,target=1/(+SET.cap);
+  var avg=perfSum/perfN,target=1/60;
   if(avg>target*1.6&&scale>0.45){scale=Math.max(0.45,scale*0.75);goodN=0;resizeCanvas();}
   else if(avg>target*1.18+0.002&&scale>0.45){scale=Math.max(0.45,scale*0.86);goodN=0;resizeCanvas();}
   else if(avg<target*1.05&&scale<1){if(++goodN>=3){scale=Math.min(1,scale*1.08);goodN=0;resizeCanvas();}}
@@ -4795,7 +4845,7 @@ function syncMenu(){
   $('#go2 small').textContent=SET.split==='tb'?'上下對坐畫面':'左右分割畫面';
   $('#goE2 small').textContent=SET.split==='tb'?'上下對坐畫面':'左右並排畫面';
 }
-$$('.seg').forEach(function(seg){seg.addEventListener('click',function(e){var b=e.target;if(b.tagName!=='B')return;var sk=seg.getAttribute('data-k'),old=SET[sk];SET[sk]=b.getAttribute('data-v');saveSet();syncMenu();if(sk==='mvol'){initAudio();musVol();musTick();}if(sk==='vol'){initAudio();sndVol();if(SET.vol!=='0')setTimeout(function(){sfx('shot',1,0,false,'rifle');},120);}if(sk==='style'&&old!==SET.style){applyTeamStyle();buildMap(SET.map);}if(seg.getAttribute('data-k')==='quality'){scale=0.9;resizeCanvas();}});});
+$$('.seg').forEach(function(seg){seg.addEventListener('click',function(e){var b=e.target;if(b.tagName!=='B')return;var sk=seg.getAttribute('data-k'),old=SET[sk];SET[sk]=b.getAttribute('data-v');saveSet();syncMenu();if(sk==='mvol'){initAudio();musVol();musTick();}if(sk==='vol'){initAudio();sndVol();if(SET.vol!=='0')setTimeout(function(){sfx('shot',1,0,false,'rifle');},120);}if(seg.getAttribute('data-k')==='quality'){scale=0.9;resizeCanvas();}});});
 $('#sens').addEventListener('input',function(){SET.sens=this.value;saveSet();syncMenu();});
 $('#helpBtn').addEventListener('click',function(){$('#help').classList.add('show');});
 var IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -4853,7 +4903,7 @@ function startMatch(two,ev,opt){
   G.players[0].msk=myMs();
   if(NET.on){G.players[0].team=NET.host?0:1;G.players[1].team=NET.host?1:0;G.players[1].remote=true;}
   SRC[0]=SRC[1]=touchMode?'touch':'kb';
-  G.diff=G.tm?'normal':effDiff();G.ranked=false;
+  statCheck();G.diff=G.tm?'normal':effDiff();G.ranked=false;
   var dn=(DIFF[G.diff]||DIFF.normal).name;
   for(var s=0;s<2;s++){var H_=HUD[s];
     H_.lb0.innerHTML=two?'藍方 P1':'你'+(NET.on&&AC.pro?creTag(AC.id):'');H_.lb1.innerHTML=two?'橘方 P2':(NET.on?acEsc(RM.opName||'線上對手')+creTag(RM.opId)+'（'+WEAP[w1].name+'）':'電腦（'+dn+'・'+WEAP[w1].name+'）');   /* 線上對戰：創作者帳號名字後面有紅色「創作者」 */
@@ -4995,7 +5045,13 @@ $('#goR').addEventListener('click',rkOpen);if(!seasonOn())$('#goRs').textContent
 $('#rkBack').addEventListener('click',function(){$('#rkOv').classList.remove('show');$('#menu').classList.add('show');});$('#rkShop').addEventListener('click',function(){shopOpen('rk');});
 $('#shopBack').addEventListener('click',function(){$('#shopOv').classList.remove('show');if(SHOPC.from==='menu')$('#menu').classList.add('show');else rkOpen();});
 $$('#shopCur b').forEach(function(b){b.addEventListener('click',function(){SHOPC.cur=b.getAttribute('data-c');sfx('tick');shopRender();});});
-$('#shopBtn').addEventListener('click',function(){shopOpen('menu');});$('#rkCancel').addEventListener('click',rkCancel);
+$('#shopBtn').addEventListener('click',function(){shopOpen('menu');});
+$('#bpBtn').addEventListener('click',function(){bpOpen('menu');});$('#bpBack').addEventListener('click',function(){sfx('tick');bpClose();});
+/* v4.3.1 桌面啟動器：#bp 直接打開通行證；視窗失焦時放開滑鼠鎖定 */
+if(/[#&]bp\b/.test(location.hash))setTimeout(function(){bpOpen('menu');},1200);
+if(window.rsfDesktop&&rsfDesktop.onBlur)rsfDesktop.onBlur(function(){try{if(document.pointerLockElement)document.exitPointerLock();}catch(e){}});
+/* 桌面版關閉前：放開滑鼠鎖定、關音訊、釋放 WebGL */
+window.__rsfRelease=function(){try{if(document.pointerLockElement)document.exitPointerLock();}catch(e){}try{if(typeof AUD!=='undefined'&&AUD&&AUD.close)AUD.close();}catch(e){}try{var x=gl&&gl.getExtension('WEBGL_lose_context');if(x)x.loseContext();}catch(e){}return true;};$('#rkCancel').addEventListener('click',rkCancel);
 $('#vtCards').addEventListener('click',function(e){var c=e.target.closest?e.target.closest('.vcard'):null;if(!c||!VOTE.on)return;var k=c.getAttribute('data-k');VOTE.mine=k;sfx('tick');
   if(MP.stage==='vote'&&!MP.host){mpSend({t:'jv',m:k});voteRender();}else{VOTE.hv.me=[k,VOTE.localN||1];voteSync();}});
 $('#go2').addEventListener('click',function(){showMapPick(true,false);});
@@ -5014,8 +5070,7 @@ var lastR=0,fpsN=0,fpsT=0,fpsEl=$('#fps');
 var PZ={drawn:false,st:''},GRID_ON=true;
 function loop(t){
   requestAnimationFrame(loop);
-  var live=G.state==='play'&&!G.paused,cap=+SET.cap,minDt=live&&cap>=60?12.5:29;   /* 選單、結算、暫停：最多每秒 30 張 */
-  if(lastR&&t-lastR<minDt)return;
+    /* v4.3.1 不再鎖幀：每一張 requestAnimationFrame 都畫（跟著螢幕更新率） */
   var rdt=lastR?(t-lastR)/1000:0.016;lastR=t;
   if(rdt>0.25)rdt=0.016;
   var dt=Math.min(rdt,0.05);
@@ -5059,7 +5114,7 @@ function sha256(str){
 
 var AC={pro:null,id:null,h:null,u:null,uk:null,board:{w:null,l:null},tab:'w',cloudOK:null,busy:false,boardT:0};
 var AC_KEY='rsf_acct_v1',AC_SESS='rsf_sess_v1',AC_PEP='redstar-fireline|acct|v1|';
-var APP_VER='v4.3.0';
+var APP_VER='v4.3.1';
 /* ---------- 段位：每 300 分一個段位，每段位分 III／II／I 三級（每級 100 分），大師不分級 ---------- */
 /* ---------- 等級：每場都有經驗值（練習也有），升一級要的經驗值逐級增加 ---------- */
 function lvNeed(lv){return 150+50*lv;}
@@ -5508,7 +5563,7 @@ function acRecord(){
   p.k+=me.st.k;p.d+=G.tm?(me.st.d||0):op.st.k;p.hs+=me.st.hs;p.sh+=me.st.sh;p.hit+=me.st.hit;p.dmg+=me.st.dmg;
   p.m[mk][win?0:1]++;if(G.online)p.m.o[win?0:1]++;
   /* 經驗值 */
-  var mult=G.rk?1.2:(G.online?1.5:({easy:.6,normal:1,hard:1.3}[G.diff]||1)),L=[],sum=0;
+  var mult=G.rk?1.2:(G.online?1.5:1),L=[],sum=0;
   var add=function(t,v,raw){v=raw?v:Math.round(v*mult);if(v>0){L.push([t,v]);sum+=v;}};
   add(win?'勝利':'完成對戰',win?120:50);
   if(me.st.k)add('擊倒 ×'+me.st.k,me.st.k*15);
@@ -5518,13 +5573,13 @@ function acRecord(){
   /* 每日任務 */
   var dm=dmEnsure(p),fact={win:win,k:me.st.k,hs:me.st.hs,mk:mk,w:me.w0||me.w,sh:me.st.sh,hit:me.st.hit,ranked:!!G.rk&&!G.rk.warm,online:G.online},done=[];
   dm.m.forEach(function(x){var M=misOf(x[0]);if(!M||x[2])return;x[1]=Math.min(M.n,x[1]+(M.f(fact)||0));if(x[1]>=M.n){x[2]=1;done.push(M);add('任務：'+M.t,M.xp,true);}});
-  var x0=p.xp,l0=lvOf(x0).lv;p.xp=x0+sum;var l1=lvOf(p.xp).lv;
+  var x0=p.xp,l0=lvOf(x0).lv;p.xp=x0+sum;var bpx=bpAddXp(p,sum);var l1=lvOf(p.xp).lv;
   var unlock=[];for(var lv=l0+1;lv<=l1;lv++){TITLES.forEach(function(t){if(t[0]===lv)unlock.push('稱號「'+t[1]+'」');});}
   p.t=Date.now();
   var d=acLoad();d.pro[AC.id]=p;if(AC.h&&!acIsG(AC.h))d.acc[AC.h]=AC.id;acSave(d);acPush();
   AC.board.l=acLocalBoard();acRender();
   return {win:win,rp:p.pts-before,why:why,shield:shield,before:before,pts:p.pts,eco:eco,rated:rated,up:divIdx(p.pts)>divIdx(before),down:divIdx(p.pts)<divIdx(before),
-    xpL:L,xp:sum,x0:x0,x1:p.xp,l0:l0,l1:l1,unlock:unlock,done:done};
+    xpL:L,xp:sum,bp:bpx,x0:x0,x1:p.xp,l0:l0,l1:l1,unlock:unlock,done:done};
 }
 /* ---------- 結算畫面：排位分、經驗值條、升級／晉級特效 ---------- */
 function countUp(el,a,b,ms,fmt){if(!el)return;fmt=fmt||function(v){return v;};if(SET.motion==='0'||a===b){el.textContent=fmt(b);return;}
@@ -5536,7 +5591,7 @@ function resShow(R){
   var sg=R.rp>0?'+'+R.rp:(R.rp<0?'−'+(-R.rp):'±0');
   var E_=R.eco||{},ecoT=E_.c?'金幣 +'+E_.c:(E_.win?'金幣 +'+E_.win+'　排位幣 +'+E_.rc:'');
   rp.innerHTML='<span class="rpWhy">'+acEsc(R.why)+'</span>'+(R.rated?'<span class="rpLine">排位分 <b class="'+(R.rp>0?'up':(R.rp<0?'dn':''))+'">'+sg+'</b>　'+rankName(R.pts)+' · 累積 <b class="rpN">'+R.before+'</b> RP'+
-    (R.shield?'　<i>掉段保護：這場停在底分，再輸會掉段</i>':'')+'</span>':'')+(ecoT?'<span class="rpLine">'+ecoT+'</span>':'');
+    (R.shield?'　<i>掉段保護：這場停在底分，再輸會掉段</i>':'')+'</span>':'')+(ecoT?'<span class="rpLine">'+ecoT+'</span>':'')+(R.bp?'<span class="rpLine">S1 通行證經驗 +'+R.bp.xp+(R.bp.l1>R.bp.l0?'　升到 Lv '+R.bp.l1+'，到通行證領獎':'')+'</span>':'');
   rp.style.display='block';if(R.rated)countUp($('.rpN',rp),R.before,R.pts,900);
   var a=lvOf(R.x0),b=lvOf(R.x1);
   rx.innerHTML='<div class="rxTop"><span><b class="rxLv">Lv '+a.lv+'</b>　'+titleOf(a.lv)+'</span><span><b class="rxN">+0</b> XP</span></div><div class="rxBar"><i></i></div>'+
@@ -5578,7 +5633,7 @@ function acBoards(){
 }
 function acPos(board){if(!board||!AC.id)return 0;for(var i=0;i<board.length;i++)if(board[i].id===AC.id)return i+1;return 0;}
 /* ---------- 右邊的帳號面板 ---------- */
-function acRender(){
+function acRender(){try{bpMenuTxt();}catch(e){}
   var el=$('#acct');if(!el)return;setTimeout(fdRender,0);
   var p=AC.pro,cloud=!!acCloud(),tab=cloud?AC.tab:'l';
   $('#acAv').firstChild.textContent=p?Array.from(p.n)[0]:'?';$('#acAv').style.background=p&&p.eq&&p.eq.pl?p.eq.pl:'';
@@ -5671,7 +5726,8 @@ function rkMig(p){
     p.sp=0;p.pf=0;p.rs=0;p.ss=sk;}
   if(!(p.cr>=0))p.cr=100;p.cr=Math.min(100,p.cr);if(!(p.rc>=0))p.rc=0;
   if(!p.fr||typeof p.fr!=='object'||Array.isArray(p.fr))p.fr={};for(var fk in p.fr){if(!/^[A-Za-z0-9_-]{4,24}$/.test(fk)||typeof p.fr[fk]!=='string')delete p.fr[fk];else p.fr[fk]=p.fr[fk].slice(0,12);}
-  if(!Array.isArray(p.inv))p.inv=[];p.inv=p.inv.filter(function(x){return typeof x==='string';}).slice(0,60);
+  if(!Array.isArray(p.inv))p.inv=[];p.inv=p.inv.filter(function(x){return typeof x==='string';}).slice(0,120);
+  if(!(p.gem>=0))p.gem=0;if(!p.ord||typeof p.ord!=='object'||Array.isArray(p.ord))p.ord={};if(p.bp&&typeof p.bp!=='object')delete p.bp;if(!Array.isArray(p.bdg))p.bdg=[];
   if(!p.eq||typeof p.eq!=='object'||Array.isArray(p.eq))p.eq={t:'',pl:''};p.eq={t:String(p.eq.t||'').slice(0,12),pl:String(p.eq.pl||'').slice(0,12)};
   return p;
 }
@@ -5746,6 +5802,8 @@ SHOP_PACKS.forEach(function(pk){
   SHOP.push({id:pk.id,k:'pack',name:pk.name,p:pk.p,items:pk.items.map(function(it){return it.id;})});});
 SHOP_PAINT.forEach(function(it){var o={};for(var k in it)o[k]=it[k];SHOP.push(o);});
 SHOP_OTHER.forEach(function(it){var o={};for(var k in it)o[k]=it[k];o.rc=true;SHOP.push(o);});
+/* v4.3.1 S1 通行證的稱號、名牌：不能買，只能從通行證拿，拿到後在商店裝備 */
+(function(){var B={bp_t1:['title','S1 先鋒'],bp_t2:['title','赤星精銳'],bp_t3:['title','S1 赤星王牌'],bp_pl1:['plate','#B8322A','S1 赤星名牌'],bp_pl2:['plate','#1F6F5C','S1 戰區名牌']};for(var id in B){var b=B[id];SHOP.push({id:id,k:b[0],v:b[1],name:b[0]==='title'?'稱號「'+b[1]+'」':b[2],p:100,bp:1,rc:true});}})();
 function shopItem(id){for(var i=0;i<SHOP.length;i++)if(SHOP[i].id===id)return SHOP[i];return null;}
 function rkOwn(id){return !!(AC.pro&&AC.pro.inv&&AC.pro.inv.indexOf(id)>=0);}
 /* 組合包：一把都沒有就是原價；已經有幾把，只算剩下的（8 折）；全部都有 = 0（已擁有，不會再扣款） */
@@ -5790,7 +5848,8 @@ function shopIcon(wk){
 }
 function pk_all(pk){return pk.items.every(function(x){return rkOwn(x.id);});}
 function shopBtn(id,txt,cls,dis){return '<button class="shAct '+(cls||'')+'" data-id="'+id+'"'+(dis?' disabled':'')+'>'+txt+'</button>';}
-function shopCoin(n,cur){return (cur==='r'?'<i class="cnR"></i>':'<i class="cnG"></i>')+Number(n).toLocaleString('en-US');}
+function shopCoin(n,cur){return (cur==='r'?'<i class="cnR"></i>':(cur==='p'?'<i class="cnP"></i>':'<i class="cnG"></i>'))+Number(n).toLocaleString('en-US');}
+function shopPx(g,cur){return cur==='r'?shopRc(g):(cur==='p'?gemOf(g):g);}
 /* 沒有封面圖的組合包：用裡面每把槍的模型剪影排成封面 */
 function shopCover(pk){
   if(pk.cover&&pk.cover.indexOf('data:')===0)return pk.cover;
@@ -5803,44 +5862,45 @@ function shopCover(pk){
 }
 function shopRows(pk,cur,have){
   var p=AC.pro,h='';
-  pk.items.forEach(function(x){var S=shopItem(x.id),own=rkOwn(x.id),on=shopOn(S),bp=cur==='r'?shopRc(x.p):x.p;
+  pk.items.forEach(function(x){var S=shopItem(x.id),own=rkOwn(x.id),on=shopOn(S),bp=shopPx(x.p,cur);
     h+='<div class="shRow'+(on?' on':'')+'"><span class="shIc"><img alt="" src="'+shopIcon(x.w+'@'+x.m)+'"></span><span class="shNm">'+WEAP[x.w].name+' — '+acEsc(x.name)+'</span>'+
-      (on?shopBtn(x.id,'已裝備','on'):(own?shopBtn(x.id,'裝備','eq'):shopBtn(x.id,shopCoin(bp,cur),'buy',have<bp)))+(own?'<button class="shSell" data-sell="'+x.id+'">出售 '+shopCoin(Math.round(x.p*SELL_RATE),'g')+'</button>':'')+'</div>';});
+      (on?shopBtn(x.id,'已裝備','on'):(own?shopBtn(x.id,'裝備','eq'):shopBtn(x.id,shopCoin(bp,cur),'buy',false)))+(own?'<button class="shSell" data-sell="'+x.id+'">出售 '+shopCoin(Math.round(x.p*SELL_RATE),'g')+'</button>':'')+'</div>';});
   return h;
 }
 function shopRender(){
-  var p=AC.pro;if(!p)return;var cur=SHOPC.cur,have=cur==='r'?p.rc:p.coin,h='';
-  $('#shopBal').innerHTML='<span>'+shopCoin(p.coin,'g')+'<small>金幣</small></span><span>'+shopCoin(p.rc,'r')+'<small>排位幣</small></span>';
+  var p=AC.pro;if(!p)return;var cur=SHOPC.cur,have=cur==='r'?p.rc:(cur==='p'?(+p.gem||0):p.coin),h='';
+  $('#shopBal').innerHTML='<span>'+shopCoin(p.coin,'g')+'<small>金幣</small></span><span>'+shopCoin(p.rc,'r')+'<small>排位幣</small></span><span>'+shopCoin(+p.gem||0,'p')+'<small>赤星晶</small></span><button class="shTopUp" id="shTopUp">儲值</button>';
+  if(SHOPC.view==='$top'){shopTopRender();return;}
   $$('#shopCur b').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-c')===cur);});
   var pv=null;SHOP_PACKS.forEach(function(pk){if(pk.id===SHOPC.view)pv=pk;});
   if(pv){   /* 細賣選項：這個組合包的每一把槍 */
-    var it=shopItem(pv.id),pr=shopPrice(it),price=cur==='r'?shopRc(pr):pr;
+    var it=shopItem(pv.id),pr=shopPrice(it),price=shopPx(pr,cur);
     h+='<div class="shPk"><div class="shPkH"><button class="shBack" id="shDetBack">‹ 返回</button><span class="shPkN">'+acEsc(pv.title||pv.name)+'・細賣選項</span>'+
-      (pr===0?shopBtn(pv.id,'已擁有','own',true):shopBtn(pv.id,'整組 '+shopCoin(price,cur),'buy pk',have<price))+'</div>'+
+      (pr===0?shopBtn(pv.id,'已擁有','own',true):shopBtn(pv.id,'整組 '+shopCoin(price,cur),'buy pk',false))+'</div>'+
       '<div class="shHint">單買一把，或按「裝備」換成這把的模型，已裝備的再按一次換回原本的樣子；不要的可以出售，退還購買價的 75%</div>'+shopRows(pv,cur,have)+
       (pk_all(pv)?'<div class="shRow"><span class="shNm">整組出售（退還 '+Math.round(pv.p*SELL_RATE).toLocaleString()+' 金幣）</span><button class="shSell" data-sell="'+pv.id+'">整組出售</button></div>':'')+'</div>';
   }else{
     h+='<div class="pkList">';
     SHOP_PACKS.forEach(function(pk){
-      var it=shopItem(pk.id),pr=shopPrice(it),price=cur==='r'?shopRc(pr):pr,part=pr>0&&pr<pk.p;
+      var it=shopItem(pk.id),pr=shopPrice(it),price=shopPx(pr,cur),part=pr>0&&pr<pk.p;
       h+='<div class="pkCard"><div class="pkArt"><img alt="" data-pk="'+pk.id+'" src="'+shopCover(pk)+'"></div>'+
         '<div class="pkName">'+acEsc(pk.title||pk.name)+'</div><div class="pkSub">'+acEsc((pk.en||'BUNDLE')+(pk.tag?' · '+pk.tag:''))+'</div>'+
         '<div class="pkBtns"><button class="pkDet" data-pk="'+pk.id+'">細賣選項</button>'+
-        (pr===0?'<button class="pkBuy own" disabled>已擁有</button>':'<button class="pkBuy shAct" data-id="'+pk.id+'"'+(have<price?' disabled':'')+'>'+shopCoin(price,cur)+(part?'<small>已有部分</small>':'')+'</button>')+'</div></div>';});
+        (pr===0?'<button class="pkBuy own" disabled>已擁有</button>':'<button class="pkBuy shAct" data-id="'+pk.id+'"'+''+'>'+shopCoin(price,cur)+(part?'<small>已有部分</small>':'')+'</button>')+'</div></div>';});
     h+='</div>';
-    h+='<div class="shPk"><div class="shPkH"><span class="shPkN">塗裝</span><span class="shPkS">'+(cur==='r'?'用排位幣買（7 折）':'用金幣買')+' · 一般槍和槍模都會套用</span></div>';
+    h+='<div class="shPk"><div class="shPkH"><span class="shPkN">塗裝</span><span class="shPkS">'+(cur==='r'?'用排位幣買（7 折）':(cur==='p'?'用赤星晶買（1 赤星晶 = 10 金幣）':'用金幣買，不夠可以用赤星晶補差額'))+' · 一般槍和槍模都會套用</span></div>';
     h+='<div class="shRow'+(SET.skin==='std'||!SKINS[SET.skin]?' on':'')+'"><span class="shIc"><i class="shSw" style="background:linear-gradient(135deg,#ECECE6 55%,#D9583A 56%)"></i></span><span class="shNm">紙白（預設）</span>'+((SET.skin==='std'||!SKINS[SET.skin])?shopBtn('std','已裝備','on',true):shopBtn('std','裝備','eq'))+'</div>';
-    SHOP_PAINT.forEach(function(x){var S=shopItem(x.id),own=rkOwn(x.id),on=shopOn(S),K=SKINS[x.id],c=K.c.mid,a=K.c.acc,bp=cur==='r'?shopRc(x.p):x.p;
+    SHOP_PAINT.forEach(function(x){var S=shopItem(x.id),own=rkOwn(x.id),on=shopOn(S),K=SKINS[x.id],c=K.c.mid,a=K.c.acc,bp=shopPx(x.p,cur);
       var sw='background:linear-gradient(135deg,rgb('+(c[0]*255|0)+','+(c[1]*255|0)+','+(c[2]*255|0)+') 55%,rgb('+(a[0]*255|0)+','+(a[1]*255|0)+','+(a[2]*255|0)+') 56%)';
       h+='<div class="shRow'+(on?' on':'')+'"><span class="shIc"><i class="shSw" style="'+sw+'"></i></span><span class="shNm">'+acEsc(x.name)+'</span>'+
-        (on?shopBtn(x.id,'已裝備','on'):(own?shopBtn(x.id,'裝備','eq'):shopBtn(x.id,shopCoin(bp,cur),'buy',have<bp)))+'</div>';});
+        (on?shopBtn(x.id,'已裝備','on'):(own?shopBtn(x.id,'裝備','eq'):shopBtn(x.id,shopCoin(bp,cur),'buy',false)))+'</div>';});
     h+='</div>';
     h+='<div class="shPk"><div class="shPkH"><span class="shPkN">稱號・名牌</span><span class="shPkS">用排位幣買</span></div>';
-    SHOP_OTHER.forEach(function(x){var S=shopItem(x.id),own=rkOwn(x.id),on=shopOn(S),sw;
+    SHOP_OTHER.concat(SHOP.filter(function(x){return x.bp&&rkOwn(x.id);})).forEach(function(x){var S=shopItem(x.id),own=rkOwn(x.id),on=shopOn(S),sw;
       if(x.k==='skin'){var K=SKINS[x.id],c=K.c.mid,a=K.c.acc;sw='background:linear-gradient(135deg,rgb('+(c[0]*255|0)+','+(c[1]*255|0)+','+(c[2]*255|0)+') 55%,rgb('+(a[0]*255|0)+','+(a[1]*255|0)+','+(a[2]*255|0)+') 56%)';}
       else if(x.k==='plate')sw='background:'+x.v;else sw='background:#20213F';
       h+='<div class="shRow'+(on?' on':'')+'"><span class="shIc"><i class="shSw" style="'+sw+'">'+(x.k==='title'?'稱':'')+'</i></span><span class="shNm">'+acEsc(x.name)+'</span>'+
-        (on?shopBtn(x.id,'已裝備','on',true):(own?shopBtn(x.id,'裝備','eq'):shopBtn(x.id,shopCoin(x.p,'r'),'buy',p.rc<x.p)))+'</div>';});
+        (on?shopBtn(x.id,'已裝備','on',true):(own?shopBtn(x.id,'裝備','eq'):shopBtn(x.id,shopCoin(x.p,'r'),'buy',false)))+'</div>';});
     h+='</div>';
   }
   $('#shopList').innerHTML=h;
@@ -5849,20 +5909,43 @@ function shopRender(){
   $$('#shopList .pkDet').forEach(function(b){b.addEventListener('click',function(){SHOPC.view=b.getAttribute('data-pk');sfx('tick');shopRender();$('#shopList').scrollTop=0;});});
   var bk=$('#shDetBack');if(bk)bk.addEventListener('click',function(){SHOPC.view='';sfx('tick');shopRender();});
 }
-function shopPay(p,g,cur){
-  if(cur==='g'){if(p.coin<g){toast('金幣不夠：還差 '+(g-p.coin));return false;}p.coin-=g;return '金幣 '+g;}
-  var r=shopRc(g);if(p.rc<r){toast('排位幣不夠：還差 '+(r-p.rc));return false;}p.rc-=r;return '排位幣 '+r;
+document.addEventListener('click',function(e){if(e.target&&e.target.id==='shTopUp'){SHOPC.view='$top';sfx('tick');shopRender();$('#shopList').scrollTop=0;}});
+/* v4.3.1 付款：算好要扣的金額交給 EconomyService（伺服器模式時由伺服器扣款）；
+   金幣不夠 → 問要不要用赤星晶補差額；赤星晶不夠 → 問要不要去儲值。同一個商品、同一種付款方式重送用同一把冪等鍵。 */
+function shopCostTxt(c){var a=[];if(c.gold)a.push('金幣 '+c.gold);if(c.rc)a.push('排位幣 '+c.rc);if(c.gem)a.push('赤星晶 '+c.gem);return a.join(' + ')||'免費';}
+function shopBuy(it,g,grant,done){
+  var p=AC.pro,cur=it.rc?'r':SHOPC.cur,cost=it.rc?{rc:it.p}:(cur==='r'?{rc:shopRc(g)}:(cur==='p'?{gem:gemOf(g)}:{gold:g}));
+  if(!SHOPC.ik)SHOPC.ik={};var kk=it.id+'|'+cur,busy=SHOPC.busy||(SHOPC.busy={});if(busy[kk])return;
+  var run=function(c){var key=SHOPC.ik[kk]||(SHOPC.ik[kk]=EconomyService.newKey());busy[kk]=1;
+    EconomyService.purchase({sku:it.id,cost:c,grant:grant,key:key,pay:cur}).then(function(r){busy[kk]=0;
+      if(!r.ok){if(r.code==='E_FUNDS')shopShort(it,g,c,r.need||{},run);else toast(r.msg||'購買失敗');return;}
+      delete SHOPC.ik[kk];if(r.dup){toast('這筆訂單已經處理過，沒有重複扣款');shopRender();return;}done(shopCostTxt(c));});};
+  run(cost);
 }
+function shopShort(it,g,c,need,run){var p=AC.pro;
+  if(need.gold&&!c.gem){var gm=gemOf(need.gold);
+    if((+p.gem||0)>=gm){uiConfirm('金幣不夠','還差 <b>'+need.gold.toLocaleString()+'</b> 金幣。\n要用 <b>'+gm+'</b> 赤星晶補差額嗎？（1 赤星晶 = 10 金幣）','補差額購買',function(){run({gold:p.coin,gem:gm});});return;}
+    uiConfirm('餘額不足','金幣還差 <b>'+need.gold.toLocaleString()+'</b>，赤星晶也不夠補差額（要 '+gm+'）。\n要去儲值赤星晶嗎？','去儲值',function(){SHOPC.view='$top';shopRender();});return;}
+  if(need.gem){uiConfirm('赤星晶不足','還差 <b>'+need.gem+'</b> 赤星晶，要去儲值嗎？','去儲值',function(){SHOPC.view='$top';shopRender();});return;}
+  if(need.rc){toast('排位幣不夠：還差 '+need.rc);return;}
+  toast('餘額不足');}
+/* 儲值頁 */
+function shopTopRender(){var h='<div class="shPk"><div class="shPkH"><button class="shBack" id="shDetBack">‹ 返回</button><span class="shPkN">儲值赤星晶</span>'+(EconomyService.mock()?'<span class="mockTag">'+ECON.mockTag+'</span>':'')+'</div>'+
+  '<div class="shHint">赤星晶用來買 S1 付費通行證、組合包，或在金幣不夠時補差額（1 赤星晶 = 10 金幣）。所有商品都只是外觀，不會改變武器數值。'+(EconomyService.mock()?'<br><b>目前是 MOCK 測試模式：不會收任何錢，赤星晶只加在這台裝置的測試帳本。</b>':'')+'</div><div class="topGrid">';
+  GEM_PACKS.forEach(function(k){h+='<button class="topCard" data-g="'+k.id+'"><b>'+shopCoin(k.n,'p')+'</b><small>'+(k.b?'加贈 '+k.b:'　')+'</small><em>NT$ '+k.twd+(EconomyService.mock()?'（MOCK）':'')+'</em></button>';});
+  h+='</div></div>';$('#shopList').innerHTML=h;
+  var bk=$('#shDetBack');if(bk)bk.addEventListener('click',function(){SHOPC.view='';sfx('tick');shopRender();});
+  $$('#shopList .topCard').forEach(function(b){b.addEventListener('click',function(){var k=null;GEM_PACKS.forEach(function(x){if(x.id===b.getAttribute('data-g'))k=x;});if(!k)return;
+    uiConfirm('儲值 '+(k.n+k.b)+' 赤星晶',EconomyService.mock()?'這是 <b>'+ECON.mockTag+'</b>：不會收錢，只在這台裝置加上 '+(k.n+k.b)+' 赤星晶，給測試用。':'會打開付款頁，付款完成後赤星晶自動入帳。','儲值',function(){
+      EconomyService.topup(k).then(function(r){if(!r.ok){toast(r.msg||'儲值失敗');return;}if(r.pending){toast('付款完成後會自動入帳');return;}sfx('card',true);toast('已加上 '+(k.n+k.b)+' 赤星晶'+(EconomyService.mock()?'（MOCK）':''));shopRender();});});});});}
 /* 一顆按鈕：沒買 → 扣款買下（買了直接裝備）；買了 → 裝備；已裝備的槍模再按 → 取消裝備 */
 function shopAct(id){
   var p=AC.pro,it=shopItem(id);if(id==='std'&&p){SET.skin='std';saveSet();shopRender();return;}if(!p||!it)return;
-  if(it.k==='pack'){var pr=shopPrice(it);if(pr<=0){toast('整組都已經擁有了');return;}var paid=shopPay(p,pr,SHOPC.cur);if(!paid)return;
-    it.items.forEach(function(x){if(!rkOwn(x))p.inv.push(x);});sfx('card',true);toast('買到了：'+it.name+'組合包（扣 '+paid+'）');p.t=Date.now();acSaveMe();shopRender();return;}
+  if(it.k==='pack'){var pr=shopPrice(it);if(pr<=0){toast('整組都已經擁有了');return;}
+    shopBuy(it,pr,it.items.filter(function(x){return !rkOwn(x);}),function(paid){sfx('card',true);toast('買到了：'+it.name+'組合包（扣 '+paid+'）');shopRender();});return;}
   if(!rkOwn(id)){
-    var paid2;
-    if(it.rc){if(p.rc<it.p){toast('排位幣不夠：還差 '+(it.p-p.rc));return;}p.rc-=it.p;paid2='排位幣 '+it.p;}
-    else{paid2=shopPay(p,it.p,SHOPC.cur);if(!paid2)return;}
-    p.inv.push(id);sfx('card',true);toast('買到了：'+it.name+'（扣 '+paid2+'）');}
+    if(it.bp){toast('這是 S1 通行證的獎勵，不能用買的');return;}
+    shopBuy(it,it.p,[id],function(paid){sfx('card',true);toast('買到了：'+it.name+'（扣 '+paid+'）');shopAct(id);});return;}
   if(shopOn(it)){   /* v4.0.9：已裝備的槍模再按一次 → 取消裝備，換回原本的槍 */
     if(it.k==='ms'){var mo0=msGet();delete mo0[it.w];msSet(mo0);toast('已取消裝備：'+WEAP[it.w].name+' 換回原本的樣子');p.t=Date.now();acSaveMe();}
     else if(it.k==='skin'){SET.skin='std';saveSet();toast('已取消塗裝，換回紙白');}
@@ -5875,6 +5958,177 @@ function shopAct(id){
 }
 function shopOpen(from){if(!AC.pro){lgShow();lgErr('商店要先登入帳號');return;}SHOPC.from=from==='menu'?'menu':'rk';SHOPC.view='';
   ['#rkOv','#menu','#setBox'].forEach(function(s){$(s).classList.remove('show');});$('#setBox').classList.remove('open');shopRender();$('#shopOv').classList.add('show');$('#shopList').scrollTop=0;}
+/* ================= v4.3.1 雙貨幣：金幣（遊戲內取得）＋赤星晶（儲值取得） =================
+   金幣（Gold）：對戰、任務、通行證免費軌拿到，用在一般解鎖。
+   排位幣：照舊，排位賽拿，換塗裝、稱號、名牌。
+   赤星晶（Points）：儲值取得，買 S1 付費通行證、組合包，或在金幣不夠時補差額（1 赤星晶 = 10 金幣）。
+   所有商品都只是外觀（模型、材質、換彈動作、槍口火光、音效），不會改射速、後座力、擴散、傷害或生命值（見 statLock）。
+
+   安全邊界：正式上線時，扣款、發放物品、儲值入帳都要由伺服器處理（server/ 專案：GET /me/wallet、POST /shop/purchase、POST /payments/webhook）。
+   ECON.api 是空字串時是 MOCK 模式：在這台裝置上模擬，儲值不會真的收錢，畫面上會標示「非正式金流（MOCK）」。
+   每筆購買都帶一把冪等鍵（Idempotency-Key）：同一把鍵送兩次只會扣一次、發一次。 */
+var ECON={api:'',rate:10,mockTag:'非正式金流（MOCK）'};
+var GEM_PACKS=[{id:'gem60',n:60,b:0,twd:30},{id:'gem330',n:300,b:30,twd:150},{id:'gem680',n:600,b:80,twd:300},{id:'gem1280',n:1080,b:200,twd:550}];
+function gemOf(g){return Math.ceil(g/ECON.rate);}
+var EconomyService=(function(){
+  function me(){var p=AC.pro;if(!p)return null;if(!(p.gem>=0))p.gem=0;if(!p.ord||typeof p.ord!=='object'||Array.isArray(p.ord))p.ord={};return p;}
+  function newKey(){return 'ik_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,10);}
+  function keep(p,k,r){p.ord[k]=r;var ks=Object.keys(p.ord);if(ks.length>40){ks.sort(function(a,b){return (p.ord[a].t||0)-(p.ord[b].t||0);});ks.slice(0,ks.length-40).forEach(function(x){delete p.ord[x];});}}
+  function wallet(){var p=me();return p?{gold:+p.coin||0,rc:+p.rc||0,gem:+p.gem||0}:null;}
+  function fail(code,msg,extra){var e={ok:false,code:code,msg:msg};for(var k in extra||{})e[k]=extra[k];return e;}
+  /* 伺服器模式：前端只送請求，扣款、發放都由伺服器的原子交易決定；回來的錢包、物品直接蓋掉本機 */
+  function api(path,body,key){
+    var h={'Content-Type':'application/json'};if(key)h['Idempotency-Key']=key;if(AC.tok)h.Authorization='Bearer '+AC.tok;
+    return fetch(ECON.api.replace(/\/+$/,'')+path,{method:body?'POST':'GET',headers:h,body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j;});});
+  }
+  function sync(j){var p=me();if(!p||!j)return;if(j.wallet){p.coin=j.wallet.gold;p.rc=j.wallet.rc;p.gem=j.wallet.gem;}if(Array.isArray(j.inv))p.inv=j.inv.slice();if(j.bp)p.bp=j.bp;p.t=Date.now();acSaveMe();}
+  /* MOCK 的購買：先檢查全部餘額，夠了才一次扣完、一次發完（中間不會只扣一半） */
+  function mockBuy(req){
+    var p=me();if(!p)return fail('E_AUTH','要先登入帳號');
+    if(req.key&&p.ord[req.key])return {ok:true,dup:true,r:p.ord[req.key]};
+    var c=req.cost||{},g=+c.gold||0,r=+c.rc||0,m=+c.gem||0;
+    if(g<0||r<0||m<0)return fail('E_BAD','價格不對');
+    var need={};if(p.coin<g)need.gold=g-p.coin;if(p.rc<r)need.rc=r-p.rc;if(p.gem<m)need.gem=m-p.gem;
+    if(need.gold||need.rc||need.gem)return fail('E_FUNDS','餘額不足',{need:need});
+    p.coin-=g;p.rc-=r;p.gem-=m;
+    (req.grant||[]).forEach(function(x){if(p.inv.indexOf(x)<0)p.inv.push(x);});
+    if(req.apply)req.apply(p);
+    var rec={sku:req.sku,cost:{gold:g,rc:r,gem:m},t:Date.now()};if(req.key)keep(p,req.key,rec);
+    p.t=Date.now();acSaveMe();return {ok:true,r:rec};
+  }
+  return {
+    mock:function(){return !ECON.api;},newKey:newKey,wallet:wallet,
+    refresh:function(){if(!ECON.api)return Promise.resolve(wallet());return api('/me/wallet').then(function(j){sync(j);return wallet();});},
+    /* req = {sku, cost:{gold,rc,gem}, grant:[物品代號], key:冪等鍵, apply:(MOCK 用) 扣款成功後要做的事} */
+    purchase:function(req){
+      if(!req.key)req.key=newKey();
+      if(!ECON.api)return Promise.resolve(mockBuy(req));
+      return api('/shop/purchase',{sku:req.sku,pay:req.pay||null},req.key).then(function(j){sync(j);return {ok:true,dup:!!j.dup,r:j.order};},function(e){return fail(e&&e.code||'E_NET',e&&e.msg||'連不上伺服器',e||{});});
+    },
+    /* 儲值：正式版要導到金流頁，入帳由 POST /payments/webhook 決定；MOCK 直接加到這台裝置 */
+    topup:function(pk,key){
+      key=key||newKey();
+      if(ECON.api)return api('/payments/checkout',{pack:pk.id},key).then(function(j){if(j.url)window.open(j.url,'_blank');return {ok:true,pending:true};},function(e){return fail('E_NET','連不上伺服器',e||{});});
+      return Promise.resolve(mockBuy({sku:'topup_'+pk.id,key:key,cost:{},apply:function(p){p.gem+=pk.n+pk.b;}}));
+    }
+  };
+})();
+
+/* ================= v4.3.1 S1 賽季通行證（2027/01/01 00:00 台灣時間開跑，到 2027/03/31 結束） =================
+   兩條軌道：免費軌一開始就開著；付費軌用 950 赤星晶解鎖，解鎖後之前已經到達的等級可以「回溯領取」。
+   等級：1 到 50 級，每 800 通行證經驗升一級；經驗跟著每場對戰拿到的經驗值一起加（開跑前、結束後不加）。
+   跳級：150 赤星晶升 1 級（可選）。
+   獎勵只有【現代軍力】【現代軍力2】【冷戰之前】的槍模、塗裝、稱號、名牌、徽章、金幣、赤星晶。
+   時間：用世界伺服器的時間校正（拿不到就用本機時間）；網址加 ?bptest=2027-01-15 可以用測試時鐘（畫面會標示）。
+   賽季結束：已經到達但還沒領的獎勵在結算時自動補發（付費軌要已解鎖），之後這一季的通行證就封存。
+   資料存在帳號的 p.bp：{s:賽季代號, xp:經驗, pr:付費軌, c:[已領取的 'f:等級' / 'p:等級'], done:已結算}。
+   正式上線時，領取、解鎖要交給伺服器二次驗算（server/ 的 POST /pass/claim、POST /pass/unlock）。 */
+var BP={id:'27S1',name:'S1',start:S1_START,end:ssEnd(ssKey(S1_START)),max:50,per:800,price:950,skip:150};
+var BPCLK={off:0,test:null,synced:false};
+(function(){try{var q=/[?&]bptest=([0-9T:\-]+)/.exec(location.search);if(q){var t=Date.parse(q[1].length<=10?q[1]+'T12:00:00+08:00':q[1]);if(t>0)BPCLK.test=t-Date.now();}}catch(e){}})();
+function bpNow(){return Date.now()+(BPCLK.test!=null?BPCLK.test:BPCLK.off);}
+function bpState(t){t=t||bpNow();return t<BP.start?'pre':(t>=BP.end?'over':'on');}
+/* 伺服器時間：把 {".sv":"timestamp"} 寫進自己的信箱，伺服器會回填它的時間 */
+function bpSync(){if(BPCLK.synced||!acCloud()||!AC.id)return;BPCLK.synced=true;var t0=Date.now();
+  acFetch('pro/~s'+AC.id+'/tm.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({'.sv':'timestamp'})}).then(function(v){var t1=Date.now();if(typeof v==='number'){var off=v-(t0+t1)/2;if(Math.abs(off)<864e5*30)BPCLK.off=off;}},function(){});}
+/* 獎勵表：k = $gold／$gem／$rc（貨幣），或物品代號：ms（商店槍模）／skin（塗裝）／title／plate／badge */
+var BP_ITEMS={
+  bp_t1:{k:'title',v:'S1 先鋒',name:'稱號「S1 先鋒」'},bp_t2:{k:'title',v:'赤星精銳',name:'稱號「赤星精銳」'},bp_t3:{k:'title',v:'S1 赤星王牌',name:'稱號「S1 赤星王牌」'},
+  bp_pl1:{k:'plate',v:'#B8322A',name:'S1 赤星名牌'},bp_pl2:{k:'plate',v:'#1F6F5C',name:'S1 戰區名牌'},
+  bp_b1:{k:'badge',name:'S1 參戰徽章',c:'#9A9BA6'},bp_b2:{k:'badge',name:'S1 老兵徽章',c:'#C9A227'},bp_b3:{k:'badge',name:'S1 赤星勳章',c:'#D9583A'},bp_b4:{k:'badge',name:'S1 付費軌紀念章',c:'#7B4FD6'}
+};
+var BP_FREE={1:['$gold',200],2:['bp_b1'],3:['$gold',100],5:['$rc',50],8:['night'],10:['bp_t1'],12:['$rc',80],15:['$gold',300],18:['$rc',100],20:['bp_b2'],22:['$gold',200],25:['bp_pl1'],28:['$rc',120],30:['mars'],33:['$gold',300],35:['$rc',150],38:['$gold',300],40:['$gold',500],42:['$rc',150],45:['$gold',400],48:['$rc',200],50:['bp_b3']};
+var BP_PREM={1:['ms_m4a1'],2:['bp_b4'],5:['$gem',100],8:['neon'],10:['ms_asval'],12:['bp_t2'],15:['$gem',100],18:['ms_stg44'],20:['lava'],22:['bp_pl2'],25:['$gem',150],28:['ms_p90'],30:['ms_ppsh'],32:['obs'],35:['$gem',150],38:['ms_ultimax'],40:['ms_dp27'],42:['gold'],45:['$gem',200],48:['ms_sr25'],50:['ms_aa12'],49:['bp_t3']};
+function bpReward(tr,lv){var R=(tr==='p'?BP_PREM:BP_FREE)[lv];if(R)return R;return tr==='p'?['$gold',150]:['$gold',100];}
+function bpItem(id){if(BP_ITEMS[id])return BP_ITEMS[id];var S=shopItem(id);return S||null;}
+function bpRName(R){var k=R[0];if(k==='$gold')return '金幣 ×'+R[1];if(k==='$gem')return '赤星晶 ×'+R[1];if(k==='$rc')return '排位幣 ×'+R[1];
+  var it=bpItem(k);if(!it)return k;if(it.k==='ms'){var pk=null;SHOP_PACKS.forEach(function(P){if(P.id===it.pack)pk=P;});return it.name+' 槍模'+(pk?pk.name:'');}
+  if(it.k==='skin')return '塗裝：'+it.name.replace('塗裝','');if(it.k==='badge')return '徽章：'+it.name;return it.name;}
+function bpLv(xp){return Math.min(BP.max,1+Math.floor(Math.max(0,xp||0)/BP.per));}
+/* 純函式：目前等級、付費軌有沒有解鎖、已領取的集合（'f:3'、'p:3'）→ 還可以領的清單 */
+function claimableLevels(currentLevel,isPremiumUnlocked,claimedSet){
+  var has=claimedSet&&typeof claimedSet.has==='function'?function(k){return claimedSet.has(k);}:function(k){return (claimedSet||[]).indexOf(k)>=0;};
+  var out=[],lv;for(lv=1;lv<=Math.min(BP.max,currentLevel);lv++){if(!has('f:'+lv))out.push({t:'f',lv:lv});if(isPremiumUnlocked&&!has('p:'+lv))out.push({t:'p',lv:lv});}
+  return out;
+}
+function bpMe(){var p=AC.pro;if(!p)return null;var b=p.bp;
+  if(!b||typeof b!=='object'||b.s!==BP.id){b=p.bp={s:BP.id,xp:0,pr:0,c:[],done:0};}
+  if(!(b.xp>=0))b.xp=0;if(!Array.isArray(b.c))b.c=[];b.c=b.c.filter(function(x){return /^[fp]:\d+$/.test(x);});return b;}
+function bpAddXp(p,xp){if(!p||!(xp>0)||bpState()!=='on')return 0;var b=bpMe();if(!b||b.done)return 0;var l0=bpLv(b.xp);b.xp+=xp;return {xp:xp,l0:l0,l1:bpLv(b.xp)};}
+/* 發一個獎勵；已經有的槍模、塗裝、稱號、名牌換成金幣（槍模、塗裝照商店價，其他 100） */
+function bpGive(p,R){var k=R[0];
+  if(k==='$gold'){p.coin+=R[1]||0;return '金幣 +'+(R[1]||0);}if(k==='$gem'){p.gem=(+p.gem||0)+R[1];return '赤星晶 +'+R[1];}if(k==='$rc'){p.rc=(+p.rc||0)+R[1];return '排位幣 +'+R[1];}
+  var it=bpItem(k);if(!it)return '';
+  if(it.k==='badge'){if(!Array.isArray(p.bdg))p.bdg=[];if(p.bdg.indexOf(k)<0)p.bdg.push(k);return it.name;}
+  if(p.inv.indexOf(k)>=0){var g=it.p||100;p.coin+=g;return it.name+'（已擁有，換成金幣 +'+g+'）';}
+  p.inv.push(k);return it.name;}
+function bpClaimDo(list,why){
+  var p=AC.pro,b=bpMe();if(!p||!b||!list.length)return [];
+  var got=[];list.forEach(function(x){var key=x.t+':'+x.lv;if(b.c.indexOf(key)>=0)return;if(x.lv>bpLv(b.xp)||(x.t==='p'&&!b.pr))return;   /* 再驗算一次：等級、付費軌 */
+    b.c.push(key);var s=bpGive(p,bpReward(x.t,x.lv));if(s)got.push(s);});
+  p.t=Date.now();acSaveMe();return got;}
+function bpClaimAll(){var b=bpMe();if(!b)return;if(bpState()!=='on'){toast(bpState()==='pre'?'S1 還沒開跑':'S1 已經結束');return;}
+  var L=claimableLevels(bpLv(b.xp),!!b.pr,b.c);if(!L.length){toast('目前沒有可以領的獎勵');return;}
+  var got=bpClaimDo(L);sfx('card',true);toast('領取了 '+got.length+' 項獎勵',3200);bpRender();}
+function bpUnlock(){var p=AC.pro,b=bpMe();if(!p||!b||b.pr)return;if(bpState()==='over'){toast('S1 已經結束');return;}
+  var go=function(){EconomyService.purchase({sku:'bp_'+BP.id,cost:{gem:BP.price},apply:function(q){q.bp.pr=1;}}).then(function(r){
+    if(!r.ok){if(r.code==='E_FUNDS'){gemAsk(r.need.gem);return;}toast(r.msg||'解鎖失敗');return;}
+    sfx('card',true);var n=claimableLevels(bpLv(b.xp),true,b.c).filter(function(x){return x.t==='p';}).length;
+    toast('付費軌已解鎖'+(n?'，有 '+n+' 個等級的付費獎勵可以回溯領取':''),4000);bpRender();});};
+  uiConfirm('解鎖 S1 付費軌','用 <b>'+BP.price+'</b> 赤星晶解鎖付費軌？\n已經到達的等級可以回溯領取付費獎勵。'+(EconomyService.mock()?'\n<small>'+ECON.mockTag+'</small>':''),'解鎖',go);}
+function bpSkip(){var b=bpMe();if(!b)return;if(bpState()!=='on'){toast('S1 進行中才能跳級');return;}if(bpLv(b.xp)>=BP.max){toast('已經滿級了');return;}
+  EconomyService.purchase({sku:'bp_skip',cost:{gem:BP.skip},apply:function(q){var lv=bpLv(q.bp.xp);q.bp.xp=lv*BP.per;}}).then(function(r){
+    if(!r.ok){if(r.code==='E_FUNDS'){gemAsk(r.need.gem);return;}toast(r.msg||'跳級失敗');return;}sfx('card',true);toast('升到 Lv '+bpLv(b.xp));bpRender();});}
+/* 賽季結束：已到達但沒領的自動補發，然後封存 */
+function bpSettle(){var p=AC.pro;if(!p||!p.bp||p.bp.s!==BP.id||p.bp.done||bpState()!=='over')return;var b=p.bp;
+  var L=claimableLevels(bpLv(b.xp),!!b.pr,b.c);
+  var got=bpClaimDo(L);
+  b.done=1;p.t=Date.now();acSaveMe();
+  setTimeout(function(){uiConfirm('S1 賽季結束','S1 通行證已經結算'+(got.length?'：還沒領的 <b>'+got.length+'</b> 項獎勵已自動補發':'，沒有未領取的獎勵')+'。\n通行證經驗不會帶到下一季。','好',function(){});},600);}
+/* ---------- 通行證畫面 ---------- */
+var BPC={from:'menu'};
+function bpIcon(R){var k=R[0],it=bpItem(k);
+  if(k==='$gold')return '<i class="cnG"></i>';if(k==='$gem')return '<i class="cnP"></i>';if(k==='$rc')return '<i class="cnR"></i>';
+  if(!it)return '';if(it.k==='ms')return '<img alt="" src="'+shopIcon(it.w+'@'+it.m)+'">';
+  if(it.k==='skin'){var K=SKINS[k];if(K){var c=K.c.mid,a=K.c.acc;return '<i class="shSw" style="background:linear-gradient(135deg,rgb('+(c[0]*255|0)+','+(c[1]*255|0)+','+(c[2]*255|0)+') 55%,rgb('+(a[0]*255|0)+','+(a[1]*255|0)+','+(a[2]*255|0)+') 56%)"></i>';}}
+  if(it.k==='badge')return '<i class="bpBdg" style="background:'+it.c+'">★</i>';if(it.k==='plate')return '<i class="shSw" style="background:'+it.v+'"></i>';
+  return '<i class="shSw" style="background:#20213F">稱</i>';}
+function bpCell(tr,lv,b,lvNow,st){var R=bpReward(tr,lv),key=tr+':'+lv,got=b&&b.c.indexOf(key)>=0,lock=tr==='p'&&!(b&&b.pr),reach=lv<=lvNow,cls='bpCell'+(got?' got':(reach&&!lock&&st==='on'?' can':''))+(lock?' lock':'');
+  var tag=got?'已領取':(lock?'🔒 付費軌':(reach?(st==='on'?'可領取':'—'):'Lv '+lv));
+  return '<div class="'+cls+'"'+(reach&&!got&&!lock&&st==='on'?' data-c="'+key+'"':'')+'><span class="bpIc">'+bpIcon(R)+'</span><span class="bpRn">'+acEsc(bpRName(R))+'</span><span class="bpTg">'+tag+'</span></div>';}
+function bpRender(){
+  var p=AC.pro,b=p?bpMe():null,st=bpState(),now=bpNow(),h='';
+  var lv=b?bpLv(b.xp):1,cur=b?(lv>=BP.max?BP.per:b.xp-(lv-1)*BP.per):0;
+  $('#bpBal').innerHTML=p?'<span>'+shopCoin(p.coin,'g')+'<small>金幣</small></span><span>'+shopCoin(+p.gem||0,'p')+'<small>赤星晶</small></span>':'';
+  if(BPCLK.test!=null)h+='<div class="bpTest">測試時鐘：'+new Date(now+8*3600e3).toISOString().slice(0,16).replace('T',' ')+'（台灣時間，網址的 bptest 參數）</div>';
+  if(st==='pre'){var s=Math.max(0,Math.floor((BP.start-now)/1000)),d=Math.floor(s/86400),hh=Math.floor(s%86400/3600),mm=Math.floor(s%3600/60);
+    h+='<div class="bpHero pre"><b>S1 賽季尚未開跑</b><span>2027/01/01 00:00（台灣時間）開始・還有 '+d+' 天 '+hh+' 小時 '+mm+' 分</span><small>下面是 S1 的獎勵預覽；開跑後打對戰就會累積通行證經驗</small></div>';}
+  else if(st==='over')h+='<div class="bpHero over"><b>S1 賽季已結束</b><span>已到達但沒領的獎勵在結算時自動補發</span></div>';
+  else{var left=Math.ceil((BP.end-now)/86400000);
+    h+='<div class="bpHero"><div class="bpLvN">Lv <b>'+lv+'</b><small>/ '+BP.max+'</small></div><div class="bpBarW"><div class="bpBar"><i style="width:'+(cur/BP.per*100).toFixed(1)+'%"></i></div><span>'+(lv>=BP.max?'已滿級':cur+' / '+BP.per+' 通行證經驗')+'・剩 '+left+' 天</span></div></div>';}
+  var n=b&&st==='on'?claimableLevels(lv,!!b.pr,b.c).length:0;
+  h+='<div class="bpActs">'+(b&&b.pr?'<span class="bpPrOn">付費軌已解鎖</span>':'<button class="bpBtn pr" id="bpUn"'+(st==='over'||!p?' disabled':'')+'>解鎖付費軌 '+shopCoin(BP.price,'p')+'</button>')+
+    '<button class="bpBtn" id="bpAll"'+(n?'':' disabled')+'>一鍵領取'+(n?'（'+n+'）':'')+'</button>'+
+    '<button class="bpBtn alt" id="bpSk"'+(st==='on'&&lv<BP.max&&p?'':' disabled')+'>升 1 級 '+shopCoin(BP.skip,'p')+'</button></div>';
+  if(!p)h+='<div class="shHint">登入帳號後才能累積通行證經驗和領獎</div>';
+  h+='<div class="bpHead"><span>等級</span><span>免費軌</span><span>付費軌</span></div><div class="bpList">';
+  for(var i=1;i<=BP.max;i++)h+='<div class="bpRow'+(i===lv&&st==='on'?' now':'')+'"><span class="bpL">'+i+'</span>'+bpCell('f',i,b,st==='pre'?0:lv,st)+bpCell('p',i,b,st==='pre'?0:lv,st)+'</div>';
+  h+='</div><div class="shHint">規則：付費軌解鎖後可以回溯領取已到達等級的付費獎勵；同一個獎勵只能領一次；已經擁有的槍模、塗裝、稱號、名牌會換成金幣。賽季結束時，沒領的獎勵自動補發，通行證經驗不帶到下一季。所有獎勵都只是外觀，不會改變武器數值。'+(EconomyService.mock()?'<br>赤星晶目前是'+ECON.mockTag+'：只存在這台裝置的測試帳本。':'')+'</div>';
+  $('#bpList').innerHTML=h;
+  var on=function(sel,f){var e=$(sel);if(e)e.addEventListener('click',f);};
+  on('#bpUn',bpUnlock);on('#bpAll',bpClaimAll);on('#bpSk',bpSkip);
+  $$('#bpList .bpCell[data-c]').forEach(function(c){c.addEventListener('click',function(){var a=c.getAttribute('data-c').split(':');var got=bpClaimDo([{t:a[0],lv:+a[1]}]);if(got.length){sfx('card',true);toast('領取：'+got[0]);}bpRender();});});
+}
+function bpOpen(from){BPC.from=from||'menu';bpSync();bpSettle();['#rkOv','#menu','#shopOv'].forEach(function(s){$(s).classList.remove('show');});$('#setBox').classList.remove('open');bpRender();$('#bpOv').classList.add('show');
+  var nw=$('#bpList .bpRow.now');if(nw)nw.scrollIntoView({block:'center'});else $('#bpList').scrollTop=0;}
+function bpClose(){$('#bpOv').classList.remove('show');if(BPC.from==='rk')rkOpen();else $('#menu').classList.add('show');}
+function bpMenuTxt(){var st=bpState(),e=$('#bpBtnS');if(!e)return;
+  if(st==='pre')e.textContent='2027/01/01 開跑・獎勵預覽';else if(st==='over')e.textContent='S1 已結束';
+  else{var b=AC.pro?bpMe():null;e.textContent=b?'Lv '+bpLv(b.xp)+(b.pr?'・付費軌':'')+'・進行中':'進行中・登入後累積經驗';}}
+/* 金幣、赤星晶不夠：提示去儲值 */
+function gemAsk(need){uiConfirm('赤星晶不足','還差 <b>'+need+'</b> 赤星晶，要去儲值嗎？','去儲值',function(){shopOpen(BPC.from==='rk'?'rk':'menu');SHOPC.view='$top';shopRender();});}
+setTimeout(bpMenuTxt,0);setInterval(bpMenuTxt,20000);
+
 /* ---------- v4.1.1 好友系統 ----------
    每個玩家在世界伺服器有一個信箱 pro/~s<帳號ID>（~ 開頭，排行榜不會算進去）：
      on / nm：上線時間（每 30 秒更新）、名稱
