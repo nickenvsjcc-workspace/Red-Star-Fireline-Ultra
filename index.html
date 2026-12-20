@@ -676,6 +676,7 @@ body.nomo .kt i{-webkit-animation:none;animation:none;opacity:1;-webkit-transfor
 .bpIc{flex:none;width:calc(7*var(--u));display:flex;align-items:center;justify-content:center}.bpIc img{max-width:100%;max-height:calc(3.6*var(--u))}.bpIc .shSw{margin:0}
 .bpRn{flex:1;font-weight:700;line-height:1.2}.bpTg{flex:none;font-size:calc(1.4*var(--u));color:#5D5E73}.bpCell.can .bpTg{color:#D9583A;font-weight:800}
 .bpBdg{display:inline-flex;align-items:center;justify-content:center;width:calc(3*var(--u));height:calc(3*var(--u));border-radius:50%;color:#fff;font-style:normal;font-size:calc(1.6*var(--u))}
+.rkOnl{text-align:center;font-size:calc(1.6*var(--u));color:#5D5E73;margin:calc(.6*var(--u)) 0}
 .honPk{border:2px solid #20213F;border-radius:calc(1*var(--u));padding:calc(1*var(--u)) calc(1.2*var(--u));background:linear-gradient(135deg,#F3F6FF,#FFF7EE)}
 .honS{display:block;font-size:calc(1.4*var(--u));color:#5D5E73;font-weight:600}.honL .shSw{filter:grayscale(.6);opacity:.7}
 .honCh .honCv{width:calc(9*var(--u))}.honCh .honCv img{width:100%;border-radius:calc(.5*var(--u))}.honCh .pkDet{flex:none;height:calc(4.4*var(--u));font-size:calc(1.7*var(--u));padding:0 calc(1.6*var(--u));margin-right:calc(.6*var(--u))}
@@ -1031,7 +1032,7 @@ body{background:var(--paper-l);color:var(--ink)}
 
 <div id="menu" class="ov show"><div class="panel">
   <div class="logo"><span class="b">赤星</span><span class="o">火線</span><span class="by">By Nicken and Justin</span></div>
-  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v4.3.6</div>
+  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v4.3.7</div>
   <button class="acChip" id="acChip">登入／建立帳號</button>
   <div class="modes m3">
     <button class="mode sq k1" id="goC">經典模式<br><small>原本的 1v1 對戰</small></button>
@@ -1191,7 +1192,7 @@ body{background:var(--paper-l);color:var(--ink)}
   <div class="rkTop"><div class="rkBadge" id="rkBadge">V</div><div class="rkInfo"><div class="rkName" id="rkName">青銅 V</div><div class="rkBar"><i id="rkBarI"></i></div><div class="rkTx" id="rkTx"></div></div></div>
   <div class="rkSeason" id="rkSeason"></div>
   <div class="rkGrid" id="rkGrid"></div>
-  <div class="help rkHelp">5 打 5，同段位一起配對，湊不滿 10 個人就用機器人補位；開打前投票選地圖，先贏 4 回合的隊伍獲勝。<br>按「一鍵匹配」直接開始找人；正式賽季每場報名費 200 金幣，全部進這一季的獎池；排位贏一場 +20 金幣、+10 排位幣（26T 測試賽季免報名費、不給獎勵）。賽季結束時全服排行榜前三名分獎池 50%／30%／20%，並拿到冠軍槍皮、亞軍塗裝、季軍塗裝（在商店最上面裝備），所有人依名次拿排位幣。</div>
+  <div class="help rkHelp">5 打 5，同段位一起配對，大廳最多等 20 秒，湊不滿 10 個人就用機器人補位（線上的人很少時直接補）；開打前投票選地圖，先贏 4 回合的隊伍獲勝。<br>按「一鍵匹配」直接開始找人；正式賽季每場報名費 200 金幣，全部進這一季的獎池；排位贏一場 +20 金幣、+10 排位幣（26T 測試賽季免報名費、不給獎勵）。賽季結束時全服排行榜前三名分獎池 50%／30%／20%，並拿到冠軍槍皮、亞軍塗裝、季軍塗裝（在商店最上面裝備），所有人依名次拿排位幣。</div>
   <div class="modes">
     <button class="mode p1" id="rk1">一鍵匹配<br><small>贏一場 +20 金幣、+10 排位幣</small></button>
     <button class="mode p2 no2p" id="rk2">雙人同機<br><small>兩人同隊</small></button>
@@ -3780,7 +3781,7 @@ document.addEventListener('pointerdown',function(){if(NAV.cur){NAV.cur.classList
    網頁版：影片 intro.mp4、音樂 menu-theme.m4a 放在 index.html 旁邊（安裝到桌面後會存起來，沒網路也能播）。
    離線單一檔：影片和音樂直接包在 html 裡（EMBED）。 */
 var EMBED=null;/*EMBED*/
-var MEDIA={v:'intro.mp4',m:'menu-theme.m4a',l:'intro-lite.bin'};
+var MEDIA={v:'intro.mp4',m:'menu-theme.m4a',l:'intro-lite.bin',s:'shop-theme.m4a',b:'battle-theme.m4a'};   /* v4.3.7 s＝商店音樂、b＝對戰音樂 */
 function mediaUrl(k){return (EMBED&&EMBED[k])||MEDIA[k];}
 function mediaBlob(k,ms){
   if(location.protocol==='file:'&&!(EMBED&&EMBED[k]))return Promise.reject('file');   /* 直接打開本機檔案時瀏覽器不准讀旁邊的檔案，改用影片／音樂元素直接播 */
@@ -4030,7 +4031,15 @@ window.addEventListener('resize',function(){if(LITE)liteSize();});
 var MUS={buf:null,loading:false,failed:false,on:false,src:null,g:null,el:null,elT:0,started:false,LOOP0:19.082};
 var MVOLS={'0':0,'1':0.2,'2':0.42,'3':0.7};
 function musLevel(){return MVOLS[SET.mvol]!=null?MVOLS[SET.mvol]:0.42;}
-function musWant(){return !INTRO.on&&G.state!=='play'&&SET.mvol!=='0'&&!document.hidden;}
+/* v4.3.7 三首音樂：主選單（m）、商店（s）、對戰（b，音量比較小，不蓋過槍聲），換畫面時交叉淡入淡出 */
+function musWhich(){if(INTRO.on||SET.mvol==='0'||document.hidden)return null;if(G.state==='play')return 'b';var so=$('#shopOv');if(so&&so.classList.contains('show'))return 's';return 'm';}
+function musWant(){return musWhich()==='m';}
+var MUS2={cur:null,T:{}};
+function mus2Level(k){return musLevel()*(k==='b'?0.55:0.9);}
+function mus2El(k){var T=MUS2.T[k];if(!T){T=MUS2.T[k]={el:new Audio(mediaUrl(k)),tm:0};T.el.loop=true;T.el.preload='auto';T.el.volume=0;}return T;}
+function mus2Fade(k,to,cb){var T=mus2El(k),el=T.el;clearInterval(T.tm);T.tm=setInterval(function(){var v=el.volume,d=to-v;if(Math.abs(d)<0.03){el.volume=to;clearInterval(T.tm);if(cb)cb();return;}el.volume=Math.max(0,Math.min(1,v+(d>0?0.025:-0.05)));},50);}
+function mus2Play(k){var T=mus2El(k);if(k==='b')try{T.el.currentTime=0;}catch(e){}var p=T.el.play();if(p&&p.catch)p.catch(function(){if(MUS2.cur===k)MUS2.cur='?';});mus2Fade(k,mus2Level(k));}
+function mus2Stop(k){var T=MUS2.T[k];if(!T)return;mus2Fade(k,0,function(){try{T.el.pause();}catch(e){}});}
 function musLoad(){
   if(MUS.buf||MUS.loading||MUS.failed)return;MUS.loading=true;
   var OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
@@ -4059,8 +4068,9 @@ function musStop(){
 }
 function musFadeEl(to,cb){var el=MUS.el;if(!el)return;clearInterval(MUS.elT);MUS.elT=setInterval(function(){var v=el.volume,d=to-v;
   if(Math.abs(d)<0.03){el.volume=to;clearInterval(MUS.elT);if(cb)cb();return;}el.volume=Math.max(0,Math.min(1,v+(d>0?0.03:-0.05)));},50);}
-function musVol(){if(!MUS.on)return;if(MUS.el){musFadeEl(musLevel());return;}if(MUS.g&&AUD){var t=AUD.currentTime;MUS.g.gain.cancelScheduledValues(t);MUS.g.gain.setTargetAtTime(musLevel(),t,0.15);}}
-function musTick(){var w=musWant();if(w===MUS.on)return;MUS.on=w;if(w)musPlay();else musStop();}
+function musVol(){if(MUS2.cur==='s'||MUS2.cur==='b'){mus2Fade(MUS2.cur,mus2Level(MUS2.cur));return;}if(!MUS.on)return;if(MUS.el){musFadeEl(musLevel());return;}if(MUS.g&&AUD){var t=AUD.currentTime;MUS.g.gain.cancelScheduledValues(t);MUS.g.gain.setTargetAtTime(musLevel(),t,0.15);}}
+function musTick(){var k=musWhich();if(k!==MUS2.cur){var pv=MUS2.cur;MUS2.cur=k;if(pv==='s'||pv==='b')mus2Stop(pv);if(k==='s'||k==='b')mus2Play(k);}
+  var w=musWant();if(w===MUS.on)return;MUS.on=w;if(w)musPlay();else musStop();}
 document.addEventListener('visibilitychange',musTick);
 
 window.addEventListener('gamepaddisconnected',function(e){if(e.gamepad)delete PADSEEN[e.gamepad.index+'|'+e.gamepad.id];padStatUI();});
@@ -5284,7 +5294,7 @@ function sha256(str){
 
 var AC={pro:null,id:null,h:null,u:null,uk:null,board:{w:null,l:null},tab:'w',cloudOK:null,busy:false,boardT:0};
 var AC_KEY='rsf_acct_v1',AC_SESS='rsf_sess_v1',AC_PEP='redstar-fireline|acct|v1|';
-var APP_VER='v4.3.6';
+var APP_VER='v4.3.7';
 /* ---------- 段位：每 300 分一個段位，每段位分 III／II／I 三級（每級 100 分），大師不分級 ---------- */
 /* ---------- 等級：每場都有經驗值（練習也有），升一級要的經驗值逐級增加 ---------- */
 function lvNeed(lv){return 150+50*lv;}
@@ -6588,6 +6598,7 @@ function rkRender(){
   $('#rkSeason').innerHTML=tst?'<b>26T 測試賽季</b> · 照正式規則計分，但贏了不給金幣和排位幣<br>27S1（2027/01/01）開始時段位全部歸零、從青銅 V 開始 · 倒數 '+seasonLeft()+(p.cr<RK_CRMIN?'<br><b>信譽 '+p.cr+'，低於 '+RK_CRMIN+' 暫時不能打排位</b>：打經典模式或應變措施，每打完一場 +5':''):on?'<b>'+ssName()+' 賽季進行中</b> · 還有 '+ssDaysLeft()+' 天結算，結算後下一季從往下三段開始'+(p.cr<RK_CRMIN?'<br><b>信譽 '+p.cr+'，低於 '+RK_CRMIN+' 暫時不能打排位</b>：打經典模式或應變措施，每打完一場 +5':''):'<b>27S1 賽季將於 2027/01/01 正式開啟</b> · 倒數 '+seasonLeft()+'<br>賽季開始前不能打排位，可以先打經典模式和應變措施';
   var cells=[[p.coin,'金幣'],[p.rc,'排位幣'],[p.cr,'信譽'],[RK_WIN+'+','贏一場（RP）'],[p.mmr,'MMR（隱藏分）'],[ssName(),tst?'測試 · 剩 '+ssDaysLeft()+' 天':'剩 '+ssDaysLeft()+' 天']];
   $('#rkGrid').innerHTML=cells.map(function(c){return '<div><b>'+c[0]+'</b><i>'+c[1]+'</i></div>';}).join('');
+  onlCount(function(n){var e=$('#rkOnl');if(!e){$('#rkGrid').insertAdjacentHTML('afterend','<div class="rkOnl" id="rkOnl"></div>');e=$('#rkOnl');}e.textContent=n==null?'':'目前線上 '+(n+1)+' 人'+(n<ONL.MIN?'（人少時直接用機器人補位）':'');});
   $('#rk1').disabled=!on;$('#rk2').disabled=!on;
   $('#rk1').firstChild.textContent='一鍵匹配';
   $('#rk1 small').textContent=tst?'26T 測試 · 免報名費、不給金幣、排位幣':'報名費 '+fee+' 金幣（進獎池）· 贏一場 +20 金幣、+10 排位幣';
@@ -6609,17 +6620,32 @@ function rkStart(two){
   $('#pickEv').textContent='排位 5v5';goFull(true);rkSearch();
 }
 /* 配對畫面：第一階段先用機器人補滿（線上配對是第二階段） */
+/* v4.3.7 上線人數：登入的玩家每 45 秒在世界伺服器 pro/~on/<帳號> 寫一次伺服器時間，90 秒內有寫的就算在線上 */
+var ONL={n:null,t:0,beat:0,MIN:4};
+function onlBeat(){if(!acCloud()||!AC.id||document.hidden)return;var t=Date.now();if(t-ONL.beat<45000)return;ONL.beat=t;
+  acFetch('pro/~on/'+AC.id+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({'.sv':'timestamp'})}).then(null,function(){});}
+function onlCount(cb){
+  if(!acCloud()){cb(null);return;}if(ONL.n!=null&&Date.now()-ONL.t<15000){cb(ONL.n);return;}
+  var done=false,to=setTimeout(function(){if(!done){done=true;cb(null);}},2500);
+  acFetch('pro/~on.json').then(function(o){if(done)return;done=true;clearTimeout(to);var now=Date.now()+(BPCLK.off||0),n=0;
+    if(o&&typeof o==='object')for(var k in o){if(k===AC.id)continue;if(typeof o[k]==='number'&&now-o[k]<90000)n++;}
+    ONL.n=n;ONL.t=Date.now();cb(n);},function(){if(!done){done=true;clearTimeout(to);cb(null);}});
+}
+setInterval(onlBeat,5000);
 function rkSearch(){
   RK.pick=false;$('#pick').classList.remove('show');$('#rkSearch').classList.add('show');RK.slots=[];
-  if(mpOnline()){$('#rkSlots').innerHTML='';mpSearch();return;}
-  rkSearchBots();
+  if(!mpOnline()||ptMember()||ptLeader()){if(mpOnline()){$('#rkSlots').innerHTML='';mpSearch();}else rkSearchBots();return;}   /* 組隊時照舊找大廳 */
+  $('#rkSlots').innerHTML='';$('#rkSt').textContent='查看線上人數…';
+  onlCount(function(n){if(!RK.slots)return;
+    if(n!=null&&n<ONL.MIN){$('#rkSt').textContent='目前線上只有 '+n+' 位其他玩家，直接用機器人補位';RK.few=true;setTimeout(function(){if(RK.slots)rkSearchBots();},700);return;}   /* 線上的人太少：不用等大廳 */
+    mpSearch();});
 }
 function rkSearchBots(){
   $('#rkSearch').classList.add('show');
   var p=AC.pro,t=tierIdx(p.pts),S=[];
   S.push({n:acName(),h:1,team:0});if(RK.two)S.push({n:'P2',h:1,team:0});
   RK.slots=S;RK.t0=performance.now();rkSlots();
-  $('#rkSt').textContent='在 '+RK_N[t]+' 段位找玩家…';
+  $('#rkSt').textContent=RK.few?'目前線上的玩家很少，直接用機器人補位':'在 '+RK_N[t]+' 段位找玩家…';RK.few=false;
   clearInterval(RK.timer);
   RK.timer=setInterval(function(){
     var el=(performance.now()-RK.t0)/1000;
@@ -6694,7 +6720,7 @@ function rkPending(){var p=AC.pro;if(!p||!p.ing||G.state==='play')return;if(p.in
    房主從開大廳起等 60 秒（湊滿 10 個真人就馬上開），時間到就用機器人補滿空位，用 MMR 把兩隊分平均。
    對戰中：每台裝置自己算自己的人（移動、開槍、命中），房主算機器人、血量、擊殺、回合和比分，再轉給其他人。 */
 var MP={on:false,host:false,ap:false,peer:null,cp:null,hc:null,conns:[],me:'H',lobby:'',tier:0,t0:0,mem:[],stage:'idle',sid:0,sendT:0,hsT:0,byG:[],tick:0,started:false};
-var MP_WAIT=60,MP_SLOTS=6;
+var MP_WAIT=20,MP_SLOTS=6;   /* v4.3.7 大廳等 20 秒，湊不滿就補機器人 */
 function MPC(){return MP.on&&!MP.host;}
 function mpOnline(){return !!(window.peerjs&&window.peerjs.Peer&&window.RTCPeerConnection&&navigator.onLine!==false);}
 function mpId(t,s){return RM_PFX+'rk'+'s'+ssKey()+'-'+t+'-'+s;}
@@ -6730,7 +6756,7 @@ function mpOffline(why){
   if(!RK.slots)return;mpClose();$('#rkSt').textContent=why+'，直接用機器人補位';
   setTimeout(function(){if(RK.slots)rkSearchBots();},900);
 }
-/* v4.0.4：先找自己段位的大廳；沒有就找相鄰段位已經開的大廳；都沒有才自己開（60 秒後補機器人） */
+/* v4.0.4：先找自己段位的大廳；沒有就找相鄰段位已經開的大廳；都沒有才自己開（v4.3.7 起 20 秒後補機器人） */
 function mpMiss(sid){
   if(MP.ph==='pjoin'){MP.ph='own';MP.tier=MP.own;MP.slot=0;$('#rkSt').textContent='找不到隊長的大廳，改成自己找…';mpTrySlot(sid);return;}
   if(MP.ph==='own'){MP.ownSlot=MP.slot;MP.ph='adj';}

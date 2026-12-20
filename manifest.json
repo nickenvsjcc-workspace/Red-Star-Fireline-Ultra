@@ -1,12 +1,17 @@
 {
- "version": "4.3.6",
- "generated": "2026-12-20T10:25:19.602Z",
+ "version": "4.3.7",
+ "generated": "2026-12-20T10:30:23.528Z",
  "algorithm": "sha256",
  "files": [
   {
    "path": "apple-touch-icon.png",
    "size": 29136,
    "sha256": "0344712471cbbcf642627055d99c0f41a76dbc59b5f9d8d55aee46c53787a5fd"
+  },
+  {
+   "path": "battle-theme.m4a",
+   "size": 1950886,
+   "sha256": "14fc0dc70233114604b5d7bf2665480f5cc16ac3d64c5cfc907e81c7e8ebd153"
   },
   {
    "path": "icon-192.png",
@@ -25,8 +30,8 @@
   },
   {
    "path": "index.html",
-   "size": 2007234,
-   "sha256": "dd54f0c3f9ddf88edfd702f31d07bed8b67409c77d709dcc0f9a93cad337d92e"
+   "size": 2010676,
+   "sha256": "6c47f5a0ce129bacf34fb28ec9f2447060a1fdf8783681ecc984beaa8a3809a8"
   },
   {
    "path": "intro-lite.bin",
@@ -42,7 +47,12 @@
    "path": "menu-theme.m4a",
    "size": 1416081,
    "sha256": "f4a70f81055433278f6685c6382830378e90a865102df4cf4893df415910ece4"
+  },
+  {
+   "path": "shop-theme.m4a",
+   "size": 2187712,
+   "sha256": "d42aa13ca961e0936b0a8607482d007e807b96e155d69c11f7d0b2a746b3fe76"
   }
  ],
- "sha256": "77946b3b341beb95bab0a967785ce2b68e060aef873930591e8212be0676a5b5"
+ "sha256": "18fc5553499ccf0fea223b07d51ead57788c9ae6de1c7a1eab39cf7f21d4b6e0"
 }
