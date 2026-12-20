@@ -1001,7 +1001,7 @@ body{background:var(--paper-l);color:var(--ink)}
 
 <div id="menu" class="ov show"><div class="panel">
   <div class="logo"><span class="b">赤星</span><span class="o">火線</span><span class="by">By Nicken and Justin</span></div>
-  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v4.2.8</div>
+  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v4.2.9</div>
   <button class="acChip" id="acChip">登入／建立帳號</button>
   <div class="modes m3">
     <button class="mode sq k1" id="goC">經典模式<br><small>原本的 1v1 對戰</small></button>
@@ -4926,7 +4926,8 @@ function modeLabel(ev){return ev?'應變措施':'經典模式';}
 function gunSVG(k){
   var P=WEAP[k].parts,x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,r='',i,q;
   for(i=0;i<P.length;i++){q=P[i];x0=Math.min(x0,-q[2]-q[5]/2);x1=Math.max(x1,-q[2]+q[5]/2);y0=Math.min(y0,-q[1]-q[4]/2);y1=Math.max(y1,-q[1]+q[4]/2);}
-  for(i=0;i<P.length;i++){q=P[i];var c=WCOL[q[6]],lt=c[0]+c[1]+c[2]>1.8,f=lt?'#C4C5BE':'rgb('+Math.min(255,c[0]*420|0)+','+Math.min(255,c[1]*420|0)+','+Math.min(255,c[2]*420|0)+')';
+  for(i=0;i<P.length;i++){q=P[i];if(q[8]==='clip')continue;var c=WCOL[q[6]]||MSC[q[6]]||WCOL.dark,lt=c[0]+c[1]+c[2]>1.8,f=lt?'#C4C5BE':'rgb('+Math.min(255,c[0]*420|0)+','+Math.min(255,c[1]*420|0)+','+Math.min(255,c[2]*420|0)+')';   /* v4.2.9 新槍模的材質在 MSC 裡（以前只查 WCOL，查不到就出錯，選武器畫面整個出不來） */
+    if(q[10]==='ext'&&q[11]){r+='<polygon points="'+q[11].map(function(p){return (-q[2]-p[0]).toFixed(4)+','+(-q[1]-p[1]).toFixed(4);}).join(' ')+'" fill="'+f+'"/>';continue;}
     r+='<rect x="'+(-q[2]-q[5]/2).toFixed(3)+'" y="'+(-q[1]-q[4]/2).toFixed(3)+'" width="'+q[5]+'" height="'+q[4]+'" rx="'+Math.min(0.008,Math.min(q[4],q[5])*0.4).toFixed(4)+'" fill="'+f+'"'+(lt?' stroke="#20213F" stroke-width="0.006"':'')+'/>';}
   var pd=0.03;return '<svg viewBox="'+(x0-pd).toFixed(3)+' '+(y0-pd).toFixed(3)+' '+(x1-x0+2*pd).toFixed(3)+' '+(y1-y0+2*pd).toFixed(3)+'" preserveAspectRatio="xMidYMid meet">'+r+'</svg>';
 }
@@ -5058,7 +5059,7 @@ function sha256(str){
 
 var AC={pro:null,id:null,h:null,u:null,uk:null,board:{w:null,l:null},tab:'w',cloudOK:null,busy:false,boardT:0};
 var AC_KEY='rsf_acct_v1',AC_SESS='rsf_sess_v1',AC_PEP='redstar-fireline|acct|v1|';
-var APP_VER='v4.2.8';
+var APP_VER='v4.2.9';
 /* ---------- 段位：每 300 分一個段位，每段位分 III／II／I 三級（每級 100 分），大師不分級 ---------- */
 /* ---------- 等級：每場都有經驗值（練習也有），升一級要的經驗值逐級增加 ---------- */
 function lvNeed(lv){return 150+50*lv;}
