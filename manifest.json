@@ -1,0 +1,48 @@
+{
+ "version": "4.3.3",
+ "generated": "2026-12-20T08:19:40.260Z",
+ "algorithm": "sha256",
+ "files": [
+  {
+   "path": "apple-touch-icon.png",
+   "size": 29136,
+   "sha256": "0344712471cbbcf642627055d99c0f41a76dbc59b5f9d8d55aee46c53787a5fd"
+  },
+  {
+   "path": "icon-192.png",
+   "size": 42878,
+   "sha256": "5972c21e53a8d8189958cd10e205b1d5d6ceeea822d73908b2ccf2f9dd2ff02e"
+  },
+  {
+   "path": "icon-512.png",
+   "size": 189389,
+   "sha256": "cd9e68b34b09796dfae4e2249ab09267d3a4eb0de550b82f4f7008420cd4ce75"
+  },
+  {
+   "path": "icon-maskable-512.png",
+   "size": 136952,
+   "sha256": "160c14221dddee6f7031ba112c432712bff58ec387db919431e970eb84636cd2"
+  },
+  {
+   "path": "index.html",
+   "size": 1750886,
+   "sha256": "1f586e10cc09f8efbc54c93c2de92847762f9ca5119e22e28cc3ab12ae94329f"
+  },
+  {
+   "path": "intro-lite.bin",
+   "size": 2442406,
+   "sha256": "a8f3242e8a00a518d8b44e8373542bc9ff12c418722931688d02bc9b98a471ef"
+  },
+  {
+   "path": "intro.mp4",
+   "size": 3227729,
+   "sha256": "b5ed3c3221e90b807a1ba51db4f24697643eddd5471b054cd98d941dc21c8e7c"
+  },
+  {
+   "path": "menu-theme.m4a",
+   "size": 1416081,
+   "sha256": "f4a70f81055433278f6685c6382830378e90a865102df4cf4893df415910ece4"
+  }
+ ],
+ "sha256": "0821c78178158f28d5f0bb16e8b54a11f66e18c76d47a6dbc3f60fd01d79170b"
+}
