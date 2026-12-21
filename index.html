@@ -4708,8 +4708,7 @@ function drawPlayer(o){
   if(ak2){MD.set(MC);mT(MD,-tb.px,0,tb.dz);mS(MD,-tb.s,tb.s,tb.s);gl.frontFace(gl.CW);drawGun(MD,o,visW(o),null,0);
     if(!dead){setEm(em);bindMesh(MRnd);handRight(MD,gripOf(Wp),GLOVE,fl,HK);bindMesh(MCube);setEm(0);}gl.frontFace(gl.CCW);}
   if(Wp.tp.scope&&o.scopeAmt>0.5&&o.alive){setEm(1);MD.set(MC);mT(MD,tb.px,0.085*tb.s,tb.dz-0.2*tb.s);mS(MD,0.07,0.07,0.02);cube3(MD,.75,.95,1);setEm(0);}
-  if(o.flashT>0&&o.alive&&gxOn(o,visW(o))){gxFlash(MC,tb.px,0.01,tb.dz+Wp.muz*tb.s-0.05,0.035,o.flashR);}
-  else if(o.flashT>0&&o.alive){setEm(1);MD.set(MC);mT(MD,tb.px,0.01,tb.dz+Wp.muz*tb.s-0.04);mRZ(MD,o.flashR);mS(MD,0.24,0.24,0.06);cube3(MD,1,.85,.45);setEm(0);}
+  if(o.flashT>0&&o.alive){setEm(1);MD.set(MC);mT(MD,tb.px+muzPt(Wp)[0]*tb.s,muzPt(Wp)[1]*tb.s,tb.dz+Wp.muz*tb.s-0.04);mRZ(MD,o.flashR);mS(MD,0.24,0.24,0.06);cube3(MD,1,.85,.45);setEm(0);}
   setEm(0);
   if(HBDBG&&o.alive){poseHB(o);bindMesh(MRnd);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.disable(gl.DEPTH_TEST);setA(0.45);setEm(1);
     for(var hi=0;hi<HBN;hi++){var hc=HBC[hi];segR(hc.a,hc.b,hc.r*2,hc.z===2?[1,.2,.2]:(hc.z===1?[1,.9,.2]:[.2,1,.4]),0);}
@@ -4792,9 +4791,9 @@ function drawVMCore(p,asp){
         a1[0]=lerp(a1[0],ex,ov);a1[1]=lerp(a1[1],ey,ov);a1[2]=lerp(a1[2],ez,ov);a2[0]=lerp(a2[0],-0.3,ov);a2[1]=lerp(a2[1],-0.12,ov);a2[2]=lerp(a2[2],hq[2]+0.4,ov);}
       jointR(wl,0.058,JOINT,0);segR(wl,a1,0.062,T_.torso,0);segR(a1,a2,0.078,T_.torso,0);}
     bindMesh(MCube);
-    if(p.flashT>0&&me&&!W.bow&&gxOn(p,visW(p))){gxFlash(MB,0,0.015,W.muz-0.012,0.0095*((W.pel>1||W.scope)?1.3:1),p.flashR,true);}
-    else if(p.flashT>0&&me&&!W.bow){var fz=W.muz,fs=(W.pel>1||W.scope)?1.5:1;setEm(1);MC.set(MB);mT(MC,0,0.015,fz);mRZ(MC,p.flashR);mS(MC,0.1*fs,0.1*fs,0.02);cube3(MC,1,.88,.5);
-      MC.set(MB);mT(MC,0,0.015,fz-0.03);mRZ(MC,p.flashR+0.78);mS(MC,0.05*fs,0.05*fs,0.07*fs);cube3(MC,1,.95,.75);setEm(0);}
+    if(p.flashT>0&&me&&!W.bow&&gxOn(p,visW(p)))gxFlash(MB,W,p);
+    else if(p.flashT>0&&me&&!W.bow){var fz=W.muz,mz_=muzPt(W),fs=(W.pel>1||W.scope)?1.5:1;setEm(1);MC.set(MB);mT(MC,mz_[0],mz_[1],fz);mRZ(MC,p.flashR);mS(MC,0.1*fs,0.1*fs,0.02);cube3(MC,1,.88,.5);
+      MC.set(MB);mT(MC,mz_[0],mz_[1],fz-0.03);mRZ(MC,p.flashR+0.78);mS(MC,0.05*fs,0.05*fs,0.07*fs);cube3(MC,1,.95,.75);setEm(0);}
     if(mir)gl.frontFace(gl.CCW);
   }
 }
@@ -6610,13 +6609,6 @@ function gxBul(b,i,tx,ty,tz,dx,dy,dz,dl,hz){var o=G.players[b.own];if(!o||o.bot|
 
 /* ---------- 畫面上的雜訊（擊殺的 EAS 畫面、彈著點雜訊、裝備名條） ---------- */
 var GXF={s:[{},{}],imp:[]};
-/* v4.4.4 程式錯誤的槍口閃焰：不是火光，是紫黑棋盤格的像素塊（貼圖遺失的樣子），每一槍形狀都不一樣；做得很小，不擋視野 */
-var GXM=M4();
-function gxFlash(B,x,y,z,c,sd,top){var r=cfR((sd*99991)|0),N=2,i,j,L;setEm(1);if(top)gl.disable(gl.DEPTH_TEST);
-  for(L=0;L<2;L++)for(i=-N;i<=N;i++)for(j=-N;j<=N;j++){var d=Math.abs(i)+Math.abs(j);if(d>N+1-L)continue;if(d>=2&&r()<0.35)continue;
-    var pur=((i+j+L)&1)===0;GXM.set(B);mT(GXM,x+i*c,y+j*c,z-L*c);mS(GXM,c,c,c);if(pur)cube3(GXM,.78,.05,1);else cube3(GXM,.03,.02,.05);}
-  for(i=0;i<4;i++){var a=((r()*5)|0)-2,b=((r()*5)|0)-2,k=2+((r()*3)|0);GXM.set(B);mT(GXM,x+a*c,y+b*c,z-k*c);mS(GXM,c*0.8,c*0.8,c*0.8);if((a+b+k)&1)cube3(GXM,.78,.05,1);else cube3(GXM,.03,.02,.05);}
-  if(top)gl.enable(gl.DEPTH_TEST);setEm(0);}
 function gxImp(b,x,y,z){var o=G.players[b.own];if(!o||o.bot||o.remote||!gxOn(o,visW(o)))return;GXF.imp.push({x:x,y:y,z:z,t:0,sd:(Math.random()*1e4)|0,i:o.i});if(GXF.imp.length>14)GXF.imp.shift();}
 function gxHit(i,v,killed){var p=G.players[i];if(!p||!killed||!v||!v.pos||!gxOn(p,visW(p))||!HUD[i])return;var X=GXF.s[i];
   (X.k||(X.k=[])).push({t:0,x:v.pos[0],y:v.pos[1]+0.95,z:v.pos[2],sd:(Math.random()*1e4)|0});if(X.k.length>3)X.k.shift();}
@@ -6702,6 +6694,24 @@ function gxBuy(k){if(!AC.pro||!WEAP[k])return;var first=!gxOwnBase(),price=first
     shopBuy({id:'gx:'+k,p:price},price,grant,function(paid){var o=gxEqGet();o[k]=1;gxEqSet(o);var cq=cfEqGet();if(cq[k]){delete cq[k];cfEqSet(cq);}AC.pro.t=Date.now();acSaveMe();shopRender();toast('買到了：'+GXZ.name+' — '+cfName(k)+'（扣 '+paid+'）');gxUnlock(k,first);});SHOPC.cur=c0;});}
 function gxChip(){var w=SET.w0,k=cfVis(w,myMs()[w]);if(!gxOwn(k))return '';var on=!!myGx()[k];
   return '<b class="sk gxChip'+(on?' on':'')+'" data-gx="'+k+'"><i class="gxDot"></i>'+GXZ.name+'</b>';}
+
+
+/* v4.4.4 槍口位置：找最前面的槍管（圓柱優先），閃焰放在槍管的高度，每把槍都對準槍口 */
+function muzPt(W){if(W._mz)return W._mz;var P=W.parts||[],best=null,bd=1e9,x=0,y=0.015;
+  P.forEach(function(q){if(q[8]==='mag'||q[8]==='clip')return;var f=q[2]-q[5]/2,d=Math.abs(f-(W.muz||0));if(d>0.035||q[1]<-0.07||q[3]>0.06||q[4]>0.06)return;
+    var sc=d+(q[10]==='cyl'?0:0.004)+Math.abs(q[1]-0.02)*0.01;if(sc<bd){bd=sc;best=q;}});
+  var rad=0.01;if(best){x=best[0];y=best[1];rad=Math.max(best[3],best[4])/2;if(best[8]==='spin'){var n=0,sx=0,sy=0,L=[];P.forEach(function(q){if(q[8]==='spin'&&Math.abs(q[2]-q[5]/2-W.muz)<0.04){sx+=q[0];sy+=q[1];n++;L.push(q);}});
+    if(n){x=sx/n;y=sy/n;L.forEach(function(q){rad=Math.max(rad,Math.sqrt((q[0]-x)*(q[0]-x)+(q[1]-y)*(q[1]-y))+Math.max(q[3],q[4])/2);});}}}
+  return W._mz=[x,y,rad];}
+/* v4.4.4 程式錯誤的槍口閃焰：紫黑棋盤格的像素方塊（不是火光），中間空心、開鏡時避開準星線，畫在槍後面所以舉槍時不會穿過槍身看到 */
+function gxFlash(M,W,p){var mz=muzPt(W),fz=W.muz,sd=((p.shots||0)*131+(p.i||0)*17)%9973,g=0.0105*((W.pel>1||W.scope)?1.35:1),ads=(p.scopeAmt||0)>0.3,SG=W.sight||{y:0.07},k=0;
+  setEm(1);
+  function cell(ix,iy,iz){var x=mz[0]+ix*g,y=mz[1]+iy*g;if(ads&&Math.abs(x)<0.02&&Math.abs(y-SG.y)<0.022)return;
+    var pu=((ix+iy+iz)&1)===0;MC.set(M);mT(MC,x,y,fz-0.006+iz*g);mS(MC,g,g,g);cube3(MC,pu?0.62:0.05,pu?0.07:0.0,pu?0.98:0.08);}
+  var ri=Math.max(1,Math.ceil((mz[2]||0.01)/g-0.2)),ro=ri+2.25,R=Math.ceil(ro);
+  for(var ix=-R;ix<=R;ix++)for(var iy=-R;iy<=R;iy++){var r=Math.sqrt(ix*ix+iy*iy);if(r<ri||r>ro)continue;if(hsh(sd+(ix+5)*11+(iy+5))<(r>2.5?0.55:0.25))continue;cell(ix,iy,0);}
+  for(k=0;k<14;k++){var a=hsh(sd+k*7+1)*6.283,rr=ri+Math.round(hsh(sd+k*7+2)*2),iz=-1-Math.floor(hsh(sd+k*7+3)*5);cell(Math.round(Math.cos(a)*rr),Math.round(Math.sin(a)*rr),iz);}
+  setEm(0);}
 
 /* ---------- AS VAL：內建消音器，開槍聲變小、變悶 ---------- */
 function shotK(p,w){var m=p&&p.msk&&p.msk.rifle;return (w==='rifle'&&m&&String(m).indexOf('asval')===0)?'val':w;}
