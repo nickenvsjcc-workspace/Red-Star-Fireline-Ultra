@@ -3211,7 +3211,7 @@ function damage(v,dmg,att,zone){
   v.recoilP+=0.02;v.recoilY+=rand(-0.01,0.01);
   if(v.ai){var ai=v.ai;ai.last[0]=att.pos[0];ai.last[1]=att.pos[1];ai.last[2]=att.pos[2];ai.hasLast=true;ai.lastSeenT=0;ai.alertT=1.5;ai.errY+=rand(-0.04,0.04);ai.errP+=rand(-0.03,0.03);}
   if(killed){
-    v.alive=false;v.deathT=0;v.reloading=false;att.st.k++;if(zone===2)att.st.hs++;
+    v.alive=false;v._kb=att.i;v.deathT=0;v.reloading=false;att.st.k++;if(zone===2)att.st.hs++;
     if(!att.bot)showKn(att.i,zone===2?'爆頭擊殺！':'擊殺！',zone===2?'h':'k');
     if(!v.bot)showKn(v.i,zone===2?'你被爆頭了':'你陣亡了','d');
     if(v.bot&&v.ai)qlClose(v,v.ai,true,null,-2);
@@ -3562,6 +3562,7 @@ function timeUp(){
 }
 function phxSurvive(p){p.phxT=0;p.hp=1;p.lzOn=false;phxDisarm(p);if(isLoc(p)&&!p.bot)showKn(p.i,'不死鳥活下來了！只剩 1 滴血','h');if(MP.on&&MP.host)mpAll({t:'phxok',g:p.gi});}
 function phxDie(q){
+  q._kb=q.phxKiller;
   if(G.tm){var ka=G.players[q.phxKiller];q.phxT=0;q.hp=0;q.lzOn=false;q.alive=false;q.deathT=0;q.reloading=false;phxDisarm(q);if(ka){ka.st.k++;if(q.phxZone===2)ka.st.hs++;if(!ka.bot&&isLoc(ka))showKn(ka.i,'不死鳥燃盡，擊殺！','k');}if(!q.bot&&isLoc(q))showKn(q.i,'不死鳥燃盡了…','d');if(ka)tmKilled(q,ka,q.phxZone);return;}
   var att=G.players[q.phxKiller];q.phxT=0;q.hp=0;q.alive=false;q.deathT=0;q.reloading=false;
   att.st.k++;if(q.phxZone===2)att.st.hs++;
@@ -4391,7 +4392,7 @@ function step(rdt){
       qd.drX+=(qd.drTX-qd.drX)*ek(2.2,dt);qd.drY+=(qd.drTY-qd.drY)*ek(2.2,dt);}else if(!live){qd.drX*=0.9;qd.drY*=0.9;}
     if(qd.phxT>0&&live&&qd.alive){qd.phxT-=rdt;if(qd.phxT<=0){qd.phxT=0;if(!NET.cl&&!MPC())phxDie(qd);}}
   }
-  cardTick(dt,live);
+  cardTick(dt,live);skFxWatch(dt);
   for(i=0;i<G.players.length;i++){var q=G.players[i];q.btT=Math.max(0,q.btT-rdt);q.btCD=Math.max(0,q.btCD-rdt);if(live&&q.invT>0)q.invT-=rdt;q.hitFlash=Math.max(0,q.hitFlash-dt*7);q.flashT-=dt;if(!q.alive)q.deathT+=dt;
     if(q.shk)q.shk*=Math.exp(-15*rdt);
     if(q.remote)q.lastShot=(q.lastShot||0)+dt;
@@ -4703,12 +4704,14 @@ function drawPlayer(o){
   /* v3.0：第三人稱也畫整把槍的零件（按 tp.len 縮放），對手拿什麼槍一眼看得出來 */
   var tb=tpBox(Wp),ak2=hv(o,'akimbo')&&!Wp.bow&&!Wp.revolver;
   MD.set(MC);mT(MD,tb.px,0,tb.dz);mS(MD,tb.s,tb.s,tb.s);drawGun(MD,o,visW(o),null,0);
+  var mp_=muzPt(visW(o));if(cfOn(o,visW(o))||gxOn(o,visW(o))){o.cfMzW=cfMul(MD,mp_[0],mp_[1],mp_[2]);o.cfMzF=cfMul(MD,mp_[0],mp_[1],mp_[2]-1);o.cfGW=cfMul(MD,0,0,0);}else o.cfMzW=null;
   if(Wp.bow){bindMesh(MRnd);segF(MD,[-0.02,0.42,-0.268],[-0.02,0,-0.25+0.3*(o.bowHeld?o.bowC:0)],0.006,[.92,.92,.86]);segF(MD,[-0.02,0,-0.25+0.3*(o.bowHeld?o.bowC:0)],[-0.02,-0.45,-0.268],0.006,[.92,.92,.86]);bindMesh(MCube);}
   if(!dead){setEm(em);bindMesh(MRnd);var gp=gripOf(Wp);handRight(MD,gp,GLOVE,fl,HK);if(!ak2)handLeft(MD,gp,GLOVE,fl,HK,ldz,null);bindMesh(MCube);setEm(0);}
   if(ak2){MD.set(MC);mT(MD,-tb.px,0,tb.dz);mS(MD,-tb.s,tb.s,tb.s);gl.frontFace(gl.CW);drawGun(MD,o,visW(o),null,0);
     if(!dead){setEm(em);bindMesh(MRnd);handRight(MD,gripOf(Wp),GLOVE,fl,HK);bindMesh(MCube);setEm(0);}gl.frontFace(gl.CCW);}
   if(Wp.tp.scope&&o.scopeAmt>0.5&&o.alive){setEm(1);MD.set(MC);mT(MD,tb.px,0.085*tb.s,tb.dz-0.2*tb.s);mS(MD,0.07,0.07,0.02);cube3(MD,.75,.95,1);setEm(0);}
-  if(o.flashT>0&&o.alive){setEm(1);MD.set(MC);mT(MD,tb.px+muzPt(Wp)[0]*tb.s,muzPt(Wp)[1]*tb.s,tb.dz+Wp.muz*tb.s-0.04);mRZ(MD,o.flashR);mS(MD,0.24,0.24,0.06);cube3(MD,1,.85,.45);setEm(0);}
+  if(o.flashT>0&&o.alive){MD.set(MC);mT(MD,tb.px+mp_[0]*tb.s,mp_[1]*tb.s,tb.dz+mp_[2]*tb.s-0.04);
+    if(gxOn(o,visW(o)))gxFlash(MD,0.022,o.flashR*1000,o.flashT/0.05);else{setEm(1);mRZ(MD,o.flashR);mS(MD,0.24,0.24,0.06);cube3(MD,1,.85,.45);setEm(0);}}
   setEm(0);
   if(HBDBG&&o.alive){poseHB(o);bindMesh(MRnd);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.disable(gl.DEPTH_TEST);setA(0.45);setEm(1);
     for(var hi=0;hi<HBN;hi++){var hc=HBC[hi];segR(hc.a,hc.b,hc.r*2,hc.z===2?[1,.2,.2]:(hc.z===1?[1,.9,.2]:[.2,1,.4]),0);}
@@ -4791,9 +4794,10 @@ function drawVMCore(p,asp){
         a1[0]=lerp(a1[0],ex,ov);a1[1]=lerp(a1[1],ey,ov);a1[2]=lerp(a1[2],ez,ov);a2[0]=lerp(a2[0],-0.3,ov);a2[1]=lerp(a2[1],-0.12,ov);a2[2]=lerp(a2[2],hq[2]+0.4,ov);}
       jointR(wl,0.058,JOINT,0);segR(wl,a1,0.062,T_.torso,0);segR(a1,a2,0.078,T_.torso,0);}
     bindMesh(MCube);
-    if(p.flashT>0&&me&&!W.bow&&gxOn(p,visW(p)))gxFlash(MB,W,p);
-    else if(p.flashT>0&&me&&!W.bow){var fz=W.muz,mz_=muzPt(W),fs=(W.pel>1||W.scope)?1.5:1;setEm(1);MC.set(MB);mT(MC,mz_[0],mz_[1],fz);mRZ(MC,p.flashR);mS(MC,0.1*fs,0.1*fs,0.02);cube3(MC,1,.88,.5);
-      MC.set(MB);mT(MC,mz_[0],mz_[1],fz-0.03);mRZ(MC,p.flashR+0.78);mS(MC,0.05*fs,0.05*fs,0.07*fs);cube3(MC,1,.95,.75);setEm(0);}
+    if(p.flashT>0&&me&&!W.bow){var mpv=muzPt(visW(p)),fs=(W.pel>1||W.scope)?1.5:1;
+      if(gxOn(p,visW(p))){MC.set(MB);mT(MC,mpv[0],mpv[1],mpv[2]);gxFlash(MC,0.0082*fs,p.flashR*1000,p.flashT/0.05);}
+      else{setEm(1);MC.set(MB);mT(MC,mpv[0],mpv[1],mpv[2]);mRZ(MC,p.flashR);mS(MC,0.1*fs,0.1*fs,0.02);cube3(MC,1,.88,.5);
+      MC.set(MB);mT(MC,mpv[0],mpv[1],mpv[2]-0.03);mRZ(MC,p.flashR+0.78);mS(MC,0.05*fs,0.05*fs,0.07*fs);cube3(MC,1,.95,.75);setEm(0);}}
     if(mir)gl.frontFace(gl.CCW);
   }
 }
@@ -6393,14 +6397,16 @@ function cfEdges(L){var C=CFG;if(!C||!C.ok||!L.length)return;
   gl.depthFunc(gl.LEQUAL);cfReplay(L);gl.depthFunc(gl.LESS);cfEnd();
   gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,null);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,null);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,null);gl.activeTexture(gl.TEXTURE0);
 }
-function drawVM(p,asp){if(p.bul)return;var on=cfOn(p,visW(p));CFREC=on?[]:null;drawVMCore(p,asp);var L=CFREC;CFREC=null;if(on&&L&&L.length)cfEdges(L);}
+var GXVM=null;
+function drawVM(p,asp){GXVM=p;try{drawVM0(p,asp);}finally{GXVM=null;}}
+function drawVM0(p,asp){if(p.bul)return;var on=cfOn(p,visW(p));CFREC=on?[]:null;drawVMCore(p,asp);var L=CFREC;CFREC=null;if(on&&L&&L.length)cfEdges(L);}
 /* 槍口、彈匣在畫面上的位置（0～1），給 2D 漫畫特效用 */
 function cfMul(M,x,y,z){return [M[0]*x+M[4]*y+M[8]*z+M[12],M[1]*x+M[5]*y+M[9]*z+M[13],M[2]*x+M[6]*y+M[10]*z+M[14],M[3]*x+M[7]*y+M[11]*z+M[15]];}
 function cfScr(P,v){var c=[P[0]*v[0]+P[4]*v[1]+P[8]*v[2]+P[12]*v[3],P[1]*v[0]+P[5]*v[1]+P[9]*v[2]+P[13]*v[3],0,P[3]*v[0]+P[7]*v[1]+P[11]*v[2]+P[15]*v[3]];if(c[3]<=0.0001)return null;return [c[0]/c[3]*0.5+0.5,0.5-c[1]/c[3]*0.5];}
 function cfVmPts(p,MB,W,magY){if(!CFREC)return;var a=cfScr(PRV,cfMul(MB,0,0.015,W.muz||-0.4));if(a)p.cfMz=a;
   var n=0,x=0,y=0,z=0;for(var i=0;i<W.parts.length;i++){var q=W.parts[i];if(q[8]==='mag'){x+=q[0];y+=q[1];z+=q[2];n++;}}
   if(n){var b=cfScr(PRV,cfMul(MB,x/n,y/n+(magY||0),z/n));if(b)p.cfMg=b;}}
-var CFV=[null,null];function cfSaveV(s){var M=CFV[s]||(CFV[s]={pr:new Float32Array(16),vw:new Float32Array(16)});M.pr.set(PR);M.vw.set(VW);}
+var CFV=[null,null];function cfSaveV(s){var M=CFV[s]||(CFV[s]={pr:new Float32Array(16),vw:new Float32Array(16)});M.pr.set(PR);M.vw.set(VW);M.c=[CAM.x,CAM.y,CAM.z];}
 
 /* ---------- 2D 漫畫特效（逐格手繪，每秒 12 張，線條每一格微微抖動） ---------- */
 var FXK='#0e0e10',FXW='#fcfcf9',FXG='#a0a09c';
@@ -6465,12 +6471,12 @@ function fxPop(g,f,sd){var k=f;   /* 彈匣插好：星爆＋橢圓衝擊圈＋�
 }
 var CFX={s:[{},{}]};
 function cfxCanvas(s){var H_=HUD[s];if(!H_.cfx){var c=document.createElement('canvas');c.className='cfxc';H_.el.appendChild(c);H_.cfx=c;H_.cfxg=c.getContext('2d');}return H_.cfx;}
-function cfxHit(i,v,killed){var p=G.players[i];if(!p||!cfOn(p,visW(p))||!HUD[i])return;var X=CFX.s[i];X.hit={t:0,k:!!killed};
-  if(killed&&v&&v.pos){(X.kills||(X.kills=[])).push({t:0,x:v.pos[0],y:v.pos[1]+1.05,z:v.pos[2]});if(X.kills.length>3)X.kills.shift();}}
+function cfxHit(i,v,killed){var p=G.players[i];if(!p||!cfOn(p,visW(p))||!HUD[i])return;var X=CFX.s[i];X.hit={t:0,k:!!killed};}
 function cfxDraw(g,fn,f,x,y,sc,ang,sd,a1){g.save();g.translate(x,y);if(ang)g.rotate(ang);g.scale(sc,sc);fn(g,f,sd,a1);g.restore();}
 function cfxTick(s,dt){var H_=HUD[s],p=G.players[s],X=CFX.s[s];if(!H_||!p)return;
   var on=(G.state==='play'||G.state==='pause')&&!p.bot&&cfOn(p,visW(p))&&p.alive;
-  if(!on&&!X.any){if(H_.cfx&&H_.cfx.style.display!=='none')H_.cfx.style.display='none';X.ls=p.lastShot;X.rl0=p.reloading;cfTag(s,p,false);return;}
+  var oth=(G.state==='play'||G.state==='pause')&&cfxOthAny(s);
+  if(!on&&!X.any&&!oth){if(H_.cfx&&H_.cfx.style.display!=='none')H_.cfx.style.display='none';X.ls=p.lastShot;X.rl0=p.reloading;cfTag(s,p,false);return;}
   var c=cfxCanvas(s),el=H_.el,W=el.clientWidth,Hh=el.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1),cw=Math.round(W*dpr),ch=Math.round(Hh*dpr);
   if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch;}c.style.display='block';var g=H_.cfxg;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,ch);g.setTransform(dpr,0,0,dpr,0,0);
   g.lineJoin='round';
@@ -6488,6 +6494,7 @@ function cfxTick(s,dt){var H_=HUD[s],p=G.players[s],X=CFX.s[s];if(!H_||!p)return
   if(X.hit){var hf=Math.floor(X.hit.t*16);if(hf<4){cfxDraw(g,fxHit,hf,W/2,Hh/2,(X.hit.k?0.2:0.14)*u,0,hf*17+3,X.hit.k);X.hit.t+=dt;any=true;}else X.hit=null;}
   if(X.kills&&X.kills.length){var V=CFV[s];for(var i=X.kills.length-1;i>=0;i--){var K=X.kills[i],kf=Math.floor(K.t*12);if(kf>=12||!V){X.kills.splice(i,1);continue;}
     var vv=cfMul(V.vw,K.x,K.y,K.z),sp=cfScr(V.pr,vv);if(sp){var dd=Math.max(1,-vv[2]);cfxDraw(g,fxKill,kf,sp[0]*W,sp[1]*Hh,clamp(5/dd,0.3,1.3)*0.36*u,0,kf*23+7);}K.t+=dt;any=true;}}
+  if(oth)any=cfxOthers(g,s,W,Hh,dt,u)||any;
   X.any=any;cfTag(s,p,on);
 }
 /* 換到套了漫畫狂想的槍：右下角跳出紅色名稱條 */
@@ -6524,7 +6531,7 @@ function cfDetail(cur){var c=cur==='r'?'g':cur,own=cfOwnBase(),eq=myCf(),h='';
   h+='<div class="shPk cfPk"><div class="shPkH"><button class="shBack" id="shDetBack">‹ 返回</button><span class="cfRar">'+CFZ.rar+'</span><span class="shPkN">'+CFZ.name+'・細賣選項</span></div>'+
     '<div class="cfHero"><img alt="" src="'+CF_COVER+'"></div>'+
     '<div class="shHint">黑白手繪漫畫筆觸，每把槍保留原本的結構。'+(own?'每多套一把 '+shopCoin(shopPx(CFZ.add,c),c)+'，套過的再按「套用」就能開關。':'第一次購買 '+shopCoin(shopPx(CFZ.p,c),c)+'，含下面你選的那一把；之後每多一把 '+shopCoin(shopPx(CFZ.add,c),c)+'。')+
-    '<br>對手看得到槍皮；槍口、命中、擊殺、換彈的漫畫特效只有自己看得到。不在任何組合包裡，也不能出售。'+(cur==='r'?'<br><b>耀世傳說只能用金幣或赤星晶購買，這頁先用金幣計價。</b>':'')+'</div>';
+    '<br>槍皮和槍口、換彈、擊殺的漫畫特效，敵人和隊友都看得到（命中時準心上的特效只有自己看得到）。不在任何組合包裡，也不能出售。'+(cur==='r'?'<br><b>耀世傳說只能用金幣或赤星晶購買，這頁先用金幣計價。</b>':'')+'</div>';
   cfKeys().forEach(function(k){var mine=cfOwn(k),on=!!eq[k],ic=shopIcon(k);
     h+='<div class="shRow'+(on?' on':'')+'"><span class="shIc">'+(ic?'<img alt="" src="'+ic+'">':'')+'</span><span class="shNm">'+acEsc(cfName(k))+(k.indexOf('@')>0?'<small class="honS">槍模</small>':'')+'</span>'+
       (mine?(on?'<button class="shAct on cfEq" data-cf="'+k+'">已套用</button>':'<button class="shAct eq cfEq" data-cf="'+k+'">套用</button>'):
@@ -6540,6 +6547,44 @@ function cfBuy(k){if(!AC.pro||!WEAP[k])return;var first=!cfOwnBase(),price=first
 /* 選槍畫面：造型那一排多一個「漫畫狂想」開關 */
 function cfChip(){var w=SET.w0,k=cfVis(w,myMs()[w]);if(!cfOwn(k))return '';var on=!!myCf()[k];
   return '<b class="sk cfChip'+(on?' on':'')+'" data-cf="'+k+'"><i class="cfDot"></i>'+CFZ.name+'</b>';}
+/* ================= v4.4.4 槍口位置、程式錯誤的像素閃焰、特效給所有人看 ================= */
+/* 每把槍真正的槍口：最前面那個零件（同樣在最前面的話挑最細的＝槍管），拿它的中心高度和左右位置 */
+var MUZC={};
+function muzPt(k){if(MUZC[k])return MUZC[k];var W=WEAP[k],P=(W&&W.parts)||[],i,q,best=null,zm=(W&&W.muz!=null)?W.muz:-0.4;
+  function pick(f,cy){for(i=0;i<P.length;i++){q=P[i];if(q[8]==='mag'||q[8]==='clip'||Math.abs(q[0])>0.008||(cy&&q[10]!=='cyl'))continue;var zf=q[2]-q[5]/2,zb=q[2]+q[5]/2;if(!f(zf,zb))continue;var a=q[3]*q[4];if(!best||a<best.a)best={a:a,y:q[1]};}}
+  var A=function(zf){return Math.abs(zf-zm)<0.02;},B=function(zf,zb){return zf<=zm+0.03&&zb>=zm;};pick(A,1);if(!best)pick(B,1);if(!best)pick(A,0);if(!best)pick(B,0);   /* 先找沿槍管方向的圓柱（槍管），再找其他零件 */
+  return MUZC[k]=[0,best?best.y:0.015,zm];}
+/* 程式錯誤的閃焰：紫黑棋盤格的像素爆開（不是火光），很小、只亮一下；有深度，舉槍時被槍身擋住的地方看不到 */
+var GXM2=M4();
+function gxFlash(M,c,sd,k){var r=cfR(sd|0);setEm(1);
+  for(var i=-3;i<=3;i++)for(var j=-3;j<=3;j++){var d=Math.abs(i)+Math.abs(j);if(d>3)continue;var rr=r();if((d===3&&rr<0.45)||(d===2&&rr<0.15))continue;
+    GXM2.set(M);mT(GXM2,i*c,j*c,-c*0.8);mS(GXM2,c*1.02,c*1.02,c*0.35);if((i+j)&1)cube3(GXM2,.74,0,1);else cube3(GXM2,.05,.02,.08);}
+  for(var n=0;n<6;n++){var a=r()*6.283,dd=c*(3.8+2.6*(1-k)+r()*1.4);GXM2.set(M);mT(GXM2,Math.round(Math.cos(a)*dd/c)*c,Math.round(Math.sin(a)*dd/c)*c,-c*(1.2+r()*2));mS(GXM2,c,c,c*0.35);
+    if(n&1)cube3(GXM2,.74,0,1);else cube3(GXM2,.05,.02,.08);}
+  setEm(0);}
+/* 擊殺事件：誰被誰打死，殺手有套漫畫狂想／程式錯誤就在死掉的位置放特效（所有人都看得到） */
+var SKFX={k:[]};
+/* 看得到才畫（別人的特效不能穿牆，不然會洩漏位置） */
+function skLos(V,x,y,z){if(!V||!V.c)return true;var dx=x-V.c[0],dy=y-V.c[1],dz=z-V.c[2],d=Math.sqrt(dx*dx+dy*dy+dz*dz);if(d<0.3)return true;var t=rayWorld(V.c[0],V.c[1],V.c[2],dx/d,dy/d,dz/d,d);return t>=d-0.3;}
+function skFxWatch(dt){for(var i=0;i<G.players.length;i++){var q=G.players[i];if(q._al===undefined)q._al=q.alive;
+    if(q._al&&!q.alive){var k=q._kb!=null?G.players[q._kb]:(!G.tm&&G.players.length===2?G.players[1-i]:null);
+      if(k&&k!==q){var kw=visW(k),ty=gxOn(k,kw)?'gx':(cfOn(k,kw)?'cf':'');if(ty){SKFX.k.push({ty:ty,x:q.pos[0],y:q.pos[1]+(ty==='gx'?0.95:1.05),z:q.pos[2],t:0,sd:(Math.random()*1e4)|0});if(SKFX.k.length>8)SKFX.k.shift();}}}
+    q._al=q.alive;if(q.alive)q._kb=null;}
+  for(i=SKFX.k.length-1;i>=0;i--){SKFX.k[i].t+=dt;if(SKFX.k[i].t>2.2)SKFX.k.splice(i,1);}}
+/* 別人的漫畫狂想：槍口塗鴉、換彈塗鴉（自己的照舊用第一人稱的位置） */
+function cfxOthAny(s){var me=G.players[s];if(SKFX.k.some(function(K){return K.ty==='cf';}))return true;
+  return G.players.some(function(o){return o!==me&&o.alive&&o.cfMzW&&cfOn(o,visW(o))&&(o.lastShot<0.6||o.reloading);});}
+function cfxOthers(g,s,W,Hh,dt,u){var V=CFV[s],me=G.players[s],X=CFX.s[s],any=false;if(!V)return false;X.om=X.om||{};
+  G.players.forEach(function(o){if(o===me||!o.alive||!o.cfMzW||!cfOn(o,visW(o)))return;var st=X.om[o.i]||(X.om[o.i]={});
+    if((st.ls==null&&o.lastShot<0.12)||(st.ls!=null&&o.lastShot<st.ls-1e-6))st.mz={t:0,sd:(Math.random()*1e4)|0};st.ls=o.lastShot;
+    var pm=cfMul(V.vw,o.cfMzW[0],o.cfMzW[1],o.cfMzW[2]),sp=skLos(V,o.cfMzW[0],o.cfMzW[1],o.cfMzW[2])?cfScr(V.pr,pm):null,sc=clamp(3/Math.max(1,-pm[2]),0.12,0.8)*0.3*u;
+    if(st.mz){var mt=st.mz.t,mf=mt<0.125?Math.floor(mt/0.042):3+Math.floor((mt-0.125)*12);
+      if(mf<10){if(sp){var pf=cfScr(V.pr,cfMul(V.vw,o.cfMzF[0],o.cfMzF[1],o.cfMzF[2])),ang=pf?Math.atan2((pf[1]-sp[1])*Hh,(pf[0]-sp[0])*W):0;cfxDraw(g,fxMuzzle,mf,sp[0]*W,sp[1]*Hh,sc,ang,st.mz.sd+mf);any=true;}st.mz.t+=dt;}else st.mz=null;}
+    if(o.reloading&&o.cfGW){var pg=cfMul(V.vw,o.cfGW[0],o.cfGW[1],o.cfGW[2]),sg=skLos(V,o.cfGW[0],o.cfGW[1],o.cfGW[2])?cfScr(V.pr,pg):null;st.rt=(st.rt||0)+dt;if(sg){var rf=Math.floor(st.rt*12);cfxDraw(g,fxReload,rf,sg[0]*W,sg[1]*Hh,clamp(3/Math.max(1,-pg[2]),0.12,0.8)*0.32*u,0,rf*7+3,true);any=true;}}else st.rt=0;});
+  SKFX.k.forEach(function(K){if(K.ty!=='cf')return;var kf=Math.floor(K.t*12);if(kf>=12)return;var vv=cfMul(V.vw,K.x,K.y,K.z),sp=skLos(V,K.x,K.y,K.z)?cfScr(V.pr,vv):null;
+    if(sp){var dd=Math.max(1,-vv[2]);cfxDraw(g,fxKill,kf,sp[0]*W,sp[1]*Hh,clamp(5/dd,0.3,1.3)*0.36*u,0,kf*23+K.sd);any=true;}});
+  return any;}
+
 /* ================= v4.4.4 耀世傳說「程式錯誤」（GLITCH） =================
    跟漫畫狂想一樣：所有槍都能套；第一次 1,200 金幣（或 120 赤星晶）含你選的第一把，之後每多一把 300 金幣（或 30 赤星晶）；不能出售。
    外觀：槍變成半透明，上面有故障效果（橫向撕裂、紅藍錯位、掃描線、壞掉的像素），對手也看得到。
@@ -6590,17 +6635,17 @@ function gxInit(){if(GXOK!==null)return GXOK;GXOK=false;
     GXP=P;GXU=u;GXOK=true;}catch(e){console.error(e);}return GXOK;}
 function gxDraw(F,o,w,A){var u=GXU,pr=gl.getUniform(prog,U.uPr),vw=gl.getUniform(prog,U.uVw),L=gl.getUniform(prog,U.uL),fg=gl.getUniform(prog,U.uFog),fr=gl.getUniform(prog,U.uFR);
   gl.useProgram(GXP);gl.uniformMatrix4fv(u.uPr,false,pr);gl.uniformMatrix4fv(u.uVw,false,vw);gl.uniform3fv(u.uL,L);gl.uniform3fv(u.uFog,fg);gl.uniform2fv(u.uFR,fr);
-  var oi=o&&o.i||0,t=(G.time||performance.now()/1000)+oi*3.7,bt=t*1.3,seed=Math.floor(bt),burst=(hsh(seed+oi*13)>0.45&&bt-seed<0.17)?1:0.2;
+  var oi=o&&o.i||0,t=(G.time||performance.now()/1000)+oi*3.7,bt=t*1.3,seed=Math.floor(bt),burst=(hsh(seed+oi*13)>0.45&&bt-seed<0.17)?1:0.2,ads=(GXVM&&GXVM===o)?1-0.85*clamp(o.scopeAmt||0,0,1):1;if(ads<0.6)burst=Math.min(burst,0.2);
   gl.uniform1f(u.uT,t);gl.uniform1f(u.uK,burst);gl.uniform1f(u.uA,1);gl.uniform1f(u.uSh,0);gl.uniform1f(u.uMode,0);
   var U0=U;U=u;curEm=-1;curA=-1;
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);drawGunCore(F,o,w,A,0);
-  gl.blendFunc(gl.SRC_ALPHA,gl.ONE);gl.depthMask(false);var s=burst>0.5?0.006+0.012*hsh(seed*3+1):0.0022;
+  gl.blendFunc(gl.SRC_ALPHA,gl.ONE);gl.depthMask(false);var s=(burst>0.5?0.006+0.012*hsh(seed*3+1):0.0022)*ads;
   gl.uniform1f(u.uMode,1);gl.uniform1f(u.uSh,s);drawGunCore(F,o,w,A,0);
   if(burst>0.5){gl.uniform1f(u.uMode,2);gl.uniform1f(u.uSh,-s);drawGunCore(F,o,w,A,0);}
   gl.depthMask(true);gl.disable(gl.BLEND);U=U0;curEm=-1;curA=-1;gl.useProgram(prog);bindMesh(MCube);}
 
 /* ---------- 子彈：斷成三截、紅藍錯位、每格亂跳（只有自己的子彈、自己看得到） ---------- */
-function gxBul(b,i,tx,ty,tz,dx,dy,dz,dl,hz){var o=G.players[b.own];if(!o||o.bot||o.remote||!gxOn(o,visW(o)))return false;
+function gxBul(b,i,tx,ty,tz,dx,dy,dz,dl,hz){var o=G.players[b.own];if(!o||!gxOn(o,visW(o)))return false;
   var f=Math.floor((G.time||0)*30),ry=Math.atan2(-dx,-dz),rx=Math.atan2(dy,hz),C=[[1,1,1],[0,.95,1],[1,.1,.78]];
   for(var k=0;k<3;k++){var a=k/3+hsh(f*7+k+i*3)*0.1,l=0.16+0.14*hsh(f*5+k+i),m=Math.min(1,a+l/2);
     for(var c=0;c<3;c++){if(c&&hsh(f*11+k*3+c+i)<0.35)continue;var j=c?(c===1?1:-1)*(0.012+0.02*hsh(f+k+c)):0,jy=(hsh(f*3+k+c*7+i)-0.5)*0.02;
@@ -6609,9 +6654,8 @@ function gxBul(b,i,tx,ty,tz,dx,dy,dz,dl,hz){var o=G.players[b.own];if(!o||o.bot|
 
 /* ---------- 畫面上的雜訊（擊殺的 EAS 畫面、彈著點雜訊、裝備名條） ---------- */
 var GXF={s:[{},{}],imp:[]};
-function gxImp(b,x,y,z){var o=G.players[b.own];if(!o||o.bot||o.remote||!gxOn(o,visW(o)))return;GXF.imp.push({x:x,y:y,z:z,t:0,sd:(Math.random()*1e4)|0,i:o.i});if(GXF.imp.length>14)GXF.imp.shift();}
-function gxHit(i,v,killed){var p=G.players[i];if(!p||!killed||!v||!v.pos||!gxOn(p,visW(p))||!HUD[i])return;var X=GXF.s[i];
-  (X.k||(X.k=[])).push({t:0,x:v.pos[0],y:v.pos[1]+0.95,z:v.pos[2],sd:(Math.random()*1e4)|0});if(X.k.length>3)X.k.shift();}
+function gxImp(b,x,y,z){var o=G.players[b.own];if(!o||!gxOn(o,visW(o)))return;GXF.imp.push({x:x,y:y,z:z,t:0,sd:(Math.random()*1e4)|0});if(GXF.imp.length>14)GXF.imp.shift();}
+function gxHit(i,v,killed){}   /* v4.4.4 擊殺特效改走 SKFX（所有人都看得到） */
 var GXB=null;
 function gxEas(f,sd){   /* 一格 EAS 畫面（64×48 小圖，放大成方塊像素） */
   if(!GXB){GXB=document.createElement('canvas');GXB.width=64;GXB.height=48;}var g=GXB.getContext('2d'),r=cfR(sd*31+f*7),i,x;
@@ -6629,17 +6673,17 @@ function gxNoise(g,x,y,s,sd,f){var r=cfR(sd*13+f*5),n=6+((r()*5)|0);for(var i=0;
   g.fillStyle=['#00f0ff','#ff00c8','#ffffff','#0b0b10','#7dff6a'][(r()*5)|0];g.globalAlpha=0.55+0.45*r();g.fillRect(x+(r()-0.5)*s*1.2-w/2,y+(r()-0.5)*s-h/2,w,h);}g.globalAlpha=1;}
 function gxCanvas(s){var H_=HUD[s];if(!H_.gxc){var c=document.createElement('canvas');c.className='gxc';H_.el.appendChild(c);H_.gxc=c;H_.gxg=c.getContext('2d');}return H_.gxc;}
 function gxTick(s,dt){var H_=HUD[s],p=G.players[s],X=GXF.s[s];if(!H_||!p)return;
-  var on=(G.state==='play'||G.state==='pause')&&!p.bot&&gxOn(p,visW(p))&&p.alive,hasImp=GXF.imp.some(function(q){return q.i===s;});
+  var on=(G.state==='play'||G.state==='pause')&&!p.bot&&gxOn(p,visW(p))&&p.alive,hasImp=GXF.imp.length>0,gk=SKFX.k.filter(function(K){return K.ty==='gx';});
   gxTag(s,p,on);
-  if(!(X.k&&X.k.length)&&!hasImp){if(H_.gxc&&H_.gxc.style.display!=='none')H_.gxc.style.display='none';return;}
+  if(!gk.length&&!hasImp){if(H_.gxc&&H_.gxc.style.display!=='none')H_.gxc.style.display='none';return;}
   var c=gxCanvas(s),el=H_.el,W=el.clientWidth,Hh=el.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1),cw=Math.round(W*dpr),ch=Math.round(Hh*dpr);
   if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch;}c.style.display='block';var g=H_.gxg;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,ch);g.setTransform(dpr,0,0,dpr,0,0);g.imageSmoothingEnabled=false;
   var V=CFV[s],i;
-  for(i=GXF.imp.length-1;i>=0;i--){var q=GXF.imp[i];if(q.i!==s)continue;q.t+=dt;if(q.t>0.38||!V){GXF.imp.splice(i,1);continue;}
+  for(i=GXF.imp.length-1;i>=0;i--){var q=GXF.imp[i];q.t+=dt;if(q.t>0.38||!V){GXF.imp.splice(i,1);continue;}
     var vv=cfMul(V.vw,q.x,q.y,q.z),sp=cfScr(V.pr,vv);if(!sp)continue;var dd=Math.max(0.5,-vv[2]),sz=clamp(Hh*0.5/dd,6,Hh*0.12)*(1-q.t*1.2);gxNoise(g,sp[0]*W,sp[1]*Hh,sz,q.sd,Math.floor(q.t*24));}
-  if(X.k)for(i=X.k.length-1;i>=0;i--){var K=X.k[i];K.t+=dt;if(K.t>2||!V){X.k.splice(i,1);continue;}
+  if(V)for(i=gk.length-1;i>=0;i--){var K=gk[i];if(K.t>2)continue;
     var f=Math.floor(K.t*15),r=cfR(K.sd+f*17);if(r()<0.22&&K.t>0.1)continue;   /* 閃爍：有幾格不畫 */
-    var kv=cfMul(V.vw,K.x,K.y,K.z),ks=cfScr(V.pr,kv);if(!ks)continue;var kd=Math.max(0.6,-kv[2]),hh=clamp(Hh*1.25/kd,24,Hh*0.55),ww=hh*1.33;
+    var kv=cfMul(V.vw,K.x,K.y,K.z),ks=skLos(V,K.x,K.y,K.z)?cfScr(V.pr,kv):null;if(!ks)continue;var kd=Math.max(0.6,-kv[2]),hh=clamp(Hh*1.25/kd,24,Hh*0.55),ww=hh*1.33;
     var jx=(r()-0.5)*ww*0.22,jy=(r()-0.5)*hh*0.16,sx=1+(r()<0.2?(r()-0.5)*0.5:0);   /* 跳動：位置、寬度亂跳 */
     var fade=K.t>1.7?(2-K.t)/0.3:1;g.globalAlpha=0.92*fade;
     var img=gxEas(f,K.sd),x0=ks[0]*W-ww*sx/2+jx,y0=ks[1]*Hh-hh/2+jy;
@@ -6679,7 +6723,7 @@ function gxDetail(cur){var c=cur==='r'?'g':cur,own=gxOwnBase(),eq=myGx(),h='';
   h+='<div class="shPk gxPk"><div class="shPkH"><button class="shBack" id="shDetBack">‹ 返回</button><span class="gxRar">'+GXZ.rar+'</span><span class="shPkN">'+GXZ.name+'・細賣選項</span></div>'+
     '<div class="gxHero"><img alt="" src="'+gxCover()+'"></div>'+
     '<div class="shHint">槍變成半透明，上面有橫向撕裂、紅藍錯位、壞掉的像素。'+(own?'每多套一把 '+shopCoin(shopPx(GXZ.add,c),c)+'，套過的再按「套用」就能開關。':'第一次購買 '+shopCoin(shopPx(GXZ.p,c),c)+'，含下面你選的那一把；之後每多一把 '+shopCoin(shopPx(GXZ.add,c),c)+'。')+
-    '<br>對手看得到槍皮；故障子彈、彈著點雜訊、擊殺時的 EAS 雜訊畫面只有自己看得到。同一把槍跟漫畫狂想只能套一個。不在任何組合包裡，也不能出售。'+(cur==='r'?'<br><b>耀世傳說只能用金幣或赤星晶購買，這頁先用金幣計價。</b>':'')+'</div>';
+    '<br>開槍時槍口冒出紫黑棋盤格的像素閃焰。槍皮、故障子彈、彈著點雜訊、擊殺時的 EAS 雜訊畫面，敵人和隊友都看得到。同一把槍跟漫畫狂想只能套一個。不在任何組合包裡，也不能出售。'+(cur==='r'?'<br><b>耀世傳說只能用金幣或赤星晶購買，這頁先用金幣計價。</b>':'')+'</div>';
   gxKeys().forEach(function(k){var mine=gxOwn(k),on=!!eq[k],ic=shopIcon(k);
     h+='<div class="shRow'+(on?' on':'')+'"><span class="shIc">'+(ic?'<img alt="" src="'+ic+'">':'')+'</span><span class="shNm">'+acEsc(cfName(k))+(k.indexOf('@')>0?'<small class="honS">槍模</small>':'')+'</span>'+
       (mine?(on?'<button class="shAct on gxEq" data-gx="'+k+'">已套用</button>':'<button class="shAct eq gxEq" data-gx="'+k+'">套用</button>'):
@@ -6694,24 +6738,6 @@ function gxBuy(k){if(!AC.pro||!WEAP[k])return;var first=!gxOwnBase(),price=first
     shopBuy({id:'gx:'+k,p:price},price,grant,function(paid){var o=gxEqGet();o[k]=1;gxEqSet(o);var cq=cfEqGet();if(cq[k]){delete cq[k];cfEqSet(cq);}AC.pro.t=Date.now();acSaveMe();shopRender();toast('買到了：'+GXZ.name+' — '+cfName(k)+'（扣 '+paid+'）');gxUnlock(k,first);});SHOPC.cur=c0;});}
 function gxChip(){var w=SET.w0,k=cfVis(w,myMs()[w]);if(!gxOwn(k))return '';var on=!!myGx()[k];
   return '<b class="sk gxChip'+(on?' on':'')+'" data-gx="'+k+'"><i class="gxDot"></i>'+GXZ.name+'</b>';}
-
-
-/* v4.4.4 槍口位置：找最前面的槍管（圓柱優先），閃焰放在槍管的高度，每把槍都對準槍口 */
-function muzPt(W){if(W._mz)return W._mz;var P=W.parts||[],best=null,bd=1e9,x=0,y=0.015;
-  P.forEach(function(q){if(q[8]==='mag'||q[8]==='clip')return;var f=q[2]-q[5]/2,d=Math.abs(f-(W.muz||0));if(d>0.035||q[1]<-0.07||q[3]>0.06||q[4]>0.06)return;
-    var sc=d+(q[10]==='cyl'?0:0.004)+Math.abs(q[1]-0.02)*0.01;if(sc<bd){bd=sc;best=q;}});
-  var rad=0.01;if(best){x=best[0];y=best[1];rad=Math.max(best[3],best[4])/2;if(best[8]==='spin'){var n=0,sx=0,sy=0,L=[];P.forEach(function(q){if(q[8]==='spin'&&Math.abs(q[2]-q[5]/2-W.muz)<0.04){sx+=q[0];sy+=q[1];n++;L.push(q);}});
-    if(n){x=sx/n;y=sy/n;L.forEach(function(q){rad=Math.max(rad,Math.sqrt((q[0]-x)*(q[0]-x)+(q[1]-y)*(q[1]-y))+Math.max(q[3],q[4])/2);});}}}
-  return W._mz=[x,y,rad];}
-/* v4.4.4 程式錯誤的槍口閃焰：紫黑棋盤格的像素方塊（不是火光），中間空心、開鏡時避開準星線，畫在槍後面所以舉槍時不會穿過槍身看到 */
-function gxFlash(M,W,p){var mz=muzPt(W),fz=W.muz,sd=((p.shots||0)*131+(p.i||0)*17)%9973,g=0.0105*((W.pel>1||W.scope)?1.35:1),ads=(p.scopeAmt||0)>0.3,SG=W.sight||{y:0.07},k=0;
-  setEm(1);
-  function cell(ix,iy,iz){var x=mz[0]+ix*g,y=mz[1]+iy*g;if(ads&&Math.abs(x)<0.02&&Math.abs(y-SG.y)<0.022)return;
-    var pu=((ix+iy+iz)&1)===0;MC.set(M);mT(MC,x,y,fz-0.006+iz*g);mS(MC,g,g,g);cube3(MC,pu?0.62:0.05,pu?0.07:0.0,pu?0.98:0.08);}
-  var ri=Math.max(1,Math.ceil((mz[2]||0.01)/g-0.2)),ro=ri+2.25,R=Math.ceil(ro);
-  for(var ix=-R;ix<=R;ix++)for(var iy=-R;iy<=R;iy++){var r=Math.sqrt(ix*ix+iy*iy);if(r<ri||r>ro)continue;if(hsh(sd+(ix+5)*11+(iy+5))<(r>2.5?0.55:0.25))continue;cell(ix,iy,0);}
-  for(k=0;k<14;k++){var a=hsh(sd+k*7+1)*6.283,rr=ri+Math.round(hsh(sd+k*7+2)*2),iz=-1-Math.floor(hsh(sd+k*7+3)*5);cell(Math.round(Math.cos(a)*rr),Math.round(Math.sin(a)*rr),iz);}
-  setEm(0);}
 
 /* ---------- AS VAL：內建消音器，開槍聲變小、變悶 ---------- */
 function shotK(p,w){var m=p&&p.msk&&p.msk.rifle;return (w==='rifle'&&m&&String(m).indexOf('asval')===0)?'val':w;}
@@ -7908,7 +7934,7 @@ function mpRx(m,E){
     for(i=0;i<P.length;i++){var q=P[i];if(!q)continue;q.hp=m.hp[i];if(!m.al[i]&&q.alive){q.alive=false;q.deathT=0;q.reloading=false;q.hp=0;}}
     if(m.ph==='live'&&(G.phase==='freeze'||G.phase==='draw'))mpGoLive();
     break;
-  case 'kl':var ka=P[m.a],kv=P[m.v];if(!ka||!kv)break;
+  case 'kl':var ka=P[m.a],kv=P[m.v];if(!ka||!kv)break;if(kv.alive)kv._kb=ka.i;
     if(kv.alive){kv.alive=false;kv.deathT=0;kv.reloading=false;kv.hp=0;kv.hitFlash=1;}
     ka.st.k++;if(m.z===2)ka.st.hs++;kv.st.d=(kv.st.d||0)+1;kv.hb={};tmAssistGot(m.as,kv);tmFeed(ka,kv,m.z===2,m.as);
     if(isLoc(ka))showKn(ka.i,m.z===2?'爆頭擊殺！':'擊殺！',m.z===2?'h':'k');
