@@ -1,6 +1,6 @@
 {
- "version": "4.5.4",
- "generated": "2026-12-21T16:13:04.889Z",
+ "version": "4.5.5",
+ "generated": "2026-12-21T16:35:35.295Z",
  "algorithm": "sha256",
  "files": [
   {
@@ -30,8 +30,8 @@
   },
   {
    "path": "index.html",
-   "size": 3070969,
-   "sha256": "8ca650c9c96ad27810a3ce2bcb469aa14e75dcf47cc5927d8f22f8e35abe4edc"
+   "size": 3081611,
+   "sha256": "7c18719174f07ed87ef07b413506efbe9f816197b46a2d623f9e32909cb8bb0b"
   },
   {
    "path": "intro-lite.bin",
@@ -244,5 +244,5 @@
    "sha256": "30ce2efa1c0f6ebb2ced4826466691d87fd29374bfd4748eda0941e5d7798b26"
   }
  ],
- "sha256": "d9cea5aaeda93da78c6f6ad298abfc4df150bc45f7e3635aa5a8b7f86859c502"
+ "sha256": "1ae9c9e18077710e20823b9ec1b7fc82df2cb6197c384dd0228754e491f60ceb"
 }
