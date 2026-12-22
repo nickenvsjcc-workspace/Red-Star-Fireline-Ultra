@@ -1,12 +1,12 @@
 {
- "version": "4.9.0",
- "generated": "2026-12-22T16:18:42.577Z",
+ "version": "4.9.1",
+ "generated": "2026-12-22T16:25:18.705Z",
  "algorithm": "sha256",
  "files": [
   {
    "path": "DEVELOPMENT_STATUS.md",
-   "size": 13015,
-   "sha256": "76a6f5d74865010dde844aa6cd809df5513bdeb48af249799795bc9437047967"
+   "size": 13145,
+   "sha256": "5145108633cff1bd49bfd5a4d87eb72a178c21092f9cbc446ab54bc90d1beedd"
   },
   {
    "path": "HANDOFF_CHARACTER.md",
@@ -40,8 +40,8 @@
   },
   {
    "path": "index.html",
-   "size": 5775602,
-   "sha256": "eb041f0c761f117f9b5d9302f269f6d2fd25cccecfd5ce1ff466c347266f71c1"
+   "size": 5954255,
+   "sha256": "9019264496d8d48dce414ad4e6cfd4851cfb619cd700ba8935e289529490db9f"
   },
   {
    "path": "intro-lite.bin",
@@ -254,5 +254,5 @@
    "sha256": "30ce2efa1c0f6ebb2ced4826466691d87fd29374bfd4748eda0941e5d7798b26"
   }
  ],
- "sha256": "da02cc5e3704c9d7f54c461d2fe68567a4a5a212e0963e773b363121df914072"
+ "sha256": "4b94789f33fb883ae99f956cf396fffd8323a2a3555c3da98afa1d0482233a2e"
 }
