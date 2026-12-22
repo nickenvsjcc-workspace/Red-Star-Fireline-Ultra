@@ -1,6 +1,6 @@
 # 赤星火線 Ultra — 移動與動畫系統 開發狀態
 
-更新：v4.9.1（2026-12-23）。對應規格「FPS Movement & Animation System」。
+更新：v4.9.3（2026-12-23）。對應規格「FPS Movement & Animation System」。
 標示方式：**已實作**＝程式在遊戲裡；**已測**＝在電腦的無頭 Chrome（軟體繪圖）實際跑過；**未驗證**＝沒在 iPad／手機／真實連線上看過。
 
 ---
@@ -192,5 +192,5 @@
 
 ## 資料來源
 
-- 規格：使用者提供的「FPS Movement & Animation System — Claude 開發規格」。
+- 規格：使用者提供的「FPS Movement & Animation System 開發規格」。
 - 模型與動作：使用者提供的 `RedStar_NewFighters_Preview_v6.html`。
