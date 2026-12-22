@@ -1,12 +1,17 @@
 {
- "version": "4.8.4",
- "generated": "2026-12-22T15:42:31.673Z",
+ "version": "4.8.5",
+ "generated": "2026-12-22T15:51:25.888Z",
  "algorithm": "sha256",
  "files": [
   {
    "path": "DEVELOPMENT_STATUS.md",
-   "size": 8617,
-   "sha256": "9d5c432adb1b74e902b2f15186a9eb364abca04c204b82283b4447f86feb948e"
+   "size": 10522,
+   "sha256": "b4fe57f3999c25fd8f2fd2db6ddf2d4f2ab5c32e8b4da737da9c03a349c32763"
+  },
+  {
+   "path": "HANDOFF_CHARACTER.md",
+   "size": 4246,
+   "sha256": "49d29cdee4747dcf85ff2168c880d26c619bb04051ef628b4121b274f14c4196"
   },
   {
    "path": "apple-touch-icon.png",
@@ -35,8 +40,8 @@
   },
   {
    "path": "index.html",
-   "size": 5761372,
-   "sha256": "9a5d3fe3ae75c4e2b2b1d464fd08f11a89e4c44101c34cc2001a0558a5b2a3c5"
+   "size": 5764945,
+   "sha256": "cd0d55764655c183e460a15bf3f2d4463c567e829aa8bd44dd9c2ecdfdae5180"
   },
   {
    "path": "intro-lite.bin",
@@ -249,5 +254,5 @@
    "sha256": "30ce2efa1c0f6ebb2ced4826466691d87fd29374bfd4748eda0941e5d7798b26"
   }
  ],
- "sha256": "02e0c3bf28225b2010de76b4c424b5999c09b7dd71344791797e66d9f34a8a46"
+ "sha256": "0b80dfd4d0919f6f4a02a30cff2e3543a60f2c2f577bae3c533ed8d9dfac2650"
 }
