@@ -4906,7 +4906,8 @@ function ailId(){var i=lsGet('rsf_aid');if(!i||!/^[a-z0-9]{10}$/.test(i)){i=acRi
 function ailList(){try{var L=JSON.parse(lsGet('rsf_ails')||'[]');return Array.isArray(L)?L:[];}catch(e){return [];}}
 function ailKeep(L){try{lsSet('rsf_ails',JSON.stringify(L));}catch(e){}}
 function ailQ(a,q){if(!a.length)return null;a=a.slice().sort(function(x,y){return x-y;});return a[Math.min(a.length-1,Math.floor(a.length*q))];}
-function ailR(v,k){return v==null||v!==v?null:Math.round(v*k)/k;}
+function ailR(v,k){return v==null||v!==v?-1:Math.round(v*k)/k;}
+/* 沒有資料寫 -1（世界伺服器會把 null 丟掉）。ck＝場數:所有數字加總（不含時間），開發者讀回來時核對有沒有抄錯。 */
 /* 一場錄影 → 一小段統計。每格：[回合,x,z,左右視角,上下視角,左右鍵,前後鍵,旗標,血,對手x,對手z,對手血]，每 0.1 秒一格 */
 function ailSum(c,win){var D=c.d,i,o={t:Date.now(),map:c.map,w:c.w,lv:c.lv,win:win?1:0,rd:0,sec:Math.round(D.length/10)},f={n:0,v:0,st:0,cr:0,jp:0,sl:0,fi:0,ad:0,fl:0},q={n:0,v:0,st:0},re=[],er=[[],[],[],[]],fe=[],ds=[],tr=[],bu=[],ga=[],pk=[],lo={n:0,b:0},hit=0,took=0,cov={},s0=-1,sh=false,b0=-1,g0=-1,lm=0;
   function dA(r){var a=Math.atan2(-(r[9]-r[1]),-(r[10]-r[2]))-r[3]/100;while(a>Math.PI)a-=TAU;while(a<-Math.PI)a+=TAU;return Math.abs(a)*57.296;}
@@ -4931,7 +4932,7 @@ function ailTel(){var T=null;try{T=(AC.pro&&AC.pro.tel)||JSON.parse(lsGet('rsf_t
 function ailBody(){brLoad();var S=BR.st,lim=Date.now()-14*864e5,L=ailList().filter(function(m){return m&&m.t>lim;}),B=BGT,o={n:'ai',pts:-1,v:1,t:Date.now(),ver:APP_VER,dev:(touchMode?'touch':'desktop')+' '+(navigator.hardwareConcurrency||0)+'c '+screen.width+'x'+screen.height,
     ai:{rounds:S.rounds,own:S.own||0,play:S.play||0,lv:ailvGet(),lvn:parseInt(lsGet('rsf_ailvn'),10)||0,cs:ailR(S.cs,1000),chg:S.chg||0,eps:S.eps,w:S.w,hist:(S.hist||[]).slice(-12),cu:(S.cu||[]).map(Math.round),cr:(S.cr||[]).map(Math.round)},
     bg:{mode:SET.bg,st:B.st,off:!!B.off,strike:B.strike,add:B.add,base:ailR(B.base,1),on:ailR(B.fpsOn,1),now:ailR(B.now,1),err:B.err},m:L};
-  var T=ailTel();if(T)o.tel=T;while(JSON.stringify(o).length>9000&&o.m.length>1)o.m.shift();if(JSON.stringify(o).length>9000)delete o.tel;var s=JSON.stringify(o.m),k=0,i;for(i=0;i<s.length;i++)k=(k*31+s.charCodeAt(i))%1000003;o.ck=s.length+':'+k;return o;}
+  var T=ailTel();if(T)o.tel=T;while(JSON.stringify(o).length>9000&&o.m.length>1)o.m.shift();if(JSON.stringify(o).length>9000)delete o.tel;var k=0;(function f(x){if(typeof x==='number')k+=x;else if(x&&typeof x==='object')for(var i in x)if(i!=='t')f(x[i]);})(o.m);o.ck=o.m.length+':'+Math.round(k*100)/100;return o;}
 function ailPath(){return 'pro/~ai'+ailId()+'.json';}
 function ailPush(force){if(!ailOn()||AIL.busy||!acCloud()||(typeof TEST!=='undefined'&&TEST&&!TRN.on))return Promise.resolve();
   var o=ailBody(),key=o.ai.rounds+'|'+o.ck+'|'+o.ai.play+'|'+o.bg.st;if(!force&&key===AIL.sent)return Promise.resolve();AIL.busy=true;AIL.t=performance.now();
