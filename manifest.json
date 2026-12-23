@@ -1,27 +1,22 @@
 {
- "version": "5.1.5",
- "generated": "2026-12-23T16:07:40.561Z",
+ "version": "5.1.6",
+ "generated": "2026-12-23T16:51:54.909Z",
  "algorithm": "sha256",
  "files": [
   {
    "path": "DEVELOPMENT_STATUS.md",
-   "size": 49658,
-   "sha256": "67e55b6cc80daaa79741c3da380f0a25df733cf03fecc7baf3378ac3daf6c96b"
+   "size": 51783,
+   "sha256": "0434fade4471c1d37238998c8d6daeee6ff90fa89ccee00fb60c266b7690a97c"
   },
   {
    "path": "HANDOFF_CHARACTER.md",
-   "size": 4610,
-   "sha256": "ffb60d37528c3a771b92d5a240983ae358591ae0ad857b148e7e5f6c24eddf47"
+   "size": 7448,
+   "sha256": "c2557b1d3284ef78b8c4344294f5daf534c174708dfa913ed5be429ff89c775a"
   },
   {
    "path": "LICENSE",
    "size": 637,
    "sha256": "38f4917e8958da505d5bb00a556d9b3be816025583dbf26cd8a225f4d6242fb6"
-  },
-  {
-   "path": "ai-ack.json",
-   "size": 3,
-   "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
   },
   {
    "path": "apple-touch-icon.png",
@@ -50,8 +45,8 @@
   },
   {
    "path": "index.html",
-   "size": 293448,
-   "sha256": "6787312c44e6544bc9c61a93bb46b5290396f0686d9265f2761131a9417e43e3"
+   "size": 293447,
+   "sha256": "e03cccc8aa2dfb2623887892b2b20151734d600ba29ce65968806c9212858a48"
   },
   {
    "path": "js/g1.js",
@@ -60,8 +55,8 @@
   },
   {
    "path": "js/g2.js",
-   "size": 3691342,
-   "sha256": "f39500722b33b022301110ce02a8e0978ff593a428e8a73a915750dbb1d6b28f"
+   "size": 3059446,
+   "sha256": "3b1d867eba2f0b872b98dbbe55a739cb0d5b29bba7eb29efd87683fd64b1b0b0"
   },
   {
    "path": "menu-theme.m4a",
@@ -269,5 +264,5 @@
    "sha256": "30ce2efa1c0f6ebb2ced4826466691d87fd29374bfd4748eda0941e5d7798b26"
   }
  ],
- "sha256": "e9dc94248a990ce0a803c4ce962132eea7e1deec0ad4590811c0d27f66da48f7"
+ "sha256": "b5577aae0e021f2db28651ed0266a831bf50a68d80259d6d3b47f0c479aa26a0"
 }
