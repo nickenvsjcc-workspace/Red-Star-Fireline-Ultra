@@ -1,6 +1,6 @@
 {
  "version": "5.1.0",
- "generated": "2026-12-23T15:09:55.334Z",
+ "generated": "2026-12-23T15:11:22.057Z",
  "algorithm": "sha256",
  "files": [
   {
@@ -50,8 +50,8 @@
   },
   {
    "path": "index.html",
-   "size": 271235,
-   "sha256": "d2267429476d0ee6eac355f50bbd220039c2c0d7ff889bba2563599eb9e8413d"
+   "size": 271275,
+   "sha256": "3f0384c2db35ef23ad7d751a99017fe92962d954e953f7d91b68a56c827e9ed2"
   },
   {
    "path": "js/g1.js",
@@ -269,5 +269,5 @@
    "sha256": "30ce2efa1c0f6ebb2ced4826466691d87fd29374bfd4748eda0941e5d7798b26"
   }
  ],
- "sha256": "da2a6c50452738f0c4ea2d7a31d855059d8361f0ca3fd33fb02b24bdad225f46"
+ "sha256": "9964af00e50818410501f378957651a315e3d11d70285b8f0b61cb688a6e9e95"
 }
