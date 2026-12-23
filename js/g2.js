@@ -4929,7 +4929,7 @@ function ailSum(c,win){var D=c.d,i,o={t:Date.now(),map:c.map,w:c.w,lv:c.lv,win:w
   o.lo=[lo.n,lo.b];o.dm=[hit,took];o.sp=Object.keys(cov).sort(function(x,y){return cov[y]-cov[x];}).slice(0,4).map(function(k){return k+':'+Math.round(cov[k]/10);}).join(' ');return o;}
 function ailMatch(c,win){var L=ailList();L.push(ailSum(c,win));while(L.length>12)L.shift();ailKeep(L);if(ailOn())setTimeout(function(){ailPush(true);},1500);}
 function ailTel(){var T=null;try{T=(AC.pro&&AC.pro.tel)||JSON.parse(lsGet('rsf_tel')||'null');}catch(e){}return T?brRound(T):null;}
-function ailBody(){brLoad();var S=BR.st,lim=Date.now()-14*864e5,L=ailList().filter(function(m){return m&&m.t>lim;}),B=BGT,o={n:'ai',pts:-1,v:1,t:Date.now(),ver:APP_VER,dev:(touchMode?'touch':'desktop')+' '+(navigator.hardwareConcurrency||0)+'c '+screen.width+'x'+screen.height,
+function ailBody(){brLoad();var S=BR.st,lim=Date.now()-14*864e5,L=ailList().filter(function(m){return m&&m.t>lim;}),B=BGT,o={n:'ai',pts:-4,v:1,t:Date.now(),ver:APP_VER,dev:(touchMode?'touch':'desktop')+' '+(navigator.hardwareConcurrency||0)+'c '+screen.width+'x'+screen.height,
     ai:{rounds:S.rounds,own:S.own||0,play:S.play||0,lv:ailvGet(),lvn:parseInt(lsGet('rsf_ailvn'),10)||0,cs:ailR(S.cs,1000),chg:S.chg||0,eps:S.eps,w:S.w,hist:(S.hist||[]).slice(-12),cu:(S.cu||[]).map(Math.round),cr:(S.cr||[]).map(Math.round)},
     bg:{mode:SET.bg,st:B.st,off:!!B.off,strike:B.strike,add:B.add,base:ailR(B.base,1),on:ailR(B.fpsOn,1),now:ailR(B.now,1),err:B.err},m:L};
   var T=ailTel();if(T)o.tel=T;while(JSON.stringify(o).length>9000&&o.m.length>1)o.m.shift();if(JSON.stringify(o).length>9000)delete o.tel;var k=0;(function f(x){if(typeof x==='number')k+=x;else if(x&&typeof x==='object')for(var i in x)if(i!=='t')f(x[i]);})(o.m);o.ck=o.m.length+':'+Math.round(k*100)/100;return o;}
@@ -4997,7 +4997,7 @@ function sha256(str){
 
 var AC={pro:null,id:null,h:null,u:null,uk:null,board:{w:null,l:null},tab:'w',cloudOK:null,busy:false,boardT:0};
 var AC_KEY='rsf_acct_v1',AC_SESS='rsf_sess_v1',AC_PEP='redstar-fireline|acct|v1|';
-var APP_VER='v5.0.6';
+var APP_VER='v5.0.7';
 /* ---------- 段位：每 300 分一個段位，每段位分 III／II／I 三級（每級 100 分），大師不分級 ---------- */
 /* ---------- 等級：每場都有經驗值（練習也有），升一級要的經驗值逐級增加 ---------- */
 function lvNeed(lv){return 150+50*lv;}
@@ -5056,7 +5056,7 @@ var P4={on:true};
 function acFetch(path,opt){
   if(!/^pro(?=[\/.])/.test(path)||!P4.on)return acFetch0(path,opt);
   var p4=path.replace(/^pro/,'pro4'),get=!opt||!opt.method||opt.method==='GET';
-  var deny=function(e){if(e===401||e===403){P4.on=false;return acFetch0(path,opt);}throw e;};
+  var deny=function(e){if((e===401||e===403)&&path.indexOf('/~')<0){P4.on=false;return acFetch0(path,opt);}throw e;};
   if(get&&/^pro\.json/.test(path))return Promise.all([acFetch0(p4,opt),acFetch0(path,{}).then(null,function(){return null;})]).then(function(r){
     var a=r[0],b=r[1];if(!b||typeof b!=='object')return a;if(!a||typeof a!=='object')return b;var o={},k;for(k in b)o[k]=b[k];for(k in a)o[k]=a[k];return o;},deny);
   return acFetch0(p4,opt).then(function(v){if(get&&v==null&&path.indexOf('?')<0)return acFetch0(path,{});return v;},deny);
@@ -7166,7 +7166,7 @@ function rkRender(){
   $('#rkSeason').innerHTML=tst?'<b>26T 測試賽季</b> · 照正式規則計分，但贏了不給金幣和排位幣<br>27S1（2027/01/01）開始時段位全部歸零、從青銅 V 開始 · 倒數 '+seasonLeft()+(p.cr<RK_CRMIN?'<br><b>信譽 '+p.cr+'，低於 '+RK_CRMIN+' 暫時不能打排位</b>：打經典模式或應變措施，每打完一場 +5':''):on?'<b>'+ssName()+' 賽季進行中</b> · 還有 '+ssDaysLeft()+' 天結算，結算後下一季從往下三段開始'+(p.cr<RK_CRMIN?'<br><b>信譽 '+p.cr+'，低於 '+RK_CRMIN+' 暫時不能打排位</b>：打經典模式或應變措施，每打完一場 +5':''):'<b>27S1 賽季將於 2027/01/01 正式開啟</b> · 倒數 '+seasonLeft()+'<br>賽季開始前不能打排位，可以先打經典模式和應變措施';
   var cells=[[p.coin,'金幣'],[p.rc,'排位幣'],[p.cr,'信譽'],[RK_WIN+'+','贏一場（RP）'],[p.mmr,'MMR（隱藏分）'],[ssName(),tst?'測試 · 剩 '+ssDaysLeft()+' 天':'剩 '+ssDaysLeft()+' 天']];
   $('#rkGrid').innerHTML=cells.map(function(c){return '<div><b>'+c[0]+'</b><i>'+c[1]+'</i></div>';}).join('');
-  onlCount(function(n){var e=$('#rkOnl');if(!e){$('#rkGrid').insertAdjacentHTML('afterend','<div class="rkOnl" id="rkOnl"></div>');e=$('#rkOnl');}e.textContent=n==null?'':'目前線上 '+(n+1)+' 人'+(n<ONL.MIN?'（人少時直接用機器人補位）':'');});
+  mqList(function(L){var e=$('#rkOnl');if(!e){$('#rkGrid').insertAdjacentHTML('afterend','<div class="rkOnl" id="rkOnl"></div>');e=$('#rkOnl');}e.textContent=!L?'':(L.length?'現在有 '+L.length+' 位玩家正在配對，按下去就會排在一起':'現在沒有其他人在配對，你可以先開始等');});
   $('#rk1').disabled=!on;$('#rk2').disabled=!on;
   $('#rk1').firstChild.textContent='一鍵匹配';
   $('#rk1 small').textContent=tst?'26T 測試 · 免報名費、不給金幣、排位幣':'報名費 '+fee+' 金幣（進獎池）· 贏一場 +20 金幣、+10 排位幣';
@@ -7188,37 +7188,32 @@ function rkStart(two){
   $('#pickEv').textContent='排位 5v5'+(mySk()?' · 技能：'+SKM[mySk()].n:'');$('#pickGo').textContent='開始配對';goFull(true);
 }
 /* 配對畫面：第一階段先用機器人補滿（線上配對是第二階段） */
-/* v4.3.7 上線人數：登入的玩家每 45 秒在世界伺服器 pro/~on/<帳號> 寫一次伺服器時間，90 秒內有寫的就算在線上 */
-var ONL={n:null,t:0,beat:0,MIN:4};
-function onlBeat(){if(!acCloud()||!AC.id||document.hidden)return;var t=Date.now();if(t-ONL.beat<45000)return;ONL.beat=t;
-  acFetch('pro/~on/'+AC.id+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({'.sv':'timestamp'})}).then(null,function(){});}
-function onlCount(cb){
-  if(!acCloud()){cb(null);return;}if(ONL.n!=null&&Date.now()-ONL.t<15000){cb(ONL.n);return;}
-  var done=false,to=setTimeout(function(){if(!done){done=true;cb(null);}},2500);
-  acFetch('pro/~on.json').then(function(o){if(done)return;done=true;clearTimeout(to);var now=Date.now()+(BPCLK.off||0),n=0;
-    if(o&&typeof o==='object')for(var k in o){if(k===AC.id)continue;if(typeof o[k]==='number'&&now-o[k]<90000)n++;}
-    ONL.n=n;ONL.t=Date.now();cb(n);},function(){if(!done){done=true;clearTimeout(to);cb(null);}});
-}
-setInterval(onlBeat,5000);
+/* v5.0.7 排隊名單：正在按匹配的人每 12 秒在世界伺服器 pro4/~q<帳號> 報到一次，40 秒內有報到的才算；離開就刪掉。
+   （v4.3.7 的線上名單一直被資料庫規則擋掉，結果永遠以為沒人在線上，直接補機器人） */
+var MQ={t:0,off:0,L:null,lt:-1e9,on:false};
+function mqPut(){if(!acCloud()||!AC.id)return;MQ.on=true;MQ.t=performance.now();var id=AC.id;
+  acFetch0('pro4/~q'+id+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({n:'q',pts:-2,v:NET_VER,t:{'.sv':'timestamp'}})}).then(function(r){if(r&&typeof r.t==='number')MQ.off=r.t-Date.now();if(!MQ.on)mqDel(id);},function(){});}
+function mqDel(id){if(!acCloud()||!id)return;try{fetch(acCloud()+'/rsf1/pro4/~q'+id+'.json',{method:'DELETE',keepalive:true}).then(null,function(){});}catch(e){}}
+function mqOut(){if(!MQ.on)return;MQ.on=false;mqDel(AC.id);}
+function mqList(cb){MQ.lt=performance.now();if(!acCloud()){cb(null);return;}
+  acFetch0('pro4.json?orderBy=%22pts%22&equalTo=-2').then(function(o){var now=Date.now()+(MQ.off||BPCLK.off||0),L=[];for(var k in o||{}){var x=o[k];if(k.slice(0,2)==='~q'&&x&&x.v===NET_VER&&Math.abs(now-x.t)<40000&&k.slice(2)!==AC.id)L.push(k.slice(2));}MQ.L=L;cb(L);},function(){cb(null);});}
+window.addEventListener('pagehide',mqOut);
+setInterval(function(){if(!MQ.on)return;if(!RK.slots||MP.stage==='play'){mqOut();return;}if(performance.now()-MQ.t>12000)mqPut();},2000);
 function rkSearch(){
-  RK.pick=false;$('#pick').classList.remove('show');$('#rkSearch').classList.add('show');RK.slots=[];
-  if(!mpOnline()||ptMember()||ptLeader()){if(mpOnline()){$('#rkSlots').innerHTML='';mpSearch();}else rkSearchBots();return;}   /* 組隊時照舊找大廳 */
-  $('#rkSlots').innerHTML='';$('#rkSt').textContent='查看線上人數…';
-  onlCount(function(n){if(!RK.slots)return;
-    if(n!=null&&n<ONL.MIN){$('#rkSt').textContent='目前線上只有 '+n+' 位其他玩家，直接用機器人補位';RK.few=true;setTimeout(function(){if(RK.slots)rkSearchBots();},700);return;}   /* 線上的人太少：不用等大廳 */
-    mpSearch();});
+  RK.pick=false;$('#pick').classList.remove('show');$('#rkSearch').classList.add('show');RK.slots=[];RK.rt=0;$('#rkSlots').innerHTML='';
+  if(!mpOnline()){RK.few=navigator.onLine===false?'目前沒有網路':'這個瀏覽器不支援線上配對';rkSearchBots();return;}
+  mqPut();mpSearch();
 }
 function rkSearchBots(){
   $('#rkSearch').classList.add('show');
   var p=AC.pro,t=tierIdx(p.pts),S=[];
   S.push({n:acName(),h:1,team:0});if(RK.two)S.push({n:'P2',h:1,team:0});
   RK.slots=S;RK.t0=performance.now();rkSlots();
-  $('#rkSt').textContent=RK.few?'目前線上的玩家很少，直接用機器人補位':'在 '+RK_N[t]+' 段位找玩家…';RK.few=false;
+  $('#rkSt').textContent=(RK.few||'連不到配對伺服器')+'，這場先跟機器人打';RK.few=false;mqOut();
   clearInterval(RK.timer);
   RK.timer=setInterval(function(){
     var el=(performance.now()-RK.t0)/1000;
     if(el>1.2&&RK.slots.length<10){
-      if(RK.slots.length===(RK.two?2:1)&&!/直接用機器人/.test($('#rkSt').textContent))$('#rkSt').textContent='用機器人補位';
       var used={};RK.slots.forEach(function(s){used[s.n]=1;});var nm;do{nm='機器人 '+BOT_NAMES[(Math.random()*BOT_NAMES.length)|0];}while(used[nm]);
       RK.slots.push({n:nm,h:0});rkSlots();}
     else if(RK.slots.length>=10&&el>1.2){clearInterval(RK.timer);$('#rkSt').textContent='配對完成！開始投票選地圖';setTimeout(function(){if(!RK.slots)return;voteStart(10-(RK.two?2:1),RK.two?2:1,function(k){rkLaunch(k);});},700);}
@@ -7230,7 +7225,7 @@ function rkSlots(){
     for(var j=0;j<5;j++){var k=t===0?j:5+j,x=S[k];h+='<div class="rkSl'+(x?(x.h?' h':' b'):'')+'">'+(x?acEsc(x.n):'等待中…')+'</div>';}h+='</div>';}
   $('#rkSlots').innerHTML=h;
 }
-function rkCancel(){clearInterval(RK.timer);RK.slots=null;mpClose();voteClose();$('#rkSearch').classList.remove('show');rkOpen();}
+function rkCancel(){mqOut();clearInterval(RK.timer);RK.slots=null;mpClose();voteClose();$('#rkSearch').classList.remove('show');rkOpen();}
 function rkLaunch(map){
   var p=AC.pro;if(!p||!RK.slots){rkOpen();return;}
   var t=tierIdx(p.pts),fee=rkFee(p),gi=divIdx(p.pts);
@@ -7281,17 +7276,18 @@ function rkAbandon(){
 /* 排位中直接關掉網頁：下次打開排位時補扣 */
 function rkPending(){var p=AC.pro;if(!p||!p.ing||G.state==='play')return;if(p.ing!==ssKey()){p.ing=0;acSaveMe();return;}var l=rkPenalty(p);acSaveMe();toast('上一場排位沒打完就離開：排位分 −'+l+'、信譽 −'+RK_CRL);}
 
-/* ================= 排位 5v5 線上配對（v4.0） =================
-   不需要自己的伺服器：用 PeerJS 的固定房間代號當「段位大廳」。
-   代號 = RM_PFX + 'rk' + 段位 + '-' + 編號（0～5）。第一個來排的人搶到代號就當房主（大廳主人），
-   後來的人連過去加入；大廳已經開打或滿了，就換下一個編號。
-   房主從開大廳起等 60 秒（湊滿 10 個真人就馬上開），時間到就用機器人補滿空位，用 MMR 把兩隊分平均。
+/* ================= 排位 5v5 線上配對（v5.0.7 重寫找人的部分） =================
+   不需要自己的伺服器：用 PeerJS 的固定房間代號當大廳，代號 = RM_PFX + 'rk' + 賽季 + 版本 + '-' + 編號。
+   所有段位共用同一排大廳：從 0 號開始找，開著就加入，滿了或在打就換下一號，沒人開就自己開。實力由分隊時平均。
+   有兩個大廳同時在等時（例如前一個人剛斷線），編號大的會去問編號小的還有沒有位子，有就整批搬過去，不會各等各的。
+   機器人是最後手段：連續 30 秒沒有新玩家、排隊名單上也沒有別人，才每 3 秒補一個；補的途中、投票選地圖時真人都還能進來，換掉機器人。
    對戰中：每台裝置自己算自己的人（移動、開槍、命中），房主算機器人、血量、擊殺、回合和比分，再轉給其他人。 */
 var MP={on:false,host:false,ap:false,peer:null,cp:null,hc:null,conns:[],me:'H',lobby:'',tier:0,t0:0,mem:[],stage:'idle',sid:0,sendT:0,hsT:0,byG:[],tick:0,started:false};
-var MP_WAIT=20,MP_SLOTS=6;   /* v4.3.7 大廳等 20 秒，湊不滿就補機器人 */
+var MP_WAIT=30,MP_BOT=3,MP_HOLD=90,MP_SLOTS=20;   /* 幾秒沒新玩家才開始補、每幾秒補一個、排隊名單上還有別人時最多等到幾秒 */
 function MPC(){return MP.on&&!MP.host;}
 function mpOnline(){return !!(window.peerjs&&window.peerjs.Peer&&window.RTCPeerConnection&&navigator.onLine!==false);}
-function mpId(t,s){return RM_PFX+'rk'+'s'+ssKey()+'-'+t+'-'+s;}
+function mpId(s){return RM_PFX+'rks'+ssKey()+NET_VER+'-'+s;}
+function mpHum(){return MP.mem.reduce(function(s,x){return s+x.n;},0);}
 function mpAll(o,except){for(var i=0;i<MP.conns.length;i++){var c=MP.conns[i];if(c.c!==except&&c.c.open){try{c.c.send(o);}catch(e){}}}}
 function mpSend(o){var c=MP.hc;if(c&&c.open){try{c.send(o);}catch(e){}}}
 function mpTo(key,o){for(var i=0;i<MP.conns.length;i++){var c=MP.conns[i];if(c.key===key&&c.c.open){try{c.c.send(o);}catch(e){}}}}
@@ -7301,15 +7297,15 @@ function mpClose(){
   for(var i=0;i<MP.conns.length;i++){try{MP.conns[i].c.close();}catch(e){}}
   if(MP.hc){try{MP.hc.close();}catch(e){}}
   setTimeout(function(){try{if(a)a.destroy();}catch(e){}try{if(b)b.destroy();}catch(e){}},200);
-  MP.peer=null;MP.cp=null;MP.hc=null;MP.conns=[];MP.on=false;MP.host=false;MP.ap=false;MP.stage='idle';MP.mem=[];MP.started=false;MP.byG=[];
+  MP.peer=null;MP.cp=null;MP.hc=null;MP.conns=[];MP.on=false;MP.host=false;MP.ap=false;MP.stage='idle';MP.mem=[];MP.started=false;MP.byG=[];MP.bots=[];MP.prb=null;
   clearInterval(MP.tick);
 }
 function mpMine(){var p=AC.pro,w0=SET.w0,w1=SET.w1;return {name:acName()||'玩家',id:AC.pro?AC.id:'',mmr:p?p.mmr:1000,n:RK.two?2:1,w:[WEAP[w0]?w0:'rifle',WEAP[w1]?w1:'rifle'],sk:mySkin(),ms:myMs()[w0]||'',cf:skCode(cfVis(w0,myMs()[w0])),sl:mySk(),pt:PT.lead&&(ptLeader()||ptMember())?PT.lead:''};}
 /* ---------- 搜尋：依序試每個大廳編號 ---------- */
 function mpSearch(){
-  mpClose();var sid=MP.sid,t=tierIdx(AC.pro.pts);MP.tier=t;MP.own=t;MP.ownSlot=-1;MP.ph='own';MP.adj=[t-1,t+1].filter(function(x){return x>=0&&x<6;});MP.stage='search';MP.slot=0;
-  if(PT.go&&ptMember()){MP.tier=PT.go.lt;MP.slot=PT.go.ls;MP.ph='pjoin';}else if(ptLeader())MP.ph='party';PT.go=null;   /* v4.1.1 組隊：隊長一定自己開大廳，隊員直接連過去 */
-  $('#rkSt').textContent='連線到 '+RK_N[t]+' 段位大廳…';rkSlotsMp();
+  mpClose();var sid=MP.sid;MP.tier=tierIdx(AC.pro.pts);MP.ph='own';MP.stage='search';MP.slot=0;
+  if(PT.go&&ptMember()){MP.slot=PT.go.ls;MP.ph='pjoin';}else if(ptLeader())MP.ph='party';PT.go=null;   /* v4.1.1 組隊：隊長一定自己開大廳，隊員直接連過去 */
+  $('#rkSt').textContent='找正在配對的玩家…';rkSlotsMp();
   var cp;try{cp=new window.peerjs.Peer(netOpts());}catch(e){mpOffline('連不到配對伺服器');return;}
   MP.cp=cp;
   var to=setTimeout(function(){if(MP.sid===sid&&MP.stage==='search')mpOffline('連不到配對伺服器');},15000);
@@ -7321,21 +7317,21 @@ function mpSearch(){
   });
 }
 function mpOffline(why){
-  if(!RK.slots)return;mpClose();$('#rkSt').textContent=why+'，直接用機器人補位';
-  setTimeout(function(){if(RK.slots)rkSearchBots();},900);
+  if(!RK.slots)return;mpClose();var s_=MP.sid;
+  if((RK.rt=(RK.rt||0)+1)<=2){$('#rkSt').textContent=why+'，再試一次（'+RK.rt+' / 2）';setTimeout(function(){if(RK.slots&&MP.sid===s_)mpSearch();},1500*RK.rt);return;}   /* 先重連兩次，真的連不上才跟機器人打 */
+  RK.few=why;$('#rkSt').textContent=why+'，這場先跟機器人打';
+  setTimeout(function(){if(RK.slots&&MP.sid===s_)rkSearchBots();},900);
 }
-/* v4.0.4：先找自己段位的大廳；沒有就找相鄰段位已經開的大廳；都沒有才自己開（v4.3.7 起 20 秒後補機器人） */
+/* 這個編號沒人開：自己開 */
 function mpMiss(sid){
-  if(MP.ph==='pjoin'){MP.ph='own';MP.tier=MP.own;MP.slot=0;$('#rkSt').textContent='找不到隊長的大廳，改成自己找…';mpTrySlot(sid);return;}
-  if(MP.ph==='own'){MP.ownSlot=MP.slot;MP.ph='adj';}
-  if(MP.ph==='adj'){var n=MP.adj.shift();if(n!=null){MP.tier=n;MP.slot=0;$('#rkSt').textContent='自己段位沒有大廳，找 '+RK_N[n]+' 段位…';mpTrySlot(sid);return;}
-    MP.ph='host';MP.tier=MP.own;if(MP.ownSlot<0){mpOffline('大廳都滿了');return;}MP.slot=MP.ownSlot;}
+  if(MP.ph==='pjoin'){MP.ph='own';MP.slot=0;$('#rkSt').textContent='找不到隊長的大廳，改成自己找…';mpTrySlot(sid);return;}
   mpHostTry(sid);
 }
 function mpTrySlot(sid){
   if(MP.sid!==sid)return;
-  if(MP.slot>=MP_SLOTS){if(MP.ph==='own'){MP.ownSlot=-1;MP.ph='adj';}if(MP.ph==='adj'){MP.slot=-1;mpMiss(sid);return;}mpOffline('大廳都滿了');return;}
-  var id=mpId(MP.tier,MP.slot),c;
+  if(MP.slot>=MP_SLOTS){mpOffline('大廳都滿了');return;}
+  if(!MP.cp||MP.cp.destroyed||MP.cp.disconnected){mpSearch();return;}
+  var id=mpId(MP.slot),c;
   try{c=MP.cp.connect(id,{reliable:true,serialization:'json'});}catch(e){mpOffline('連線失敗');return;}
   MP.hc=c;var answered=false;
   var to=setTimeout(function(){if(MP.sid===sid&&MP.hc===c&&!answered){try{c.close();}catch(e){}MP.hc=null;MP.slot++;mpTrySlot(sid);}},7000);
@@ -7343,9 +7339,9 @@ function mpTrySlot(sid){
   c.on('data',function(m){
     if(MP.sid!==sid||MP.hc!==c||!m)return;
     if(m.t==='jbusy'||m.t==='ver'){answered=true;clearTimeout(to);MP.hc=null;setTimeout(function(){try{c.close();}catch(e){}},100);
-      if(m.t==='ver'){mpOffline('有人用不同版本的遊戲');return;}MP.slot++;mpTrySlot(sid);return;}
-    if(m.t==='jw'){answered=true;clearTimeout(to);MP.on=false;MP.host=false;MP.me=m.key;MP.stage='lobby';MP.mem=m.mem||[];MP.rem=+m.rem||MP_WAIT;MP.remAt=performance.now();
-      $('#rkSt').textContent='已加入大廳，等其他玩家…';rkSlotsMp();return;}
+      MP.slot++;mpTrySlot(sid);return;}
+    if(m.t==='jw'){answered=true;clearTimeout(to);MP.on=false;MP.host=false;MP.me=m.key;MP.stage='lobby';MP.mem=m.mem||[];mpInfoRx(m.i);RK.rt=0;rkSlotsMp();return;}
+    if(m.t==='jmove'){if(MP.stage!=='lobby')return;MP.hc=null;MP.stage='search';MP.ph='own';MP.slot=clamp(+m.s||0,0,MP_SLOTS-1);$('#rkSt').textContent='找到另一群玩家，合併過去…';setTimeout(function(){try{c.close();}catch(e){}if(MP.sid===sid)mpTrySlot(sid);},150);return;}
     mpRx(m,null);
   });
   c.on('close',function(){if(MP.sid===sid&&MP.hc===c&&answered)mpHostLost();});
@@ -7353,22 +7349,24 @@ function mpTrySlot(sid){
 }
 function mpHostTry(sid){
   if(MP.sid!==sid)return;
-  var id=mpId(MP.tier,MP.slot),pr;
+  var id=mpId(MP.slot),pr;
   if(MP.hc){try{MP.hc.close();}catch(e){}MP.hc=null;}
   try{pr=new window.peerjs.Peer(id,netOpts());}catch(e){mpOffline('建立大廳失敗');return;}
   MP.peer=pr;
   pr.on('open',function(){
     if(MP.sid!==sid||MP.peer!==pr)return;
-    MP.host=true;MP.me='H';MP.stage='lobby';MP.t0=performance.now();MP.cid=0;
+    MP.host=true;MP.me='H';MP.stage='lobby';MP.t0=MP.q0=performance.now();MP.cid=0;MP.bots=[];MP.botT=0;MP.oth=0;MP.prT=MP.t0-4000;MP.prK=0;MP.prb=null;RK.rt=0;
     var m=mpMine();MP.mem=[{key:'H',name:m.name,id:m.id,mmr:m.mmr,n:m.n,w:m.w,sk:m.sk,ms:m.ms,cf:m.cf,sl:m.sl,pt:m.pt}];if(MP.ph==='party')ptSendGo();
-    $('#rkSt').textContent='你開了一個大廳，等其他玩家加入…';rkSlotsMp();
+    rkSlotsMp();
     clearInterval(MP.tick);MP.tick=setInterval(function(){mpLobbyTick(sid);},500);
   });
+  pr.on('disconnected',function(){setTimeout(function(){if(MP.sid===sid&&MP.peer===pr&&MP.stage==='lobby'&&!pr.destroyed)try{pr.reconnect();}catch(e){}},400);});   /* 跟配對伺服器斷線：馬上連回去，不然別人找不到這個大廳 */
   pr.on('connection',function(c){if(MP.sid===sid&&MP.peer===pr)mpIncoming(c);else try{c.close();}catch(e){}});
   pr.on('error',function(e){
     if(MP.sid!==sid||MP.peer!==pr)return;
     if(e&&e.type==='unavailable-id'&&MP.stage==='search'&&MP.ph==='party'){MP.peer=null;try{pr.destroy();}catch(x){}if(++MP.slot>=MP_SLOTS){mpOffline('大廳都滿了');return;}mpHostTry(sid);return;}
     if(e&&e.type==='unavailable-id'&&MP.stage==='search'){MP.peer=null;MP.ph='host';try{pr.destroy();}catch(x){}mpTrySlot(sid);return;}   /* 剛好有人搶先開了：連過去 */
+    if(e&&e.type==='unavailable-id'&&MP.stage==='lobby'){mpMove(sid,MP.slot);return;}   /* 斷線時編號被別人接走了：整批搬去那邊 */
     if(MP.stage==='search')mpOffline('建立大廳失敗');
   });
 }
@@ -7377,50 +7375,78 @@ function mpIncoming(c){
     if(!m)return;
     var E=null;for(var i=0;i<MP.conns.length;i++)if(MP.conns[i].c===c)E=MP.conns[i];
     if(E){mpRx(m,E);return;}
+    if(m.t==='jq'){try{c.send({t:'jqr',ok:MP.host&&MP.stage==='lobby'&&m.v===NET_VER&&mpHum()+(+m.n||1)<=10});}catch(e){}return;}   /* 別的大廳來問：這裡收不收 */
     if(m.t!=='jh')return;
     if(m.v!==NET_VER){try{c.send({t:'ver'});}catch(e){}return;}
-    var humans=MP.mem.reduce(function(s,x){return s+x.n;},0),n=m.n===2?2:1;
-    if(MP.stage!=='lobby'||humans+n>10){try{c.send({t:'jbusy'});}catch(e){}return;}
+    var humans=mpHum(),n=m.n===2?2:1,vl=MP.stage==='vote'&&VOTE.on?VOTE.dur-(performance.now()-VOTE.t0)/1000:0;   /* 投票選地圖時還可以進來，換掉機器人 */
+    if(!(MP.stage==='lobby'||vl>2.5)||humans+n>10){try{c.send({t:'jbusy'});}catch(e){}return;}
     var key='c'+(++MP.cid);
     E={c:c,key:key};MP.conns.push(E);
     MP.mem.push({key:key,name:String(m.name||'玩家').slice(0,12),id:String(m.id||'').slice(0,16),mmr:clamp(+m.mmr||1000,100,4000),n:n,
       w:[WEAP[m.w&&m.w[0]]?m.w[0]:'rifle',WEAP[m.w&&m.w[1]]?m.w[1]:'rifle'],sk:SKINS[m.sk]?m.sk:'std',ms:MS_DEF[m.ms]?m.ms:'',cf:m.cf===2?2:(m.cf?1:0),sl:SKM[m.sl]?m.sl:'',pt:fdId(m.pt)?String(m.pt):''});
-    try{c.send({t:'jw',key:key,mem:mpMemPub(),rem:mpRem()});}catch(e){}
-    mpAll({t:'jl',mem:mpMemPub(),rem:mpRem()});rkSlotsMp();sfx('card',true);
-    if(humans+n>=10)mpLobbyGo();
+    while(MP.bots.length&&humans+n+MP.bots.length>10)MP.bots.pop();
+    MP.oth=Math.max(0,(MP.oth||0)-1);
+    MP.q0=performance.now()-(MP.bots.length?MP_WAIT*500:0);   /* 有新玩家：重新等；已經在補機器人的話只等一半 */
+    try{c.send({t:'jw',key:key,mem:mpMemPub(),i:mpInfo()});if(vl>0){c.send({t:'jvote',dur:vl});c.send({t:'jvt',T:VOTE.tally});}}catch(e){}
+    mpTell();sfx('card',true);
+    if(MP.stage==='lobby'&&humans+n>=10)mpLobbyGo();
   });
   c.on('close',function(){mpGone(c);});
   c.on('error',function(){mpGone(c);});
 }
 function mpMemPub(){return MP.mem.map(function(x){return {name:x.name,n:x.n};});}
-function mpRem(){return Math.max(0,MP_WAIT-(performance.now()-MP.t0)/1000);}
+function mpTell(){mpAll({t:'jl',mem:mpMemPub(),i:mpInfo()});rkSlotsMp();}
+/* 大廳狀態：[等了幾秒, 再幾秒沒人才補機器人, 機器人名單, 排隊名單上還沒進來的人數] */
+function mpInfo(){var n=performance.now();return MP.host?[Math.round((n-MP.t0)/1000),Math.max(0,Math.ceil(MP_WAIT-(n-MP.q0)/1000)),MP.bots,MP.oth||0]:(MP.inf||[0,MP_WAIT,[],0]);}
+function mpInfoRx(i){if(!Array.isArray(i))i=[0,MP_WAIT,[],0];MP.inf=[+i[0]||0,+i[1]||0,(Array.isArray(i[2])?i[2]:[]).slice(0,9).map(function(x){return String(x).slice(0,20);}),+i[3]||0];}
+function mpBotName(){var u={},nm;MP.bots.forEach(function(x){u[x]=1;});do{nm='機器人 '+BOT_NAMES[(Math.random()*BOT_NAMES.length)|0];}while(u[nm]);return nm;}
 function mpLobbyTick(sid){
-  if(MP.sid!==sid||!MP.host)return;
-  if(MP.stage==='lobby'){var r=mpRem();rkSlotsMp();if(r<=0)mpLobbyGo();}
+  if(MP.sid!==sid||!MP.host||MP.stage!=='lobby')return;var n=performance.now(),el=(n-MP.t0)/1000;
+  if(n-MQ.lt>8000)mqList(function(L){if(MP.sid!==sid||!L)return;var ids={};MP.mem.forEach(function(x){ids[x.id]=1;});MP.oth=L.filter(function(k){return !ids[k];}).length;});
+  if(MP.oth>0&&el<MP_HOLD&&!MP.bots.length)MP.q0=Math.max(MP.q0,n-(MP_WAIT-6)*1000);   /* 還有人在排、只是還沒連進來：先不補機器人 */
+  if(n-MP.q0>=MP_WAIT*1000&&n-MP.botT>=MP_BOT*1000&&mpHum()+MP.bots.length<10){MP.botT=n;MP.bots.push(mpBotName());}
+  if((MP.tk=(MP.tk||0)+1)%2===0)mpTell();else rkSlotsMp();
+  if(mpHum()+MP.bots.length>=10&&(!MP.bots.length||n-MP.botT>1000)){mpTell();mpLobbyGo();return;}
+  if(MP.slot>0&&!MP.prb&&n-MP.prT>5000&&(MP.ph!=='party'||el>10))mpProbe(sid);
+}
+/* 我開的大廳編號不是最前面：去問前面的大廳收不收，收就整批搬過去 */
+function mpProbe(sid){
+  if(!MP.cp||MP.cp.destroyed||MP.cp.disconnected){MP.prT=performance.now();if(MP.cp&&MP.cp.disconnected&&!MP.cp.destroyed)try{MP.cp.reconnect();}catch(e){}return;}
+  var k=(MP.prK||0)%MP.slot,c;try{c=MP.cp.connect(mpId(k),{reliable:true,serialization:'json'});}catch(e){MP.prT=performance.now();return;}if(!c)return;
+  MP.prb=c;var end=function(){if(MP.prb!==c)return;clearTimeout(to);MP.prb=null;MP.prT=performance.now()-(k+1<MP.slot?4500:0);MP.prK=k+1;setTimeout(function(){try{c.close();}catch(e){}},50);},to=setTimeout(end,6000);
+  c.on('open',function(){try{c.send({t:'jq',v:NET_VER,n:mpHum()});}catch(e){}});
+  c.on('data',function(m){if(MP.prb!==c||!m||m.t!=='jqr')return;end();if(m.ok&&MP.sid===sid&&MP.host&&MP.stage==='lobby')mpMove(sid,k);});
+  c.on('error',end);c.on('close',end);
+}
+function mpMove(sid,k){
+  mpAll({t:'jmove',s:k});clearInterval(MP.tick);var L=MP.conns,pr=MP.peer;MP.conns=[];MP.peer=null;MP.host=false;MP.bots=[];MP.stage='search';MP.ph='own';MP.slot=k;MP.mem=MP.mem.slice(0,1);
+  $('#rkSt').textContent='找到另一群玩家，合併過去…';
+  setTimeout(function(){L.forEach(function(x){try{x.c.close();}catch(e){}});try{if(pr)pr.destroy();}catch(e){}},600);
+  mpTrySlot(sid);
 }
 function mpGone(c){
   var E=null,k=-1;for(var i=0;i<MP.conns.length;i++)if(MP.conns[i].c===c){E=MP.conns[i];k=i;}
   if(!E)return;MP.conns.splice(k,1);
-  if(MP.stage==='lobby'||MP.stage==='vote'){MP.mem=MP.mem.filter(function(x){return x.key!==E.key;});if(VOTE.hv)delete VOTE.hv[E.key];if(MP.stage==='vote'){voteSync();return;}mpAll({t:'jl',mem:mpMemPub(),rem:mpRem()});rkSlotsMp();return;}
+  if(MP.stage==='lobby'||MP.stage==='vote'){MP.mem=MP.mem.filter(function(x){return x.key!==E.key;});if(VOTE.hv)delete VOTE.hv[E.key];if(MP.stage==='vote'){voteSync();return;}mpTell();return;}
   if(MP.stage==='play'&&G.state==='play'){   /* 對戰中有人斷線：他的人改由房主的機器人接手 */
     G.players.forEach(function(p){if(p.own===E.key){p.remote=false;p.bot=true;p.ai=mkAI();p.D=rkDiff(rkLvl(MP.tier));p.own='H';p.nm=p.nm+'（斷線）';}});
     for(var s=0;s<humanCount();s++)showKn(s,E.name?'有玩家斷線，改由機器人接手':'有玩家斷線','k');
   }
 }
 function mpHostLost(){
-  if(MP.stage==='lobby'||MP.stage==='vote'){voteClose();$('#rkSearch').classList.add('show');mpClose();$('#rkSt').textContent='大廳主人離開了，重新找大廳…';setTimeout(function(){if(RK.slots)mpSearch();},800);return;}
+  if(MP.stage==='lobby'||MP.stage==='vote'){voteClose();$('#rkSearch').classList.add('show');mpClose();$('#rkSt').textContent='大廳主人離開了，重新找玩家…';setTimeout(function(){if(RK.slots)mpSearch();},800);return;}
   if(MP.stage==='play'){var st=G.state;var R=G.rk;mpClose();
     if(st==='play'){if(AC.pro&&R){AC.pro.coin+=R.fee;acSaveMe();}G.rk=null;toBg();rkOpen();setTimeout(function(){toast('房主斷線了，這場不算',5000);},400);}}
 }
 /* ---------- 大廳畫面 ---------- */
 function rkSlotsMp(){
   var h='',list=[];MP.mem.forEach(function(x){list.push(x.name);if(x.n===2)list.push(x.name+' P2');});
-  var rem=MP.host?mpRem():Math.max(0,(MP.rem||MP_WAIT)-(performance.now()-(MP.remAt||performance.now()))/1000);
-  h+='<div class="rkTeam"><div class="rkTh">大廳玩家 '+list.length+' / 10</div>';
-  for(var i=0;i<10;i++)h+='<div class="rkSl'+(list[i]?' h':'')+'">'+(list[i]?acEsc(list[i]):'等待中…')+'</div>';
+  var I=mpInfo(),nh=list.length,B=MP.stage==='lobby'?I[2]:[];
+  h+='<div class="rkTeam"><div class="rkTh">真人 '+nh+' 位'+(B.length?'、機器人 '+B.length+' 個':'')+'</div>';
+  for(var i=0;i<10;i++){var b=!list[i]&&B[i-nh];h+='<div class="rkSl'+(list[i]?' h':(b?' b':''))+'">'+acEsc(list[i]||b||'等待真人玩家…')+'</div>';}
   h+='</div>';
   $('#rkSlots').innerHTML=h;
-  if(MP.stage==='lobby')$('#rkSt').textContent=(MP.host?'你開的大廳':'已加入大廳')+' · 還剩 '+Math.ceil(rem)+' 秒，湊不滿 10 人就用機器人補位';
+  if(MP.stage==='lobby')$('#rkSt').textContent=B.length?'暫時沒有新玩家，慢慢補機器人；有真人進來會換掉機器人':'正在找真人玩家 · 已等 '+I[0]+' 秒'+(I[3]?' · 還有 '+I[3]+' 位在排隊，正在接過來':(I[1]<=15?' · 再 '+I[1]+' 秒沒有人來才補機器人':''));
 }
 /* ---------- 開打：分隊、補機器人、送出名單 ---------- */
 function rkLvl(t){return [0.2,0.8,1.3,1.8,2.3,2.7][t];}
@@ -7440,8 +7466,8 @@ function mpRoster(map){
   groups.forEach(function(G_){var t=(T[0].length+G_.n>5)?1:((T[1].length+G_.n>5)?0:(sum[0]<=sum[1]?0:1));
     G_.m.forEach(function(g){for(var j=0;j<g.n;j++){T[t].push({nm:j?g.name+' P2':g.name,o:g.key,h:1,w:g.w[j],sk:g.sk,ms:j?'':(g.ms||''),cf:j?0:(g.cf||0),sl:j?'':(g.sl||''),mmr:g.mmr});sum[t]+=g.mmr;}});});
   var allM=MP.mem.reduce(function(s,x){return s+x.mmr*x.n;},0)/Math.max(1,MP.mem.reduce(function(s,x){return s+x.n;},0));
-  var ws=['rifle','smg','lmg','sniper','shotgun'],used={},R=[],L0=rkLvl(MP.tier);
-  for(var t=0;t<2;t++)while(T[t].length<5){var nm;do{nm='機器人 '+BOT_NAMES[(Math.random()*BOT_NAMES.length)|0];}while(used[nm]);used[nm]=1;
+  var ws=['rifle','smg','lmg','sniper','shotgun'],used={},R=[],L0=botL(allM),bq=(MP.bots||[]).slice();
+  for(var t=0;t<2;t++)while(T[t].length<5){var nm=bq.shift();if(!nm||used[nm])do{nm='機器人 '+BOT_NAMES[(Math.random()*BOT_NAMES.length)|0];}while(used[nm]);used[nm]=1;
     T[t].push({nm:nm,o:'H',h:0,w:ws[(Math.random()*ws.length)|0],sk:Math.random()<0.5?'std':'night',mmr:Math.round(allM+rand(-50,50)),L:r2(clamp(L0+rand(-0.15,0.15),0,3))});}
   for(t=0;t<2;t++)for(var j=0;j<5;j++){var e=T[t][j];e.team=t;e.gi=t*5+j;R.push(e);}
   if(!MAPS[map])map=RK_MAPS[0];
@@ -7542,7 +7568,7 @@ function mpHurt(v,att,zone){mpTo(v.own,{t:'hu',v:v.gi,ax:r2(att.pos[0]),az:r2(at
 function mpKill(att,v,zone,as){if(MP.on&&MP.host)mpAll({t:'kl',a:att.gi,v:v.gi,z:zone,as:as||[]});}
 function mpRx(m,E){
   if(!m||!m.t)return;
-  if(m.t==='jl'){if(!MP.host){MP.mem=m.mem||[];MP.rem=+m.rem||0;MP.remAt=performance.now();rkSlotsMp();}return;}
+  if(m.t==='jl'){if(!MP.host){MP.mem=m.mem||[];mpInfoRx(m.i);rkSlotsMp();}return;}
   if(m.t==='jvote'){if(!MP.host&&MP.stage==='lobby'){MP.stage='vote';VOTE.hv={};VOTE.bt={};voteOpen(+m.dur||10,null);}return;}
   if(m.t==='jvt'){if(!MP.host&&VOTE.on){VOTE.tally=m.T||{};voteRender();}return;}
   if(m.t==='jv'){if(MP.host&&E&&MP.stage==='vote'&&MAPS[m.m]&&MAPS[m.m].rk){var mm_=MP.mem.filter(function(x){return x.key===E.key;})[0];VOTE.hv[E.key]=[m.m,mm_?mm_.n:1];voteSync();}return;}
@@ -7771,7 +7797,7 @@ $('#skRow').addEventListener('click',function(e){var b=e.target.closest?e.target
    只有按「開房」或「加入」才會連網，單人、雙人同機完全不連線。 */
 var NET={on:false,host:false,cl:false,applying:false,buf:[],off:null,sendT:0,gT:0,tp:0,rtp:-1,cfg:null,remW:'rifle',myW:'rifle',mode:'classic',phx:0,rqT:0,pRx:0,stallW:false};
 var RM={ex:[],pl:[],g4:false,role:null,stage:'idle',code:'',peer:null,cp:null,conn:null,mode:'classic',cfg:null,ready:[false,false],w:['rifle','rifle'],sid:0,lastRx:0,kaT:0,pickT:0,uiT:0,note:'',err:'',retry:false,tries:0};
-var NET_VER='rsf30',RM_PFX='redstarflu4-',NET_DELAY=110,   /* v4.2.3 房間代碼前綴改成 redstarflu4-：Ultra 的開房、排位配對跟大屏版（redstarfl22-）分開，不會配到另一個版本 */
+var NET_VER='rsf31',RM_PFX='redstarflu4-',NET_DELAY=110,   /* v4.2.3 房間代碼前綴改成 redstarflu4-：Ultra 的開房、排位配對跟大屏版（redstarfl22-）分開，不會配到另一個版本 */
  PICK_TIME=20,MM_NAME={classic:'經典模式',event:'應變措施'};
 function r2(v){return Math.round(v*100)/100;}
 function r3(v){return Math.round(v*1000)/1000;}
