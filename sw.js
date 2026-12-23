@@ -2,7 +2,7 @@
    網路優先：有網路時每次都抓最新版，所以「安裝到桌面」的遊戲和網頁永遠是同一個版本；
    沒有網路時才用上次存下來的快取，讓桌面版也能離線打開。
    世界排位（Firebase）和線上對戰（PeerJS）是別的網站，不經過這裡。 */
-var CACHE='rsfu-cache-84',MEDIA='rsfu-media-2';   /* v4.2.3 Ultra 的快取名稱改成 rsfu- 開頭，跟大屏版（rsf-）分開：同一個網域的快取是共用的，以前兩個版本更新時會互相刪掉對方的快取 */   /* 開頭動畫和音樂另外存，換版本時不用重新下載（v3.1 影片重新編碼，所以換成 media-2 重新下載一次） */
+var CACHE='rsfu-cache-85',MEDIA='rsfu-media-2';   /* v4.2.3 Ultra 的快取名稱改成 rsfu- 開頭，跟大屏版（rsf-）分開：同一個網域的快取是共用的，以前兩個版本更新時會互相刪掉對方的快取 */   /* 開頭動畫和音樂另外存，換版本時不用重新下載（v3.1 影片重新編碼，所以換成 media-2 重新下載一次） */
 var CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',function(e){
   self.skipWaiting();
@@ -13,7 +13,7 @@ self.addEventListener('activate',function(e){
 });
 self.addEventListener('fetch',function(e){
   var r=e.request;if(r.method!=='GET')return;
-  var u=new URL(r.url);if(u.origin!==self.location.origin)return;
+  var u=new URL(r.url);if(u.origin!==self.location.origin||/ai-ack\.json$/.test(u.pathname))return;
   if(/\.(mp4|m4a|bin)$/i.test(u.pathname)){   /* 影片和音樂：先用存好的，沒有才下載 */
     if(r.headers.has('range'))return;
     e.respondWith(caches.open(MEDIA).then(function(c){return c.match(r.url).then(function(m){return m||fetch(r.url).then(function(res){if(res&&res.ok)c.put(r.url,res.clone());return res;});});}));

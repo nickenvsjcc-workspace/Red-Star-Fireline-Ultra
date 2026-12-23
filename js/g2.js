@@ -21,7 +21,7 @@ var TEST=false;
 var TSPEED=TEST?3:1;
 
 /* ================= 設定 ================= */
-var SET={ms:'',cf:'',gx:'',cloud:'',cv:'0',vol:'2',mvol:'2',intro:'1',gkey:'',shake:'1',camBob:'1',camLand:'1',camTilt:'1',camFire:'1',vmSway:'1',sens:'1',quality:'auto',assist:'1',fps:'0',rounds:'5',skin:'std',motion:'1',tel:'1',map:'classic',w0:'rifle',w1:'rifle',bw:'rand',split:'lr'};
+var SET={ms:'',cf:'',gx:'',cloud:'',cv:'0',vol:'2',mvol:'2',intro:'1',gkey:'',shake:'1',camBob:'1',camLand:'1',camTilt:'1',camFire:'1',vmSway:'1',sens:'1',quality:'auto',assist:'1',fps:'0',rounds:'5',skin:'std',motion:'1',tel:'1',bg:'auto',ailog:'0',map:'classic',w0:'rifle',w1:'rifle',bw:'rand',split:'lr'};
 /* v4.3.1 移除「電腦難度」「幀率上限」「畫面風格」三個設定：舊存檔裡的這些欄位一律忽略，其他欄位補齊預設值 */
 var SET_GONE=['diff','dv','cap','style','difficulty','fpsCap','artStyle'];
 function sanitizeSettings(raw){var o={},k,dropped=0;if(!raw||typeof raw!=='object'||Array.isArray(raw))raw={};
@@ -2207,12 +2207,14 @@ function aiImport(txt){var o;try{o=JSON.parse(txt);}catch(e){return '這個檔�
   brMergeSt(S,o.ai,wa,wb);S.rounds+=o.ai.own||0;S.own=(S.own||0)+(o.ai.own||0);BR.T=S.T;BR.best=S.best;if(o.lv)try{lsSet('rsf_ailv',''+clamp(o.lv|0,1,1000));}catch(e){}brSave();return '';}
 /* —— 錄下你怎麼打（預設關）：每 0.1 秒記一次位置、視角、按鍵、看不看得到對手；只存在這台裝置，最多留 6 場 —— */
 var REC={c:null};
-function recOn(){return lsGet('rsf_rec')==='1';}
+function recOn(){return SET.ailog==='1'||lsGet('rsf_rec')==='1';}
 function recAll(){try{return JSON.parse(lsGet('rsf_recd')||'[]')||[];}catch(e){return [];}}
 function recTick(p,e,dt,live){if(TRN.on||TEST||G.tm||G.two||!e||!e.bot)return;if(!REC.c){if(!recOn())return;REC.c={map:MAPID,w:p.w,lv:ailvGet(),a:0,d:[]};}var c=REC.c;c.a+=dt;if(!live||c.a<0.1||c.d.length>4500)return;c.a=0;function r(v,k){return Math.round(v*k);}
   var i=p.inp||{};c.d.push([G.round,r(p.pos[0],10),r(p.pos[2],10),r(p.yaw,100),r(p.pitch,100),r(i.mx||0,1),r(i.mz||0,1),(i.fire?1:0)+(p.scoped?2:0)+(p.crouch?4:0)+(p.grounded?0:8)+(p.seeE?16:0)+(p.slideT>0?32:0)+(p.reloading?64:0),r(p.hp,1),r(e.pos[0],10),r(e.pos[2],10),r(e.hp,1)]);}
-function recEnd(){var c=REC.c;REC.c=null;if(!c||c.d.length<100)return;delete c.a;var L=recAll();L.push(c);while(L.length>6)L.shift();for(;L.length;){try{lsSet('rsf_recd',JSON.stringify(L));return;}catch(e){L.shift();}}}
-function brSave(){if(!BR.st)return;BR.st.T=BR.T;BR.st.best=BR.best;try{lsSet('rsf_ai',JSON.stringify(brRound(BR.st)));BR.sErr=false;}catch(e){BR.sErr=true;}}
+function recEnd(win){var c=REC.c;REC.c=null;if(!c||c.d.length<100)return;delete c.a;if(ailOn())try{ailMatch(c,win);}catch(e){}var L=recAll();L.push(c);while(L.length>6)L.shift();for(;L.length;){try{lsSet('rsf_recd',JSON.stringify(L));return;}catch(e){L.shift();}}}
+function brSave(){if(!BR.st)return;
+  if(!TRN.on&&!BR.fromBg){var d_=brGet('rsf_ai');if(d_&&(d_.own||0)>(BR.st.own||0)&&d_.sv===BR.st.sv){for(var k_ in d_)if(k_!=='me'&&k_!=='play')BR.st[k_]=d_[k_];BR.T=BR.st.T;BR.best=BR.st.best;}}BR.fromBg=false;   /* v5.0.6 別的分頁練得比較多：留多的那份，不要蓋掉 */
+  BR.st.T=BR.T;BR.st.best=TRN.ev?TRN.ev.keep:BR.best;try{lsSet('rsf_ai',JSON.stringify(brRound(BR.st)));BR.sErr=false;}catch(e){BR.sErr=true;}}
 function brOn(p){return !G.tm&&!p.brOff&&p.bot;}
 function brMe(){brLoad();return BR.st.me||(BR.st.me=brNew());}   /* v5.0.5 對「你」的記憶和微調：你常出現在哪、習慣怎麼打；跟冠軍表分開，不會弄壞它 */
 function brTab(p){brLoad();return TRN.on?(p.brG?BR.best:BR.T[p.brT||0]):brMe();}
@@ -2300,7 +2302,7 @@ function trnStep(ms){brLoad();var t0=performance.now(),S=BR.st,r0=S.rounds;
 /* —— 畫面（v5.0.5 重做）：一眼看懂「現在在做什麼、為什麼、學會了什麼、有沒有變強」 —— */
 var TN_=['還不知道對手習慣','對手喜歡直接衝過來','對手喜歡從側面來','對手喜歡站著等'],WC_=['狙擊／弓','霰彈／衝鋒槍','步槍／機槍'];
 function trnOpen(){
-  if(TRN.on)return;TRN.on=true;brLoad();TRN.spd=0;
+  if(TRN.on)return;TRN.on=true;bgKill();brLoad();TRN.spd=0;
   var el=document.createElement('div');el.id='trn';
   el.innerHTML='<div class="trnH"><div><h2>AI 訓練場</h2><div id="trnSum" class="trnSum"></div></div><div class="trnB"><button id="trnGo">開始訓練</button><button id="trnW">看比賽</button><button id="trnX">離開</button></div></div>'+
     '<div class="trnG"><section><h3>現在的比賽</h3><canvas id="trnM" width="640" height="640"></canvas><div class="trnLg"><span><i style="background:#F97657"></i>A 隊</span><span><i style="background:#8FB4FF"></i>B 隊</span><span><i class="sq" style="background:rgba(249,118,87,.45)"></i>A 隊記得對手常出現的地方</span><span><i style="background:#ECECE6"></i>冠軍打法愛守的位置</span></div><div id="trnNow" class="trnCards"></div></section>'+
@@ -2312,7 +2314,7 @@ function trnOpen(){
   $('#trnW').onclick=function(){TRN.watch=!TRN.watch;el.className=TRN.watch?'side':'';if(TRN.watch&&!TRN.run){TRN.run=true;trnLoop();}if(TRN.watch&&(G.state!=='play'||!G.players||G.players.length!==2)){trnMatch();TRN.sc0=G.score[0];}trnBtn();trnDraw();};
   $('#trnX').onclick=function(){TRN.run=false;brSave();qlSave();location.href=location.href.split('?')[0].split('#')[0];};
   window.addEventListener('pagehide',function(){if(TRN.on){brSave();qlSave();}});
-  function recT(){$('#trnRec').textContent=recOn()?'錄下我的對戰：開':'錄下我的對戰：關';$('#trnMsg').textContent=(recOn()?'打 1v1 電腦時會記下你的走位、視角和按鍵，只存在這台裝置（最多 6 場）。':'打開後，打 1v1 電腦時會記下你的走位、視角和按鍵；匯出的檔案傳給開發者，就能照真人的打法調電腦。')+'目前有 '+recAll().length+' 場。';}recT();
+  function recT(){$('#trnRec').textContent=recOn()?'錄下我的對戰：開':'錄下我的對戰：關';$('#trnMsg').textContent=(recOn()?'打 1v1 電腦時會記下你的走位、視角和按鍵，留在這台裝置（最多 6 場）'+(ailOn()?'，統計會傳給開發者。':'。'):'打開後，打 1v1 電腦時會記下你的走位、視角和按鍵；匯出的檔案傳給開發者，就能照真人的打法調電腦。')+'目前有 '+recAll().length+' 場。要讓開發者直接讀到，請到「設定」打開「把對戰統計傳給開發者」。';}recT();
   $('#trnRec').onclick=function(){try{lsSet('rsf_rec',recOn()?'0':'1');}catch(e){}recT();};
   $('#trnEx').onclick=function(){var b=new Blob([aiExport()],{type:'application/json'}),nm='rsf-ai.json',f=null;try{f=new File([b],nm,{type:'application/json'});}catch(e){}
     if(f&&navigator.canShare&&navigator.canShare({files:[f]})&&/iPad|iPhone|Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1){navigator.share({files:[f]}).catch(function(){});return;}
@@ -4602,7 +4604,7 @@ function syncMenu(){
   $('#go2 small').textContent=SET.split==='tb'?'上下對坐畫面':'左右分割畫面';
   $('#goE2 small').textContent=SET.split==='tb'?'上下對坐畫面':'左右並排畫面';
 }
-$$('.seg').forEach(function(seg){seg.addEventListener('click',function(e){var b=e.target;if(b.tagName!=='B')return;var sk=seg.getAttribute('data-k'),old=SET[sk];SET[sk]=b.getAttribute('data-v');saveSet();syncMenu();if(sk==='mvol'){initAudio();musVol();musTick();}if(sk==='vol'){initAudio();sndVol();if(SET.vol!=='0')setTimeout(function(){sfx('shot',1,0,false,'rifle');},120);}if(seg.getAttribute('data-k')==='quality'){scale=0.9;resizeCanvas();}});});
+$$('.seg').forEach(function(seg){seg.addEventListener('click',function(e){var b=e.target;if(b.tagName!=='B')return;var sk=seg.getAttribute('data-k'),old=SET[sk];SET[sk]=b.getAttribute('data-v');saveSet();syncMenu();if(sk==='bg'&&old!==SET.bg)bgSet();if(sk==='ailog'&&old!==SET.ailog)ailSet();if(sk==='mvol'){initAudio();musVol();musTick();}if(sk==='vol'){initAudio();sndVol();if(SET.vol!=='0')setTimeout(function(){sfx('shot',1,0,false,'rifle');},120);}if(seg.getAttribute('data-k')==='quality'){scale=0.9;resizeCanvas();}});});
 $('#sens').addEventListener('input',function(){SET.sens=this.value;saveSet();syncMenu();});
 $('#helpBtn').addEventListener('click',function(){$('#help').classList.add('show');});
 var IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -4827,6 +4829,122 @@ var pb=$('#pauseBtn');
 pb.addEventListener('touchstart',function(e){e.preventDefault();e.stopPropagation();togglePause();},{passive:false});
 pb.addEventListener('click',function(){togglePause();});
 
+/* ================= 背景練習（v5.0.6）=================
+   在另一條執行緒（Web Worker）裡跑同一份遊戲程式，只跑模擬、不畫畫面，所以不會佔用畫面這一條。
+   主程式只負責：交給它目前的學習成果、每 20 秒收一次、覺得卡就叫它停。 */
+var BGW_PRE='(function(){var W=self,cb=0,nop=function(){},S=new Proxy(function(){},{get:function(t,k){if(k===Symbol.toPrimitive)return function(h){return h==="string"?"":0;};if(k===Symbol.iterator)return function(){return [][Symbol.iterator]();};if(k==="then")return undefined;if(k==="length"||k==="childElementCount")return 0;if(k==="nodeType")return 1;if(k==="textContent"||k==="value"||k==="innerHTML"||k==="className"||k==="id")return "";if(k==="forEach")return nop;if(k==="contains"||k==="matches"||k==="hasAttribute")return function(){return false;};if(k==="getAttribute")return function(){return null;};if(k==="parentNode"||k==="nextSibling")return null;if(k==="getContext")return function(){return S;};return S;},set:function(){return true;},apply:function(){return S;},construct:function(){return S;},has:function(){return true;},deleteProperty:function(){return true;}});'+
+ 'var LS={},ls={getItem:function(k){return k in LS?LS[k]:null;},setItem:function(k,v){LS[k]=""+v;},removeItem:function(k){delete LS[k];}};'+
+ 'var loc={href:"http://x/",search:"?nologin",hash:"",pathname:"/",protocol:"http:",hostname:"x",host:"x",origin:"http://x",reload:nop,replace:nop,assign:nop};'+
+ 'var nav={userAgent:"",platform:"",language:"zh-TW",languages:[],maxTouchPoints:0,hardwareConcurrency:4,getGamepads:function(){return [];}};'+
+ 'var win={__rsfW:1,addEventListener:nop,removeEventListener:nop,innerWidth:640,innerHeight:360,devicePixelRatio:1,screen:{width:640,height:360},matchMedia:function(){return {matches:false,addEventListener:nop,addListener:nop};},getComputedStyle:function(){return S;},location:loc,navigator:nav,localStorage:ls,document:S,performance:W.performance,setTimeout:function(){return ++cb;},requestAnimationFrame:function(){return 0;}};win.window=win;win.self=win;win.top=win;win.parent=win;'+
+ 'var vH=function(){return 360;};var P=function(){return {then:function(){return this;},catch:function(){return this;}};};'+
+ '(function(window,document,location,navigator,localStorage,sessionStorage,requestAnimationFrame,cancelAnimationFrame,setTimeout,setInterval,clearTimeout,clearInterval,fetch,matchMedia,innerWidth,innerHeight,screen,addEventListener,Image,Audio,FileReader,getComputedStyle,alert,indexedDB,Peer,devicePixelRatio,__post,__on,__st){\n';
+var BGW_POST='\n})(win,S,loc,nav,ls,ls,win.requestAnimationFrame,nop,win.setTimeout,win.setTimeout,nop,nop,P,win.matchMedia,640,360,win.screen,nop,S,S,S,win.getComputedStyle,nop,undefined,undefined,1,function(m){W.postMessage(m);},function(f){W.onmessage=function(e){f(e.data);};},function(f,t){return W.setTimeout(f,t);});})();';
+
+var BGW_SRC=document.currentScript||null;
+/* —— 主程式這一邊 —— */
+var BGT={w:null,st:'off',t:0,base:0,key:'',low:0,n:0,strike:0,restT:0,add:0,pend:null,last:0,err:'',src:null,fpsOff:0,fpsOn:0,lock:false};
+function bgKey(){return G.state==='play'?'play':'menu';}
+function bgWant(){   /* 這一刻可不可以練 */
+  if(TRN.on||TEST||SET.bg==='off'||document.hidden)return 0;var play=bgKey()==='play',c=navigator.hardwareConcurrency||4;
+  if(SET.bg==='on')return play&&!G.paused?0.35:0.6;
+  if(LOWEND||c<4)return 0;if(NET.on||MP.on||MP.stage!=='idle')return 0;
+  if(play&&!G.paused)return (touchMode||c<6)?0:0.25;   /* 手機、平板開打時不練，免得發熱降速 */
+  return touchMode?0.3:0.5;}
+function bgPost(d){if(BGT.w&&BGT.duty!==d){BGT.duty=d;BGT.w.postMessage({d:d});}}
+function bgText(){   /* 目前這份程式的原始碼；圖片拿掉，省記憶體 */
+  if(BGT.src)return Promise.resolve(BGT.src);var e=BGW_SRC;if(!e)return Promise.reject('no script');
+  return (e.src?fetch(e.src).then(function(r){if(!r.ok)throw r.status;return r.text();}):Promise.resolve(e.textContent)).then(function(s){return s.replace(/(['"])data:[^'"]{20000,}\1/g,"''");});}
+function bgStart(){if(BGT.w||BGT.lock||BGT.err)return;BGT.lock=true;
+  bgText().then(function(s){var u=URL.createObjectURL(new Blob([BGW_PRE,s,BGW_POST],{type:'text/javascript'})),w=new Worker(u);
+    w.onerror=function(e){BGT.err=String(e&&e.message||'error').slice(0,160);bgKill();};
+    w.onmessage=function(e){var m=e.data;URL.revokeObjectURL(u);if(m.ok){brLoad();var o=JSON.parse(JSON.stringify(BR.st));delete o.me;w.postMessage({st:o,d:BGT.duty||0});BGT.ready=true;}else if(m.err){BGT.err=m.err;bgKill();}else if(m.st){BGT.pend=m.st;BGT.add=m.add;bgTake();}};
+    BGT.w=w;BGT.duty=0;}).then(null,function(e){BGT.err=String(e).slice(0,160);}).then(function(){BGT.lock=false;});}
+function bgKill(){if(BGT.w){try{BGT.w.terminate();}catch(e){}}BGT.w=null;BGT.ready=false;}
+/* 把背景練到的東西接進來：只換「大家共用」的部分，對你的記憶（me）和對戰場數不動。交火中先不接，等空檔。 */
+function bgTake(){if(!BGT.pend||(G.state==='play'&&!G.paused&&G.phase==='live'))return;var n;try{n=JSON.parse(BGT.pend);}catch(e){BGT.pend=null;return;}BGT.pend=null;brLoad();var S=BR.st,k;if((n.own||0)<=(S.own||0))return;
+  for(k in n)if(k!=='me'&&k!=='play')S[k]=n[k];BR.T=S.T;BR.best=S.best;BR.fromBg=true;brSave();}
+/* 每 0.5 秒由主迴圈呼叫一次，f＝這半秒的每秒張數。先量「沒在練」的張數當基準，再開始練；變慢就停下來看是不是它害的。 */
+function bgFps(f){var B=BGT;B.now=f;bgTake();var d=bgWant(),k=bgKey();
+  if(!d||B.off){bgPost(0);B.st=B.off?'auto':'off';B.t=0;B.n=0;return;}
+  if(!B.w){if(performance.now()>8000&&k==='menu'&&!B.err)bgStart();return;}
+  if(!B.ready)return;
+  if(B.key!==k){B.key=k;B.st='measure';B.t=0;B.sum=0;B.n=0;bgPost(0);return;}
+  if(SET.bg==='on'){B.st='run';bgPost(d);return;}   /* 一直開：不自動停 */
+  B.t+=0.5;
+  if(B.st==='off'||B.st==='auto'){B.st='measure';B.t=0;B.sum=0;B.n=0;bgPost(0);}
+  else if(B.st==='measure'){bgPost(0);if(B.t>1){B.sum+=f;B.n++;}if(B.n>=4){B.base=B.sum/B.n;B.st='run';B.t=0;B.low=0;bgPost(d);}}
+  else if(B.st==='run'){bgPost(d);if(B.t>1){B.fpsOn=B.fpsOn?B.fpsOn*0.9+f*0.1:f;B.low=f<B.base*0.85?B.low+1:Math.max(0,B.low-1);}
+    if(B.low>=4){B.st='check';B.t=0;B.sum=0;B.n=0;B.bad=f;bgPost(0);}}
+  else if(B.st==='check'){if(B.t>1){B.sum+=f;B.n++;}if(B.n>=4){var a=B.sum/B.n;
+      if(a>B.bad*1.08&&a>=B.base*0.9){B.strike++;B.st='rest';B.t=0;if(B.strike>=2){B.off=true;B.offT=Date.now();}}   /* 一停就變順＝是它害的：休息 3 分鐘；第二次就關到下次打開遊戲 */
+      else{B.base=a;B.st='run';B.t=0;B.low=0;}}}
+  else if(B.st==='rest'){if(B.t>=180){B.st='measure';B.t=0;B.sum=0;B.n=0;}}}
+function bgSay(){var B=BGT,n=(B.add||0).toLocaleString();if(SET.bg==='off')return '已關閉';if(B.err)return '這台裝置跑不起來，已停用（不影響遊戲）';
+  if(B.off)return '剛才會讓畫面變慢，已自動關閉，下次打開遊戲再試';var t={run:'正在練',measure:'準備中',check:'畫面變慢，先停下來看看',rest:'剛才變慢，休息 3 分鐘',off:'現在暫停'}[B.st]||'準備中';
+  if(SET.bg!=='on'&&(LOWEND||(navigator.hardwareConcurrency||4)<4))return '這台裝置比較慢，自動模式不練';return t+'。這次打開遊戲多練了 '+n+' 場';}
+function bgSet(){BGT.off=false;BGT.strike=0;BGT.err='';BGT.st='off';if(SET.bg==='off')bgKill();bgLbl();}
+function bgLbl(){var e=$('#bgStat');if(e){var t=bgSay();if(e.textContent!==t)e.textContent=t;}e=$('#ailStat');if(e){var u=ailSay();if(e.textContent!==u)e.textContent=u;}}
+document.addEventListener('visibilitychange',function(){if(document.hidden)bgPost(0);});
+/* —— 背景那一邊（只在 Web Worker 裡執行） —— */
+function bgMain(post,on,st){var duty=0,own0=0,lastP=0,run=false;TRN.on=true;
+  function send(){var S=BR.st,o={},k;for(k in S)if(k!=='me'&&k!=='play')o[k]=S[k];o.T=BR.T;o.best=TRN.ev?TRN.ev.keep:BR.best;post({st:JSON.stringify(brRound(o)),add:(S.own||0)-own0});}
+  function tick(){if(!duty){run=false;if((BR.st.own||0)>lastP){lastP=BR.st.own;send();}return;}run=true;var t0=performance.now();
+    try{trnStep(40);}catch(e){post({err:String(e&&e.stack||e).slice(0,160)});return;}
+    var el=performance.now()-t0;tick.a=(tick.a||0)+el;if(tick.a>6000){tick.a=0;lastP=BR.st.own;send();}
+    st(tick,Math.max(4,el*(1-duty)/duty));}
+  on(function(m){if(m.st){BR.ld=true;BR.st=m.st;BR.T=m.st.T;BR.best=m.st.best;own0=m.st.own||0;lastP=own0;}if(m.d!=null)duty=m.d;if(duty&&!run&&BR.st)tick();});
+  post({ok:1});}
+
+/* ================= 對戰統計傳給開發者（v5.0.6，預設關）=================
+   打 1v1 電腦時的走位、視角、開槍先在這台整理成統計，再寫到世界伺服器 pro/~ai<隨機編號>。一台裝置只有一格，每次蓋掉舊的，不會越積越多。
+   開發者讀完會在網站上的 ai-ack.json 寫「讀到什麼時候」，遊戲看到就把那之前的刪掉；超過 14 天的也刪；關掉開關就整格刪掉。
+   只上傳、不下載：這一格誰都能改，所以遊戲絕不會拿它來改電腦的打法。 */
+var AIL={t:0,sent:'',ok:0,busy:false,ackT:-1e9,why:''},AIL_ACK='https://nickenvsjcc-workspace.github.io/Red-Star-Fireline-Ultra/ai-ack.json';
+function ailOn(){return SET.ailog==='1';}
+function ailId(){var i=lsGet('rsf_aid');if(!i||!/^[a-z0-9]{10}$/.test(i)){i=acRid();try{lsSet('rsf_aid',i);}catch(e){}}return i;}
+function ailList(){try{var L=JSON.parse(lsGet('rsf_ails')||'[]');return Array.isArray(L)?L:[];}catch(e){return [];}}
+function ailKeep(L){try{lsSet('rsf_ails',JSON.stringify(L));}catch(e){}}
+function ailQ(a,q){if(!a.length)return null;a=a.slice().sort(function(x,y){return x-y;});return a[Math.min(a.length-1,Math.floor(a.length*q))];}
+function ailR(v,k){return v==null||v!==v?null:Math.round(v*k)/k;}
+/* 一場錄影 → 一小段統計。每格：[回合,x,z,左右視角,上下視角,左右鍵,前後鍵,旗標,血,對手x,對手z,對手血]，每 0.1 秒一格 */
+function ailSum(c,win){var D=c.d,i,o={t:Date.now(),map:c.map,w:c.w,lv:c.lv,win:win?1:0,rd:0,sec:Math.round(D.length/10)},f={n:0,v:0,st:0,cr:0,jp:0,sl:0,fi:0,ad:0,fl:0},q={n:0,v:0,st:0},re=[],er=[[],[],[],[]],fe=[],ds=[],tr=[],bu=[],ga=[],pk=[],lo={n:0,b:0},hit=0,took=0,cov={},s0=-1,sh=false,b0=-1,g0=-1,lm=0;
+  function dA(r){var a=Math.atan2(-(r[9]-r[1]),-(r[10]-r[2]))-r[3]/100;while(a>Math.PI)a-=TAU;while(a<-Math.PI)a+=TAU;return Math.abs(a)*57.296;}
+  for(i=1;i<D.length;i++){var a=D[i-1],r=D[i];if(r[0]!==a[0]){o.rd++;s0=-1;sh=false;b0=g0=-1;lm=0;continue;}
+    var dx=(r[1]-a[1])/10,dz=(r[2]-a[2])/10,v=Math.sqrt(dx*dx+dz*dz)*10,see=!!(r[7]&16),was=!!(a[7]&16),fire=!!(r[7]&1),fw=!!(a[7]&1);if(v>25)continue;
+    if(r[11]<a[11])hit+=a[11]-r[11];if(r[8]<a[8])took+=a[8]-r[8];
+    if(see){f.n++;f.v+=v;if(v<0.5)f.st++;if(r[7]&4)f.cr++;if(r[7]&8)f.jp++;if(r[7]&32)f.sl++;if(fire)f.fi++;if(r[7]&2)f.ad++;if(r[5]&&lm&&r[5]!==lm)f.fl++;if(r[5])lm=r[5];
+      if(!was){s0=i;sh=fw;}if(s0>=0){var k=i-s0;if(k===0||k===2||k===4||k===7)er[k===7?3:k/2].push(dA(r));if(fire&&!sh){sh=true;re.push(k/10);fe.push(dA(r));ds.push(Math.sqrt((r[9]-r[1])*(r[9]-r[1])+(r[10]-r[2])*(r[10]-r[2]))/10);}}
+      if(r[8]<40){var ex=r[9]-r[1],ez=r[10]-r[2],l=Math.sqrt(ex*ex+ez*ez)||1;lo.n++;if(dx*ex/l+dz*ez/l<-0.1)lo.b++;}}
+    else{if(was&&s0>=0){pk.push((i-s0)/10);s0=-1;}q.n++;q.v+=v;if(v<0.5)q.st++;var ty=Math.abs(r[3]-a[3])/100;if(ty>Math.PI)ty=TAU-ty;tr.push(ty*573);}
+    if(fire&&!fw){b0=i;if(g0>=0&&i-g0<15)ga.push((i-g0)/10);}if(!fire&&fw&&b0>=0){bu.push((i-b0)/10);g0=i;b0=-1;}
+    if(v<0.5){var ck=Math.round(r[1]/20)*2+','+Math.round(r[2]/20)*2;cov[ck]=(cov[ck]||0)+1;}}
+  o.rd++;var F=Math.max(1,f.n),Q=Math.max(1,q.n);
+  o.f=[ailR(f.n/10,1),ailR(f.v/F,10),ailR(f.st/F*100,1),ailR(f.cr/F*100,1),ailR(f.jp/F*100,1),ailR(f.sl/F*100,1),ailR(f.fi/F*100,1),ailR(f.ad/F*100,1),ailR(f.fl/F*10,100)];
+  o.q=[ailR(q.v/Q,10),ailR(q.st/Q*100,1),ailR(ailQ(tr,0.5),1),ailR(ailQ(tr,0.9),1)];
+  o.re=[ailR(ailQ(re,0.25),10),ailR(ailQ(re,0.5),10),ailR(ailQ(re,0.75),10),re.length];
+  o.er=er.map(function(x){return ailR(ailQ(x,0.5),10);}).concat([ailR(ailQ(fe,0.5),10)]);
+  o.ds=ailR(ailQ(ds,0.5),10);o.bu=[ailR(ailQ(bu,0.5),10),ailR(ailQ(bu,0.9),10),ailR(ailQ(ga,0.5),10)];o.pk=[pk.length,ailR(ailQ(pk,0.5),10)];
+  o.lo=[lo.n,lo.b];o.dm=[hit,took];o.sp=Object.keys(cov).sort(function(x,y){return cov[y]-cov[x];}).slice(0,4).map(function(k){return k+':'+Math.round(cov[k]/10);}).join(' ');return o;}
+function ailMatch(c,win){var L=ailList();L.push(ailSum(c,win));while(L.length>12)L.shift();ailKeep(L);if(ailOn())setTimeout(function(){ailPush(true);},1500);}
+function ailTel(){var T=null;try{T=(AC.pro&&AC.pro.tel)||JSON.parse(lsGet('rsf_tel')||'null');}catch(e){}return T?brRound(T):null;}
+function ailBody(){brLoad();var S=BR.st,lim=Date.now()-14*864e5,L=ailList().filter(function(m){return m&&m.t>lim;}),B=BGT,o={n:'ai',pts:-1,v:1,t:Date.now(),ver:APP_VER,dev:(touchMode?'touch':'desktop')+' '+(navigator.hardwareConcurrency||0)+'c '+screen.width+'x'+screen.height,
+    ai:{rounds:S.rounds,own:S.own||0,play:S.play||0,lv:ailvGet(),lvn:parseInt(lsGet('rsf_ailvn'),10)||0,cs:ailR(S.cs,1000),chg:S.chg||0,eps:S.eps,w:S.w,hist:(S.hist||[]).slice(-12),cu:(S.cu||[]).map(Math.round),cr:(S.cr||[]).map(Math.round)},
+    bg:{mode:SET.bg,st:B.st,off:!!B.off,strike:B.strike,add:B.add,base:ailR(B.base,1),on:ailR(B.fpsOn,1),now:ailR(B.now,1),err:B.err},m:L};
+  var T=ailTel();if(T)o.tel=T;while(JSON.stringify(o).length>9000&&o.m.length>1)o.m.shift();if(JSON.stringify(o).length>9000)delete o.tel;var s=JSON.stringify(o.m),k=0,i;for(i=0;i<s.length;i++)k=(k*31+s.charCodeAt(i))%1000003;o.ck=s.length+':'+k;return o;}
+function ailPath(){return 'pro/~ai'+ailId()+'.json';}
+function ailPush(force){if(!ailOn()||AIL.busy||!acCloud()||(typeof TEST!=='undefined'&&TEST&&!TRN.on))return Promise.resolve();
+  var o=ailBody(),key=o.ai.rounds+'|'+o.ck+'|'+o.ai.play+'|'+o.bg.st;if(!force&&key===AIL.sent)return Promise.resolve();AIL.busy=true;AIL.t=performance.now();
+  return acPut(ailPath(),o).then(function(){AIL.ok=Date.now();AIL.sent=key;AIL.why='';if(lsGet('rsf_rec')!=='1')try{lsDel('rsf_recd');}catch(e){}   /* 統計已經送到：原始錄影用完就刪 */
+    if(!ailOn())return ailDel();},function(e){AIL.why=typeof e==='number'?'伺服器回應 '+e:'連不上';}).then(function(){AIL.busy=false;bgLbl();});}
+function ailDel(){AIL.sent='';if(!acCloud())return Promise.resolve();return acFetch(ailPath(),{method:'DELETE'}).then(function(){AIL.ok=0;AIL.del='';try{lsDel('rsf_aidel');}catch(e){}},function(){try{lsSet('rsf_aidel','1');}catch(e){}});}
+/* 開發者讀過的就刪 */
+function ailAck(){if(!ailOn()||!window.fetch)return Promise.resolve();AIL.ackT=performance.now();return fetch(AIL_ACK+'?t='+Math.floor(Date.now()/60000),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(a){if(!a)return;var t=Math.max(+a[ailId()]||0,+a['*']||0),L=ailList(),K=L.filter(function(m){return m.t>t;});
+    if(K.length<L.length){ailKeep(K);return ailPush(true);}},function(){});}
+function ailSet(){if(ailOn()){try{lsDel('rsf_aidel');}catch(e){}ailPush(true);}else{ailKeep([]);ailDel();}bgLbl();}
+function ailSay(){if(!ailOn())return '目前關閉，什麼都不會傳';if(AIL.why)return '還沒傳成功（'+AIL.why+'），會自動再試';if(!AIL.ok)return '開啟中，準備傳送';var s=Math.round((Date.now()-AIL.ok)/1000);return '編號 '+ailId()+'，'+(s<60?'剛剛':Math.round(s/60)+' 分鐘前')+'更新，內有 '+ailList().length+' 場對戰';}
+if(!window.__rsfW){setInterval(function(){bgLbl();if(document.hidden)return;var n=performance.now();if(lsGet('rsf_aidel')==='1'&&!ailOn()&&n-AIL.t>60000){AIL.t=n;ailDel();}if(!ailOn())return;if(n-AIL.ackT>600000)ailAck();if(n-AIL.t>60000||!AIL.ok&&n-AIL.t>15000)ailPush();},2000);}
+
 /* ================= 主迴圈 ================= */
 var lastR=0,fpsN=0,fpsT=0,fpsEl=$('#fps');
 var PZ={drawn:false,st:''},GRID_ON=true;
@@ -4838,7 +4956,7 @@ function loop(t){
   if(rdt>0.25)rdt=0.016;
   var dt=Math.min(rdt,0.05);
   fpsN++;fpsT+=rdt;
-  if(fpsT>=0.5){if(SET.fps==='1')fpsEl.textContent=Math.round(fpsN/fpsT)+' FPS · '+cv.width+'×'+cv.height;window.__fps=fpsN/fpsT;fpsN=0;fpsT=0;}
+  if(fpsT>=0.5){if(SET.fps==='1')fpsEl.textContent=Math.round(fpsN/fpsT)+' FPS · '+cv.width+'×'+cv.height;window.__fps=fpsN/fpsT;try{bgFps(fpsN/fpsT);}catch(e){}fpsN=0;fpsT=0;}
   adapt(rdt);
   if(G.state==='play'&&!G.paused){pollPads();var n=TSPEED;while(n-->0&&G.state==='play')step(dt);}
   if(NET.on)netTick(rdt);
@@ -4878,7 +4996,7 @@ function sha256(str){
 
 var AC={pro:null,id:null,h:null,u:null,uk:null,board:{w:null,l:null},tab:'w',cloudOK:null,busy:false,boardT:0};
 var AC_KEY='rsf_acct_v1',AC_SESS='rsf_sess_v1',AC_PEP='redstar-fireline|acct|v1|';
-var APP_VER='v5.0.5';
+var APP_VER='v5.0.6';
 /* ---------- 段位：每 300 分一個段位，每段位分 III／II／I 三級（每級 100 分），大師不分級 ---------- */
 /* ---------- 等級：每場都有經驗值（練習也有），升一級要的經驗值逐級增加 ---------- */
 function lvNeed(lv){return 150+50*lv;}
@@ -5314,7 +5432,7 @@ function gLinkGo(){
 }
 /* ---------- 每場結束記錄戰績、排位分、經驗值、每日任務 ---------- */
 function acRecord(){
-  telEnd();recEnd();
+  telEnd();recEnd(G.score[0]>G.score[1]);
   if(!AC.pro||TEST||(G.two&&!G.rk))return null;
   var p=AC.pro,me=G.players[0],op=G.players[1],win=G.tm?G.score[me.team]>G.score[1-me.team]:G.score[0]>G.score[1],mk=G.rk?'r':(G.event?'e':'c');
   var before=p.pts,rp=0,why,shield=false,eco=null;
@@ -8215,5 +8333,5 @@ window.__opnOK=1;if(/[?&]train=1/.test(QS))setTimeout(function(){try{trnOpen();}
   go();var n=0,t=setInterval(function(){n++;go();if((AUD&&AUD.state==='running'&&MUS.src)||n>40)clearInterval(t);},250);
   ['touchstart','pointerup','click','mousedown'].forEach(function(ev){document.addEventListener(ev,function(){if(!AUD||AUD.state!=='running')go();},true);});})();if(gateWanted()&&SET.intro!=='0')opnStart(opnAfter);else{$('#opnT').style.display='none';document.body.classList.remove('opnHide');opnAfter();}
 acRender();acBoards();acPing().then(null,function(){});pwaUI();
-requestAnimationFrame(loop);
+if(window.__rsfW)bgMain(__post,__on,__st);else requestAnimationFrame(loop);
 })();

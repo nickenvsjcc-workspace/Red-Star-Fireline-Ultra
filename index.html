@@ -1679,6 +1679,7 @@ html.fhx body{position:fixed!important;left:0;top:0;width:100%;height:var(--fh)!
 #trn section>h3:first-child{margin-top:0}
 .trnH{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .trnSum{opacity:.8;font-size:14px;margin-top:4px}
+.setbox .sbL small.sbNow{color:#B4371A;opacity:1}
 .trnB{display:flex;gap:10px;flex-wrap:wrap}
 #trn button,.trnIn{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid rgba(236,236,230,.35);background:transparent;color:#ECECE6;cursor:pointer}
 #trn #trnGo{background:#F97657;border-color:#F97657;color:#20213F}
@@ -1731,7 +1732,7 @@ html.fhx body{position:fixed!important;left:0;top:0;width:100%;height:var(--fh)!
 
 <div id="menu" class="ov show"><div class="panel">
   <h1 class="logo"><span class="b">赤星</span><span class="o">火線</span><span class="by">By Nicken and Justin</span></h1>
-  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v5.0.5</div>
+  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v5.0.6</div>
   <button class="acChip" id="acChip">登入／建立帳號</button>
   <div class="modes m3">
     <button class="mode sq k1" id="goC">經典模式<br><small>原本的 1v1 對戰</small></button>
@@ -1770,6 +1771,8 @@ html.fhx body{position:fixed!important;left:0;top:0;width:100%;height:var(--fh)!
       <div class="row"><div class="sbL"><label>・槍的擺動</label><small>轉視角、走路時手上的槍跟著晃</small></div><div class="seg" data-k="vmSway"><b data-v="1">開</b><b data-v="0">關</b></div></div>
       <div class="row"><div class="sbL"><label>記錄操作資料</label><small>匿名統計你怎麼轉視角、多快開槍、怎麼走位（不含位置和聊天），之後拿來訓練電腦打得更像真人</small></div><div class="seg" data-k="tel"><b data-v="1">開</b><b data-v="0">關</b></div></div>
       <div class="row"><div class="sbL"><label>AI 訓練場</label><small>讓電腦自己對打、自己學，可以開著掛機。練出來的打法會用在電腦等級 1–1000</small></div><button type="button" class="trnIn" onclick="location.href=location.pathname+'?train=1'">打開</button></div>
+      <div class="row"><div class="sbL"><label>背景練習</label><small>你在選單或打電腦時，電腦對手在背後繼續互相對打、學習。「自動」遇到畫面變慢會自己停，手機和平板開打時也會停</small><small class="sbNow" id="bgStat"></small></div><div class="seg" data-k="bg"><b data-v="auto">自動</b><b data-v="on">一直開</b><b data-v="off">關</b></div></div>
+      <div class="row"><div class="sbL"><label>把對戰統計傳給開發者</label><small>打 1v1 電腦後，把你的走位、視角、開槍整理成統計，和練習進度一起放到世界伺服器，用來把電腦調得更像真人。不含名字和帳號，但那個伺服器任何人都讀得到。讀完就刪，關掉也會立刻刪除</small><small class="sbNow" id="ailStat"></small></div><div class="seg" data-k="ailog"><b data-v="1">開</b><b data-v="0">關</b></div></div>
       <div class="row"><div class="sbL"><label>介面動態效果</label><small>選單文字進場、偵測框和掃描線；關掉比較省電</small></div><div class="seg" data-k="motion"><b data-v="1">開</b><b data-v="0">關</b></div></div>
       <div class="row"><div class="sbL"><label>顯示 FPS</label><small>在右上角顯示每秒畫面數</small></div><div class="seg" data-k="fps"><b data-v="1">開</b><b data-v="0">關</b></div></div>
     </div>
@@ -2167,7 +2170,7 @@ html.fhx body{position:fixed!important;left:0;top:0;width:100%;height:var(--fh)!
     setInterval(function(){var v=window.__mv.speed();document.getElementById('mvSp').textContent='速度 '+v.toFixed(2)+' m/s';},120);}
   go();})();
 </script>
-<script src="js/g1.js?v=5.0.5"></script>
-<script src="js/g2.js?v=5.0.5"></script>
+<script src="js/g1.js?v=5.0.6"></script>
+<script src="js/g2.js?v=5.0.6"></script>
 </body>
 </html>
