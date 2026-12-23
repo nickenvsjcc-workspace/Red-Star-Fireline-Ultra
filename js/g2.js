@@ -4283,7 +4283,7 @@ function render(){
       if(!LB.rc||nowL-LB.rt>400){LB.rt=nowL;var fe=document.getElementById('lbGrid'),fr=fe?fe.getBoundingClientRect():null,iw=window.innerWidth||1,ih=vH()||1;LB.rc=(fr&&fr.width>20)?[(fr.left+fr.width/2)/iw*2-1,fr.width/ih]:[0,0.7];
         var inf=document.getElementById('lbInf');if(inf)inf.textContent='CONF '+(0.94+Math.sin(nowL/900)*0.03).toFixed(2)+' · '+(WEAP[cfVis(a.w,a.msk[a.w])]||WEAP[a.w]).name;}
       var asp=cw/ch,mo_=SET.motion!=='0',tt_=!document.getElementById('menu').classList.contains('show'),go_=LB.go?clamp((nowL-LB.go)/1250,0,1):0;
-      if(LB.mn!==!tt_){LB.mn=!tt_;document.body.classList.toggle('mnOn',!tt_);}
+      if(LB.mn!==!tt_){LB.mn=!tt_;document.body.classList.toggle('mnOn',!tt_);LB.rt=0;}
       var tx_=tt_?0:LB.rc[0],ts_=tt_?(asp<0.9?1.5:0.92):clamp(0.74/LB.rc[1],1.24,2.2),ty_=tt_?(asp<0.9?0.12:-0.10):(ts_>1.3?0:0.03),dl_=Math.min(0.25,(nowL-(LB.lt||nowL))/1000),k_=(LB.sx==null||!mo_)?1:1-Math.exp(-dl_*3.2);LB.lt=nowL;
       LB.sx=(LB.sx||0)+(tx_-(LB.sx||0))*k_;LB.sp=(LB.sp||ts_)+(ts_-(LB.sp||ts_))*k_;LB.sy=(LB.sy||0)+(ty_-(LB.sy||0))*k_;var sp_=LB.sp*(1-0.55*go_*go_);
       gl.viewport(0,0,cw,ch);gl.scissor(0,0,cw,ch);
@@ -5001,7 +5001,7 @@ function sha256(str){
 
 var AC={pro:null,id:null,h:null,u:null,uk:null,board:{w:null,l:null},tab:'w',cloudOK:null,busy:false,boardT:0};
 var AC_KEY='rsf_acct_v1',AC_SESS='rsf_sess_v1',AC_PEP='redstar-fireline|acct|v1|';
-var APP_VER='v5.0.8';
+var APP_VER='v5.0.9';
 /* ---------- 段位：每 300 分一個段位，每段位分 III／II／I 三級（每級 100 分），大師不分級 ---------- */
 /* ---------- 等級：每場都有經驗值（練習也有），升一級要的經驗值逐級增加 ---------- */
 function lvNeed(lv){return 150+50*lv;}
@@ -5077,19 +5077,35 @@ function acPush(){if(!acCloud()||!AC.id||!AC.pro)return;var id=AC.id,pro=AC.pro;
 function acPick(a,b){a=acFix(a);b=acFix(b);if(!a)return b;if(!b)return a;if(a.mp!==b.mp)return a.mp>b.mp?a:b;return a.t>=b.t?a:b;}
 /* ---------- 登入、建立帳號、登出 ---------- */
 /* v5.0.8 標題畫面：沒登入 → 「登入」（點了才開登入頁）；登入過 → 一行小字＋「開始遊戲」→ 播動畫 → 主選單 */
-var TTL={on:false,guest:false,busy:false},LAUNCH_SRC='';   /* 開始遊戲的動畫檔（之後放這裡，例如 'launch.mp4'）；空的就用鏡頭往前推的過場 */
+var TTL={on:false,guest:false,busy:false};
 function ttRender(){var p=AC.pro,rd=!!p||TTL.guest;$('#ttGo').textContent=rd?'開始遊戲':'登入';
   $('#ttWho').innerHTML=p?'已登入：'+acEsc(p.n)+'<button type="button" id="ttSw">切換帳號</button>':(TTL.guest?'訪客，戰績不會保存<button type="button" id="ttSw">登入</button>':'');$('#ttVer').textContent=APP_VER;
   var b=$('#ttSw');if(b)b.addEventListener('click',function(e){e.stopPropagation();if(AC.pro){TTL.guest=false;acLogout();}else lgShow();});}
-function ttShow(){TTL.on=true;TTL.busy=false;['#menu','#login'].forEach(function(x){$(x).classList.remove('show');});ttRender();$('#title').classList.remove('go');$('#title').classList.add('show');LB.z0=1;}
+function ttShow(){TTL.on=true;TTL.busy=false;['#menu','#login'].forEach(function(x){$(x).classList.remove('show');});ttRender();$('#title').classList.remove('go');$('#title').classList.add('show');document.body.classList.add('ttOn');}
 function ttGo(){if(TTL.busy)return;if(!AC.pro&&!TTL.guest){lgShow();return;}
   TTL.busy=true;initAudio();goFull(true);sfx('card',true);var done=function(){if(!TTL.on)return;TTL.on=false;LB.go=0;$('#title').classList.remove('show');$('#menu').classList.add('show');ktLogo($('#menu .logo'));cvLock($('#menu'));};
-  $('#title').classList.add('go');
-  if(LAUNCH_SRC){var v=document.createElement('video');v.className='ttVid';v.playsInline=true;v.src=LAUNCH_SRC;var end=function(){if(!v)return;var x=v;v=null;done();x.classList.add('out');setTimeout(function(){x.remove();},700);};
-    v.addEventListener('ended',end);v.addEventListener('error',end);v.addEventListener('click',end);document.body.appendChild(v);var pr=v.play();if(pr&&pr.catch)pr.catch(end);setTimeout(function(){if(v&&!v.currentTime)end();},6000);return;}
-  LB.go=performance.now();setTimeout(done,SET.motion==='0'?50:1250);}
+  $('#title').classList.add('go');document.body.classList.remove('ttOn');LB.go=performance.now();
+  setTimeout(function(){bootRun(done);},SET.motion==='0'?0:650);}
+/* v5.0.9 進入遊戲：太陽系載入畫面。每一行都是真的在做的事，做完才寫結果；最後淡出到主選單 */
+function bootRun(done){
+  var el=document.createElement('div');el.id='boot';el.setAttribute('role','status');el.innerHTML='<div class="orb" aria-hidden="true"><i class="su"></i><i class="o o1"><b></b></i><i class="o o2"><b></b></i><i class="o o3"><b></b></i><i class="o o4"><b></b></i></div><div class="btR"><div class="btLog"></div></div>';
+  var R=el.querySelector('.btR'),log=el.querySelector('.btLog'),bar=document.createElement('div');bar.className='btBar';bar.innerHTML='<i></i>';bar.style.marginTop='1.2em';R.appendChild(bar);document.body.appendChild(el);void el.offsetWidth;el.classList.add('in');
+  var W=function(ms){return new Promise(function(ok){setTimeout(ok,ms);});},lim=function(p,ms){return Promise.race([p,W(ms).then(function(){throw 'timeout';})]);},num=function(v){return (+v||0).toLocaleString();};
+  var cloud=!!acCloud(),S=[
+    ['連線世界伺服器',function(){if(!cloud)throw 0;return lim(acPing(),5000).then(function(){return '世界伺服器已連線';});},'連不上世界伺服器，先用這台裝置的紀錄'],
+    ['讀取帳號',function(){var p=AC.pro;return p?p.n+'，Lv '+lvOf(p.xp).lv+'，'+rankName(p.pts):'訪客模式，戰績不會保存';},'帳號讀取失敗'],
+    ['讀取世界排名',function(){if(!cloud||AC.cloudOK===false)throw 0;var t0=performance.now();acBoards();return lim(new Promise(function(ok){(function f(){if(AC.board.w)ok();else if(performance.now()-t0<4500)setTimeout(f,80);})();}),4500).then(function(){var n=acPos(AC.board.w);return n?'世界排名第 '+n+' 名，共 '+AC.board.w.length+' 人':'世界排名共 '+AC.board.w.length+' 人';});},'這次讀不到世界排名'],
+    ['查看有沒有人在配對',function(){if(!cloud||AC.cloudOK===false)throw 0;return lim(new Promise(function(ok){mqList(ok);}),3500).then(function(L){if(!L)throw 0;return L.length?'現在有 '+L.length+' 位玩家正在配對':'現在沒有其他人在配對';});},'這次查不到配對狀況'],
+    ['準備槍模',function(){var L=[];lbBases().forEach(function(w){L.push(w);});SHOP.forEach(function(it){if(it.k==='ms')L.push(it.w+'@'+it.m);});var i=0;return new Promise(function(ok){(function f(){var t=performance.now();while(i<L.length&&performance.now()-t<12){try{shopIcon(L[i]);}catch(e){}i++;}if(i<L.length)setTimeout(f,0);else ok(L.length+' 把槍模準備好了');})();});},'部分槍模要用到時才載入'],
+    ['喚醒電腦對手',function(){brLoad();return '電腦對手已就位，練過 '+num(BR.st.rounds)+' 場';},'電腦對手用基本打法'],
+    ['載入音樂',function(){musLoad();var t0=performance.now();return new Promise(function(ok,no){(function f(){if(MUS.buf)ok('音樂載入完成');else if(MUS.failed||performance.now()-t0>4000)no(0);else setTimeout(f,80);})();});},'音樂晚一點再播']];
+  var k=0,line=function(t,c){var d=document.createElement('div');d.className=c||'';var sp=document.createElement('span');sp.textContent=t;d.appendChild(sp);log.appendChild(d);while(log.children.length>7)log.removeChild(log.firstChild);return d;},prog=function(v){var b=bar.firstChild;b.style.webkitTransform=b.style.transform='scaleX('+v+')';};
+  var fin=function(){line('準備完成'+(AC.pro?'，歡迎回來，'+AC.pro.n:''),'now');prog(1);setTimeout(function(){done();el.classList.remove('in');setTimeout(function(){el.remove();},500);},700);};
+  (function next(){if(k>=S.length){fin();return;}var s=S[k],d=line(s[0]+'…','now'),t0=performance.now();
+    W(30).then(function(){return s[1]();}).then(function(r){return [r,''];},function(){return [s[2],'bad'];}).then(function(r){return W(Math.max(0,330-(performance.now()-t0))).then(function(){d.className=r[1];d.firstChild.textContent=r[0];k++;prog(k/(S.length+1));next();});});})();
+}
 $('#ttGo').addEventListener('click',ttGo);
-function lgShow(){$('#title').classList.remove('show');['#menu','#clMenu','#evMenu','#roomOv','#setBox'].forEach(function(id){$(id).classList.remove('show');});$('#setBox').classList.remove('open');$('#setBtn').classList.remove('on');UP=null;GNEW=null;lgTab('in');ktLogo($('#login .logo'));cvLock($('#login'));if(acCloud()&&AC.cloudOK!==true)acPing().then(null,function(){});['#lgUser','#lgPw','#lgUser2','#lgName','#lgPw2','#lgPw3','#upName'].forEach(function(s){$(s).value='';});$$('.lgEye').forEach(function(c){c.checked=false;lgEye(c);});lgErr('');lgBusy(false);$('#login').classList.add('show');}
+function lgShow(){$('#title').classList.remove('show');document.body.classList.remove('ttOn');['#menu','#clMenu','#evMenu','#roomOv','#setBox'].forEach(function(id){$(id).classList.remove('show');});$('#setBox').classList.remove('open');$('#setBtn').classList.remove('on');UP=null;GNEW=null;lgTab('in');ktLogo($('#login .logo'));cvLock($('#login'));if(acCloud()&&AC.cloudOK!==true)acPing().then(null,function(){});['#lgUser','#lgPw','#lgUser2','#lgName','#lgPw2','#lgPw3','#upName'].forEach(function(s){$(s).value='';});$$('.lgEye').forEach(function(c){c.checked=false;lgEye(c);});lgErr('');lgBusy(false);$('#login').classList.add('show');}
 function lgHide(){$('#login').classList.remove('show');if(TTL.on){TTL.guest=!AC.pro;ttShow();return;}$('#menu').classList.add('show');ktLogo($('#menu .logo'));cvLock($('#menu'));}
 function lgTab(t){$$('#lgSeg b').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===t);});
   var sub=t==='gnew'||t==='up';
@@ -5632,9 +5648,9 @@ function rkMig(p){
   return p;
 }
 /* v4.1.7 作者贈送：JC、Beta 各 100,000 金幣（每個帳號只會加一次） */
-var GIFTS=[{id:'g20261219',to:['5ucrqzras8','jmzptt6hwm'],coin:100000}];
-function giftCheck(){try{ssSettle();}catch(e){}var p=AC.pro;if(!p||!AC.id)return;var got=false;GIFTS.forEach(function(g){if(g.to.indexOf(AC.id)<0||String(p.gf||'').indexOf(g.id+',')>=0)return;p.gf=String(p.gf||'')+g.id+',';p.coin=(+p.coin||0)+g.coin;got=g;});
-  if(got){p.t=Date.now();var d=acLoad();d.pro[AC.id]=p;acSave(d);acPush();setTimeout(function(){toast('收到作者贈送的 '+got.coin.toLocaleString()+' 金幣！');},600);}}
+var GIFTS=[{id:'g20261219',to:['5ucrqzras8','jmzptt6hwm'],coin:100000},{id:'g20261223',to:['5ucrqzras8','jmzptt6hwm'],coin:0,rc:100000}];
+function giftCheck(){try{ssSettle();}catch(e){}var p=AC.pro;if(!p||!AC.id)return;var got=false;GIFTS.forEach(function(g){if(g.to.indexOf(AC.id)<0||String(p.gf||'').indexOf(g.id+',')>=0)return;p.gf=String(p.gf||'')+g.id+',';p.coin=(+p.coin||0)+(g.coin||0);p.rc=(+p.rc||0)+(g.rc||0);got=g;});
+  if(got){p.t=Date.now();var d=acLoad();d.pro[AC.id]=p;acSave(d);acPush();setTimeout(function(){toast('收到作者贈送的 '+(got.rc?got.rc.toLocaleString()+' 排位幣':got.coin.toLocaleString()+' 金幣')+'！');},600);}}
 function acSaveMe(){if(!AC.pro)return;var d=acLoad();d.pro[AC.id]=AC.pro;acSave(d);acPush();acRender();}
 function myTitle(lv){var t=AC.pro&&AC.pro.eq&&AC.pro.eq.t;return t||titleOf(lv);}
 /* ---------- 獎池：存在世界伺服器 pro/~pool（排行榜會略過它）；連不上時先記在這台裝置 ---------- */

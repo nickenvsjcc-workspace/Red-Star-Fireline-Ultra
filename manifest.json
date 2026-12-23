@@ -1,12 +1,12 @@
 {
- "version": "5.0.8",
- "generated": "2026-12-23T14:38:51.147Z",
+ "version": "5.0.9",
+ "generated": "2026-12-23T14:53:47.361Z",
  "algorithm": "sha256",
  "files": [
   {
    "path": "DEVELOPMENT_STATUS.md",
-   "size": 43514,
-   "sha256": "bb412a1e7aa36868b56d8ea53ebbd16ebe8c192084dc62d22f41cfb2a54b67b5"
+   "size": 44519,
+   "sha256": "0b241837d89a6b73b21161544b60eba58ecb99944ef24c07f85ee92055d67adb"
   },
   {
    "path": "HANDOFF_CHARACTER.md",
@@ -50,8 +50,8 @@
   },
   {
    "path": "index.html",
-   "size": 266405,
-   "sha256": "edbd3969fb8ff32a7d47ac4e5e96ffed005454d82b0aa311484fa5a7f2fb7915"
+   "size": 273053,
+   "sha256": "33c8fdae7e2689ee36b765ddf7c5de7035bc0b3a0eb22540c3fb9c55cca879ab"
   },
   {
    "path": "js/g1.js",
@@ -60,8 +60,8 @@
   },
   {
    "path": "js/g2.js",
-   "size": 5827564,
-   "sha256": "b72de107a160a69f2cada0f8ed120e3e08d6645e2e8d0249561a5b890ead8da4"
+   "size": 5831099,
+   "sha256": "6c3648d90f07e0730da18404086cbb4a2de95471f248c32994b6418fd874e6fe"
   },
   {
    "path": "menu-theme.m4a",
@@ -269,5 +269,5 @@
    "sha256": "30ce2efa1c0f6ebb2ced4826466691d87fd29374bfd4748eda0941e5d7798b26"
   }
  ],
- "sha256": "18996f404dcff7ee09cbf3ada044229d9f5bc353215c0458d55b9b965ba3e195"
+ "sha256": "f8aa4bd0ec962a6cd7794063254ac01eaa6287eb994ffdd9a722d44108538d77"
 }

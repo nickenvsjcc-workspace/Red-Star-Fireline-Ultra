@@ -1689,6 +1689,39 @@ body.lbGl:not(.mnOn) #lbGrid{visibility:hidden}
 #rkCancel{color:var(--bone)!important;border-color:rgba(236,236,230,.35)!important;background:none!important}
 .ov.pg .shRail .s2Rl.on{background:#F97657!important;border-color:#F97657!important;color:#20213F!important}.ov.pg .shRail .s2Rl.on *{color:#20213F!important}
 
+/* ===== v5.0.9 ===== */
+/* 開場：只有黑底白字 */
+#opnT .orb{display:none!important}#opnT .opnS{top:50%}
+/* 電腦視覺：主選單的格線加回來；標題畫面也鎖定角色 */
+#lbGrid{border-color:rgba(236,236,230,.16)!important;
+  background:linear-gradient(rgba(236,236,230,.11) 1px,transparent 1px) 50% 100%/calc(8*var(--u)) calc(8*var(--u)),linear-gradient(90deg,rgba(236,236,230,.11) 1px,transparent 1px) 50% 100%/calc(8*var(--u)) calc(8*var(--u)),linear-gradient(rgba(236,236,230,.045) 1px,transparent 1px) 50% 100%/calc(2*var(--u)) calc(2*var(--u)),linear-gradient(90deg,rgba(236,236,230,.045) 1px,transparent 1px) 50% 100%/calc(2*var(--u)) calc(2*var(--u))!important}
+body.lbGl.ttOn:not(.mnOn) #lbGrid{visibility:visible;left:50%;right:auto;width:calc(46*var(--u));margin-left:calc(-23*var(--u));top:12vh;bottom:43vh;background:none!important;-webkit-animation:cvLockIn .9s cubic-bezier(.2,.8,.2,1) both;animation:cvLockIn .9s cubic-bezier(.2,.8,.2,1) both}
+@media (max-height:520px){body.lbGl.ttOn:not(.mnOn) #lbGrid{top:10vh;bottom:56vh;width:calc(24*var(--u));margin-left:calc(-12*var(--u))}}
+@-webkit-keyframes cvLockIn{from{opacity:0;-webkit-transform:scale(1.35)}to{opacity:1;-webkit-transform:none}}@keyframes cvLockIn{from{opacity:0;transform:scale(1.35)}to{opacity:1;transform:none}}
+body.lbGl.ttOn:not(.mnOn) #lbGrid em{display:none}
+/* 自己那一列、分頁鈕、捲軸：深色面板上要看得見 */
+#menu.lby .lbPane{color-scheme:dark;scrollbar-width:thin;scrollbar-color:rgba(236,236,230,.28) transparent}
+#menu.lby .lbPane::-webkit-scrollbar,#menu.lby .lbL::-webkit-scrollbar{width:8px}#menu.lby .lbPane::-webkit-scrollbar-track,#menu.lby .lbL::-webkit-scrollbar-track{background:transparent}#menu.lby .lbPane::-webkit-scrollbar-thumb,#menu.lby .lbL::-webkit-scrollbar-thumb{background:rgba(236,236,230,.24);border-radius:4px}
+#menu.lby .acList .r{border-color:var(--line)!important}
+#menu.lby .acList .r.me{background:rgba(249,118,87,.16)!important;box-shadow:inset 3px 0 0 #F97657}
+#menu.lby .acList .r .n,#menu.lby .acList .r .tr,#menu.lby .acList .r small{color:rgba(236,236,230,.62)!important}
+#menu.lby .acTabs{background:transparent;box-shadow:inset 0 0 0 1px rgba(236,236,230,.22)}
+#menu.lby .lbPane .acTabs b{color:rgba(236,236,230,.72)}#menu.lby .lbPane .acTabs b.on{background:var(--bone);color:#20213F!important}
+#menu.lby .lbPane .cre{background:#F97657;color:#20213F!important}
+/* 進入遊戲：太陽系載入畫面，下面一行一行回報進度 */
+#boot{position:fixed;left:0;top:0;right:0;bottom:0;z-index:74;background:#121326;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(5*var(--u));opacity:0;transition:opacity .45s ease;color:#ECECE6;-webkit-user-select:none;user-select:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#boot.in{opacity:1}#boot .orb{--ow:calc(44*var(--u));margin:0;flex:none}
+.btLog{width:min(86vw,440px);height:calc(5*1.9em);font-size:max(14px,calc(1.8*var(--u)));line-height:1.9;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;-webkit-mask-image:linear-gradient(transparent 0,#000 34%);mask-image:linear-gradient(transparent 0,#000 34%)}
+.btLog div{display:flex;gap:.8em;white-space:nowrap;color:rgba(236,236,230,.5);-webkit-animation:abIn .3s ease both;animation:abIn .3s ease both}
+.btLog div:before{content:'';flex:none;width:.5em;height:.5em;margin-top:.7em;border-radius:50%;background:rgba(236,236,230,.35)}
+.btLog div.now{color:#ECECE6}.btLog div.now:before{background:#F97657;-webkit-animation:btP 1s ease-in-out infinite;animation:btP 1s ease-in-out infinite}
+.btLog div.bad{color:#F9A58E}.btLog div.bad:before{background:#F9A58E}
+.btLog span{overflow:hidden;text-overflow:ellipsis}
+@-webkit-keyframes btP{50%{-webkit-transform:scale(.45)}}@keyframes btP{50%{transform:scale(.45)}}
+.btBar{width:min(86vw,440px);height:2px;background:rgba(236,236,230,.14);margin-top:calc(-2.6*var(--u))}.btBar i{display:block;height:2px;width:100%;background:#F97657;-webkit-transform:scaleX(0);transform:scaleX(0);-webkit-transform-origin:0 50%;transform-origin:0 50%;transition:-webkit-transform .4s ease,transform .4s ease}
+@media (max-height:520px){#boot{flex-direction:row;gap:calc(8*var(--u))}#boot .orb{--ow:calc(46*var(--u))}.btLog,.btBar{width:min(44vw,400px)}}
+.cre{color:#fff!important}#menu.lby .lbPane .cre{color:#20213F!important}
+#rkBadge{color:#14152B!important}.bpBdg{color:#14152B!important}.bpBtn.alt:disabled{opacity:1!important;color:#5D5E73!important}#resS span,#resS b{color:#B4371A}
 /* v5.0.5 整頁版面（DESIGN.md）：商店、通行證、技能、排位、模式選單、說明、房間、按鍵設定、選地圖、選武器
    一律鋪滿整個畫面；上方一條全寬導覽列，左邊固定是返回鍵，標題和頁籤對齊同一條線；內容直接放在紙白底上、置中、內部限寬 */
 .ov.pg{background:#ECECE6;flex-direction:column;align-items:stretch;justify-content:flex-start}
@@ -1801,7 +1834,7 @@ html.fhx body{position:fixed!important;left:0;top:0;width:100%;height:var(--fh)!
 <p class="abBy">製作：Nicken and Justin</p>
 </div></main>
 <noscript><style>#opnT{display:none!important}</style><div style="padding:24px;color:#ECECE6;font:16px/1.6 sans-serif"><h1>赤星火線 Ultra（RED STAR FIRELINE）</h1><p>免安裝、用瀏覽器打開就能玩的第一人稱射擊遊戲：排位 5v5、經典 1v1、應變措施模式，支援手機、平板觸控與手把。這個遊戲需要開啟 JavaScript 才能執行。</p></div></noscript>
-<canvas id="opnC"></canvas><div id="opnT"><div class="opnS in" id="opnS1"><b>nicken.v.s.jcc</b><span>video games studio</span></div><div class="orb" role="img" aria-label="載入中"><i class="su"></i><i class="o o1"><b></b></i><i class="o o2"><b></b></i><i class="o o3"><b></b></i><i class="o o4"><b></b></i></div></div><script>setTimeout(function(){if(!window.__opnOK){document.body.classList.remove("opnHide");var t=document.getElementById("opnT");if(t)t.style.display="none";}},20000);</script>
+<canvas id="opnC"></canvas><div id="opnT"><div class="opnS in" id="opnS1"><b>nicken.v.s.jcc</b><span>video games studio</span></div></div><script>setTimeout(function(){if(!window.__opnOK){document.body.classList.remove("opnHide");var t=document.getElementById("opnT");if(t)t.style.display="none";}},20000);</script>
 
 <div id="lbGrid"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><b id="lbTag">DETECT · CHARACTER</b><em id="lbInf"></em></div>
 <canvas id="cv"></canvas>
@@ -1813,7 +1846,7 @@ html.fhx body{position:fixed!important;left:0;top:0;width:100%;height:var(--fh)!
 
 <div id="menu" class="ov show"><div class="panel">
   <h1 class="logo"><span class="b">赤星</span><span class="o">火線</span><span class="by">By Nicken and Justin</span></h1>
-  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v5.0.8</div>
+  <div class="tagl">RED STAR FIRELINE · 1v1 競技射擊 · v5.0.9</div>
   <button class="acChip" id="acChip">登入／建立帳號</button>
   <div class="modes m3">
     <button class="mode sq k1" id="goC">經典模式<br><small>原本的 1v1 對戰</small></button>
@@ -2200,15 +2233,27 @@ html.fhx body{position:fixed!important;left:0;top:0;width:100%;height:var(--fh)!
     var W=0,H=0,dpr=1,last=0,on=false,T=[],B=[];
     function rs(){dpr=Math.min(1.5,window.devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);}
     function rnd(a,b){return a+Math.random()*(b-a);}
-    /* v5.0.8 平塗太陽系：[軌道半徑, 行星半徑, 顏色, 繞一圈秒數, 起始角度] */
-    var PL=[[.13,.011,'#E9C46A',26,1.1],[.21,.015,'#3FA7F5',44,3.4],[.30,.020,'#F97657',70,5.3],[.44,.034,'#C9A27A',140,2.2],[.60,.028,'#ECECE6',230,4.1]];
-    function draw(now){var t=now/1000,mo=!(window.__motion&&!window.__motion());if(!mo)t=12;
-      x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle='#121326';x.fillRect(0,0,W,H);var S=Math.max(W*.62,H),cx=W*.84,cy=H*.80;
-      x.lineWidth=1;PL.forEach(function(p){x.beginPath();x.arc(cx,cy,p[0]*S*1.35,0,6.2832);x.strokeStyle='rgba(236,236,230,.10)';x.stroke();});
-      x.beginPath();x.arc(cx,cy,S*.045,0,6.2832);x.fillStyle='#fff';x.fill();
-      PL.forEach(function(p,k){var a=p[4]-t/p[3]*6.2832,r=p[0]*S*1.35,px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r,q=p[1]*S;x.beginPath();x.arc(px,py,q,0,6.2832);x.fillStyle=p[2];x.fill();
-        if(k===1){var m=-t/6*6.2832;x.beginPath();x.arc(px+Math.cos(m)*q*2,py+Math.sin(m)*q*2,q*.27,0,6.2832);x.fillStyle='#ECECE6';x.fill();}
-        if(k===4){x.beginPath();x.ellipse(px,py,q*1.9,q*.55,-.38,0,6.2832);x.strokeStyle='#ECECE6';x.lineWidth=1.5;x.stroke();x.lineWidth=1;}});}
+    for(var i=0;i<5;i++)T.push({x:rnd(.08,.92),y:rnd(.18,.9),w:rnd(.07,.13),h:rnd(.08,.16),vx:rnd(-.006,.006),vy:rnd(-.004,.004),id:i+1,c:rnd(.71,.98)});
+    for(var j=0;j<9;j++){var a=rnd(0,6.283),r=rnd(.15,.95);B.push({a:a,r:r,t:0});}
+    function draw(now){var t=now/1000,mo=!(window.__motion&&!window.__motion());if(!mo)t=3.2;
+      x.setTransform(dpr,0,0,dpr,0,0);var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#1B1C38');g.addColorStop(1,'#101124');x.fillStyle=g;x.fillRect(0,0,W,H);
+      var u=Math.min(W,H)/100,gs=u*6;x.lineWidth=1;x.strokeStyle='rgba(219,220,214,.045)';x.beginPath();for(var gx=(W/2)%gs;gx<W;gx+=gs){x.moveTo(gx,0);x.lineTo(gx,H);}for(var gy=(H/2)%gs;gy<H;gy+=gs){x.moveTo(0,gy);x.lineTo(W,gy);}x.stroke();
+      var cx=W*.80,cy=H*.66,R=Math.min(W,H)*.52,ang=t*.55;
+      for(var k=1;k<=4;k++){x.beginPath();x.arc(cx,cy,R*k/4,0,6.2832);x.strokeStyle='rgba(219,220,214,'+(k===4?.16:.08)+')';x.stroke();}
+      x.beginPath();x.moveTo(cx-R,cy);x.lineTo(cx+R,cy);x.moveTo(cx,cy-R);x.lineTo(cx,cy+R);x.strokeStyle='rgba(219,220,214,.07)';x.stroke();
+      for(var d=0;d<72;d++){var da=d/72*6.2832,r0=R*(d%6?0.975:0.95);x.beginPath();x.moveTo(cx+Math.cos(da)*r0,cy+Math.sin(da)*r0);x.lineTo(cx+Math.cos(da)*R,cy+Math.sin(da)*R);x.strokeStyle='rgba(219,220,214,.22)';x.stroke();}
+      for(var s=0;s<28;s++){var a0=ang-s*.022;x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,R,a0-.024,a0);x.closePath();x.fillStyle='rgba(249,118,87,'+(.16*(1-s/28)).toFixed(3)+')';x.fill();}
+      x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(ang)*R,cy+Math.sin(ang)*R);x.strokeStyle='rgba(249,118,87,.85)';x.lineWidth=1.5;x.stroke();x.lineWidth=1;
+      B.forEach(function(b){var da=((ang-b.a)%6.2832+6.2832)%6.2832;var f=Math.max(0,1-da/2.4);if(f>0){x.beginPath();x.arc(cx+Math.cos(b.a)*R*b.r,cy+Math.sin(b.a)*R*b.r,u*(.35+.5*f),0,6.2832);x.fillStyle='rgba(249,118,87,'+(.9*f).toFixed(3)+')';x.fill();}});
+      x.font='600 '+Math.max(9,u*1.25)+'px ui-monospace,Menlo,Consolas,monospace';x.textBaseline='bottom';
+      T.forEach(function(o){if(mo){o.x+=o.vx*.016;o.y+=o.vy*.016;if(o.x<.04||o.x>.96)o.vx=-o.vx;if(o.y<.14||o.y>.94)o.vy=-o.vy;}
+        var w=o.w*W,h=o.h*H,px=o.x*W-w/2,py=o.y*H-h/2,L=Math.min(w,h)*.22,cf=o.c+Math.sin(t*1.3+o.id)*.02;
+        x.strokeStyle='rgba(219,220,214,.5)';x.lineWidth=1.5;x.beginPath();
+        x.moveTo(px,py+L);x.lineTo(px,py);x.lineTo(px+L,py);x.moveTo(px+w-L,py);x.lineTo(px+w,py);x.lineTo(px+w,py+L);x.moveTo(px+w,py+h-L);x.lineTo(px+w,py+h);x.lineTo(px+w-L,py+h);x.moveTo(px+L,py+h);x.lineTo(px,py+h);x.lineTo(px,py+h-L);x.stroke();x.lineWidth=1;
+        x.fillStyle='rgba(219,220,214,.55)';x.fillText('TRACK 0'+o.id+' · '+cf.toFixed(2),px,py-u*.5);
+        x.beginPath();x.moveTo(px+w/2-u,py+h/2);x.lineTo(px+w/2+u,py+h/2);x.moveTo(px+w/2,py+h/2-u);x.lineTo(px+w/2,py+h/2+u);x.strokeStyle='rgba(249,118,87,.6)';x.stroke();});
+      var sy=((t*.09)%1)*H,sg=x.createLinearGradient(0,sy-u*9,0,sy);sg.addColorStop(0,'rgba(219,220,214,0)');sg.addColorStop(1,'rgba(219,220,214,.07)');x.fillStyle=sg;x.fillRect(0,sy-u*9,W,u*9);x.fillStyle='rgba(219,220,214,.16)';x.fillRect(0,sy,W,1);
+      x.fillStyle='rgba(219,220,214,.4)';x.textBaseline='bottom';x.fillText('SCAN '+('00'+Math.floor(t*30%1000)).slice(-3)+' · TRACKS '+T.length+' · BRG '+('00'+Math.floor((ang*57.3)%360)).slice(-3)+'°',u*3,H-u*2.4);}
     function loop(now){requestAnimationFrame(loop);var want=!!document.querySelector('.ov.pg.show,.setbox.open');
       if(want!==on){on=want;c.style.display=on?'block':'none';if(on){rs();last=0;}}
       if(!on)return;if(c.clientWidth!==W||c.clientHeight!==H)rs();
@@ -2240,7 +2285,7 @@ html.fhx body{position:fixed!important;left:0;top:0;width:100%;height:var(--fh)!
     setInterval(function(){var v=window.__mv.speed();document.getElementById('mvSp').textContent='速度 '+v.toFixed(2)+' m/s';},120);}
   go();})();
 </script>
-<script src="js/g1.js?v=5.0.8"></script>
-<script src="js/g2.js?v=5.0.8"></script>
+<script src="js/g1.js?v=5.0.9"></script>
+<script src="js/g2.js?v=5.0.9"></script>
 </body>
 </html>
