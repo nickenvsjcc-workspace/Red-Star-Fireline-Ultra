@@ -1,12 +1,12 @@
 {
- "version": "5.4.7",
- "generated": "2026-12-25T15:38:13.368Z",
+ "version": "5.4.8",
+ "generated": "2026-12-25T16:17:35.313Z",
  "algorithm": "sha256",
  "files": [
   {
    "path": "DEVELOPMENT_STATUS.md",
-   "size": 101076,
-   "sha256": "1fdad96dee83ecbb93fdd2fa149b55391be36dde4c284365b1a760e90978672c"
+   "size": 103081,
+   "sha256": "1cf6c9c52249387f08615f632246b83d42c24325ac66817af4ba63bba2975ccc"
   },
   {
    "path": "HANDOFF_CHARACTER.md",
@@ -45,8 +45,8 @@
   },
   {
    "path": "index.html",
-   "size": 322036,
-   "sha256": "2a3e2c2f04f7c8cc9fb0013aa5cd09ab965244a001f1fd3bdf7306b4b3d84e03"
+   "size": 325348,
+   "sha256": "3b6bef37c9f1a8c3aa8d3615aa2f290f77799899bb4567844f27b20b9d274dde"
   },
   {
    "path": "js/g1.js",
@@ -55,8 +55,8 @@
   },
   {
    "path": "js/g2.js",
-   "size": 3970734,
-   "sha256": "2f6458f5393a151e5dbb39db00672dbb2a37d2635c0cdda93e6dc8923a8ea8ed"
+   "size": 3982046,
+   "sha256": "21f28d70d55f741748bfd3be321537cfc7d489ad4fa8513e5fe7d8d85fdf911e"
   },
   {
    "path": "menu-theme.m4a",
@@ -67,6 +67,26 @@
    "path": "og-image.jpg",
    "size": 134485,
    "sha256": "c0f258e1c496680ffedb4647c5bb5fe55b54d8c9da6d8886140cc289facc5c8e"
+  },
+  {
+   "path": "pt/adbp.webp",
+   "size": 21404,
+   "sha256": "53cf94ab1177349a4f0dd3dca0ccb0087e335daba6984d8550d862ecc1c3d3f9"
+  },
+  {
+   "path": "pt/adfa.webp",
+   "size": 37876,
+   "sha256": "ffdc7c842a88110bd0796110c52d36b3b27e516d4115bd8136a55f32b4d92704"
+  },
+  {
+   "path": "pt/adms.webp",
+   "size": 14464,
+   "sha256": "539846112b4768e8c68476c95ac887f47fac89fd58cc694d894e9f8705970e26"
+  },
+  {
+   "path": "pt/adtal.webp",
+   "size": 30240,
+   "sha256": "887c77237286e06f71a6215307b9961517950bc3c9382b2200db4376e918ef26"
   },
   {
    "path": "pt/camo.webp",
@@ -284,5 +304,5 @@
    "sha256": "30ce2efa1c0f6ebb2ced4826466691d87fd29374bfd4748eda0941e5d7798b26"
   }
  ],
- "sha256": "bb75b8ebfe8aed8f0b2f419412bf261fd1980b5388c6d2660fa86d5c8b09098c"
+ "sha256": "a1f8634bb038429170539d827da4bfa986751ab739241389d893c82e9d94a2fd"
 }
