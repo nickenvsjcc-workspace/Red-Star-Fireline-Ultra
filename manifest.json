@@ -1,12 +1,12 @@
 {
- "version": "5.3.6",
- "generated": "2026-12-25T00:56:50.598Z",
+ "version": "5.3.7",
+ "generated": "2026-12-25T01:09:40.560Z",
  "algorithm": "sha256",
  "files": [
   {
    "path": "DEVELOPMENT_STATUS.md",
-   "size": 74507,
-   "sha256": "28c14e63f2cc4aff33027fb927b6c5fb77de376848a3949859bf93dd7f84d491"
+   "size": 76194,
+   "sha256": "0aaf6ef7d1a6e779d33834a0ca0caeea66fa92e6cfdfb1cf60f7f2fb43d665ee"
   },
   {
    "path": "HANDOFF_CHARACTER.md",
@@ -45,8 +45,8 @@
   },
   {
    "path": "index.html",
-   "size": 303208,
-   "sha256": "c627cef356e6057f9d1bd0b43758f262194a3362a8fdfdf289d9b7025c394916"
+   "size": 305376,
+   "sha256": "5ffe72eb61f951caa0c05ce39a2156e4f1eff268392a32759337765b66a0aef6"
   },
   {
    "path": "js/g1.js",
@@ -55,8 +55,8 @@
   },
   {
    "path": "js/g2.js",
-   "size": 3821185,
-   "sha256": "dd2009b993b849d3bbeab13fcdc15e2dc2a05912759d6f14c472fcbd9c7a9062"
+   "size": 3878351,
+   "sha256": "f0a63db5015928f49ba6040b1f0ba7b2481b1f7a50d2cbacf52b9d238d988cfa"
   },
   {
    "path": "menu-theme.m4a",
@@ -67,6 +67,21 @@
    "path": "og-image.jpg",
    "size": 134485,
    "sha256": "c0f258e1c496680ffedb4647c5bb5fe55b54d8c9da6d8886140cc289facc5c8e"
+  },
+  {
+   "path": "pt/camo.webp",
+   "size": 118682,
+   "sha256": "6f89ec268f4e9909717801aa0e1378186bcc14224a245ddb0f2e9ee005d0aad7"
+  },
+  {
+   "path": "pt/cards.webp",
+   "size": 158390,
+   "sha256": "2c9538f0495b0f9f5a6d0d9a6ae3bd6daafea2812d67b2c5ad50c2819c4750ff"
+  },
+  {
+   "path": "pt/stamp.webp",
+   "size": 6040,
+   "sha256": "d608a835dac5b77207454eaa41d64923df68617d38f1e1239747a4c0837c6aec"
   },
   {
    "path": "shop-theme.m4a",
@@ -264,5 +279,5 @@
    "sha256": "30ce2efa1c0f6ebb2ced4826466691d87fd29374bfd4748eda0941e5d7798b26"
   }
  ],
- "sha256": "318322e44c9322ab6828c72894fb7934ad4bb10323ef90a1da65602b14be459e"
+ "sha256": "abf86310010b9df087d0d1c5418527dba1c83d35bcdaf88ab9a0985535d55204"
 }
