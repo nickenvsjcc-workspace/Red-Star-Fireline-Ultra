@@ -1,12 +1,12 @@
 {
- "version": "5.7.0",
- "generated": "2026-12-26T17:13:51.841Z",
+ "version": "5.7.1",
+ "generated": "2026-12-26T17:56:04.852Z",
  "algorithm": "sha256",
  "files": [
   {
    "path": "DEVELOPMENT_STATUS.md",
-   "size": 154049,
-   "sha256": "f6279986a1cf9dcfce4e3ae21d7c30452ae7ca25ab7ca0be079dd81bd34980ae"
+   "size": 156477,
+   "sha256": "83e12b8dee0e9e7b32cf62be19568cf3f57209477c768aa062efd48313d45d50"
   },
   {
    "path": "HANDOFF_CHARACTER.md",
@@ -20,8 +20,8 @@
   },
   {
    "path": "apple-touch-icon.png",
-   "size": 28470,
-   "sha256": "fd3f4575105b552fe116575ceda61c08cc1dd3e060413f5fd571c7c97f1cf32b"
+   "size": 8249,
+   "sha256": "237f22b113455624fd0360182a9d84de42135b90f9e199b2a6f6bc8b33569afe"
   },
   {
    "path": "battle-theme-3.m4a",
@@ -60,33 +60,38 @@
   },
   {
    "path": "icon-192.png",
-   "size": 36519,
-   "sha256": "2dd8d4e84ff92e8e593c0ef29803990ca0fb1177ec2ccb9ddb4d15e976f3a60e"
+   "size": 10476,
+   "sha256": "4ecdc6daae60e43e9cb4f7ab8401531e3c9a8efbcac15181fec2c343e1c78a09"
   },
   {
    "path": "icon-512.png",
-   "size": 176446,
-   "sha256": "b12208db8c1df0764968afa6b521b20548010da5b5d45950785b916255a657e1"
+   "size": 37240,
+   "sha256": "477c0b65928c574b037ab79e5f9449bf333f6fa6d0327f8053e1b9dcdbe11d72"
   },
   {
    "path": "icon-maskable-512.png",
-   "size": 144036,
-   "sha256": "517e3b8a08703070bdf649b9653f9db8d15dc9b6252992d96c58f91a04b7b2ab"
+   "size": 31212,
+   "sha256": "144f49e4d6aba73f1f4c43a1f9a752269cddbd3d2a76231ae8e7a0280a705df2"
   },
   {
    "path": "index.html",
-   "size": 422846,
-   "sha256": "dea2ed67a46a89e164f973aed3a9a0098caf53708cf7979bd0ffa7393bf08583"
+   "size": 407262,
+   "sha256": "305516096e8175b7d68d2494bcc83eb48aebf7de1dbb1ce203214d2c4542fd74"
   },
   {
-   "path": "js/g1.js",
+   "path": "js/g1-d0e52150c9.js",
    "size": 92525,
    "sha256": "d0e52150c9d85f69869d316e0a1c9bff4a7343b23079620ffc581140480b5558"
   },
   {
-   "path": "js/g2.js",
-   "size": 4157795,
-   "sha256": "88b61cde1e2c3e773264dbcc004847b6284e1f70c1e96f53a38f62c66e324c62"
+   "path": "js/g2-b5fde4b736.js",
+   "size": 2056794,
+   "sha256": "b5fde4b736e4fffcf8e72b46fa585a62492aec5cd8b77ac1431d8235755a8bbd"
+  },
+  {
+   "path": "js/pk-775dcb6bc7.js",
+   "size": 742850,
+   "sha256": "775dcb6bc7a3ed732b9b4feeb8f85b7988bd936bd3c269f5486f56edbd82f92b"
   },
   {
    "path": "menu-theme-3.m4a",
@@ -127,6 +132,36 @@
    "path": "pt/cards.webp",
    "size": 158390,
    "sha256": "2c9538f0495b0f9f5a6d0d9a6ae3bd6daafea2812d67b2c5ad50c2819c4750ff"
+  },
+  {
+   "path": "pt/cvch.webp",
+   "size": 13270,
+   "sha256": "6c85207ffc2a2a41591b63bf25a992b98f293723a545f85925a7ec646fae2375"
+  },
+  {
+   "path": "pt/cvcw.webp",
+   "size": 32984,
+   "sha256": "85a90b105c709516cff42a178de318a760d19cd07ea04fc4cf6b123919874cb3"
+  },
+  {
+   "path": "pt/cvmf.webp",
+   "size": 38418,
+   "sha256": "65bed0252593a0d74afeeeed54e532be6abdafcc93f33d2515e8c4365197af32"
+  },
+  {
+   "path": "pt/cvmwb.webp",
+   "size": 33706,
+   "sha256": "6d596926847812ecbbad68446e885224c5f653edd9301dc4a4f9e31c5c0a37f2"
+  },
+  {
+   "path": "pt/mars.webp",
+   "size": 137186,
+   "sha256": "cef1aaa0eca95082dbcc72411fbe1420c6e531ddb69ba59d3dce904cc406fbed"
+  },
+  {
+   "path": "pt/marsh.webp",
+   "size": 20270,
+   "sha256": "d09a6d929aeb7415e0f5aa3eda29c44cc77212e81ff44e801720c4fdf3a0251d"
   },
   {
    "path": "pt/mdcl.webp",
@@ -344,5 +379,5 @@
    "sha256": "30ce2efa1c0f6ebb2ced4826466691d87fd29374bfd4748eda0941e5d7798b26"
   }
  ],
- "sha256": "c8561b2a7e6959221df97c96b67b0db99ee4c879c10a5ccc9b44489e18dc5fec"
+ "sha256": "fc1ed93961a7a6f7f5958adcaaba327f2503a5b4285c48112bfcff4ec99bf8b4"
 }
