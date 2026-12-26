@@ -1,12 +1,12 @@
 {
- "version": "5.6.9",
- "generated": "2026-12-26T15:54:39.985Z",
+ "version": "5.7.0",
+ "generated": "2026-12-26T17:13:51.841Z",
  "algorithm": "sha256",
  "files": [
   {
    "path": "DEVELOPMENT_STATUS.md",
-   "size": 151841,
-   "sha256": "2aa3b6224fcfc8e759d0fcbc762065269fbf6cf37ebe7e716f99322d917027fd"
+   "size": 154049,
+   "sha256": "f6279986a1cf9dcfce4e3ae21d7c30452ae7ca25ab7ca0be079dd81bd34980ae"
   },
   {
    "path": "HANDOFF_CHARACTER.md",
@@ -29,6 +29,36 @@
    "sha256": "89c107e12d7cf803851da9426399b424fdb8c1e2bf0c2127fb0ff4bd56f3a210"
   },
   {
+   "path": "guide/en.html",
+   "size": 6087,
+   "sha256": "4afe1688e7562c9f639a5f9c5cf438d913fb8f3a23069a185fefb78b5d47bcb3"
+  },
+  {
+   "path": "guide/index.html",
+   "size": 6809,
+   "sha256": "daf60666d681d76eb17fda7187512bf36a966dc14fa45b7e8264357379e66c60"
+  },
+  {
+   "path": "guide/modes.html",
+   "size": 6212,
+   "sha256": "d92147d4dad80369471a81d393c3d00f3b53b3c74ba1947c4e63af382058cd90"
+  },
+  {
+   "path": "guide/play.webp",
+   "size": 46532,
+   "sha256": "1a64089f5bade53733b179231bd03989d5ae6f55012bc8cc2718c389ea88a400"
+  },
+  {
+   "path": "guide/skills.html",
+   "size": 9120,
+   "sha256": "b16df1b280eec9ea2d75caee703f201261cfd3655d044962826bc0f50bb7c6f2"
+  },
+  {
+   "path": "guide/weapons.html",
+   "size": 6174,
+   "sha256": "eba9f177c67a96e141e905a95826fd3a021ea3f9598b285a3444627794205691"
+  },
+  {
    "path": "icon-192.png",
    "size": 36519,
    "sha256": "2dd8d4e84ff92e8e593c0ef29803990ca0fb1177ec2ccb9ddb4d15e976f3a60e"
@@ -45,8 +75,8 @@
   },
   {
    "path": "index.html",
-   "size": 370962,
-   "sha256": "882c4598e04914f0c62d3c5b546275c7def773fd9ddf4d40061c8669b640cc04"
+   "size": 422846,
+   "sha256": "dea2ed67a46a89e164f973aed3a9a0098caf53708cf7979bd0ffa7393bf08583"
   },
   {
    "path": "js/g1.js",
@@ -55,8 +85,8 @@
   },
   {
    "path": "js/g2.js",
-   "size": 4146848,
-   "sha256": "8a5e1d220c241232e9ba93110f4653e609b74bd7c0be59cc6f39b6b3971e11f8"
+   "size": 4157795,
+   "sha256": "88b61cde1e2c3e773264dbcc004847b6284e1f70c1e96f53a38f62c66e324c62"
   },
   {
    "path": "menu-theme-3.m4a",
@@ -97,6 +127,16 @@
    "path": "pt/cards.webp",
    "size": 158390,
    "sha256": "2c9538f0495b0f9f5a6d0d9a6ae3bd6daafea2812d67b2c5ad50c2819c4750ff"
+  },
+  {
+   "path": "pt/mdcl.webp",
+   "size": 44364,
+   "sha256": "110334da7648c5bc6140b4904096df850c53f3ef438d419d11384e11e582dd5e"
+  },
+  {
+   "path": "pt/mdfa.webp",
+   "size": 70906,
+   "sha256": "de6785a6d805e52d4b9b3862d7958a7734455ec3580c140c6930bb08dd79dd3a"
   },
   {
    "path": "pt/meat.webp",
@@ -304,5 +344,5 @@
    "sha256": "30ce2efa1c0f6ebb2ced4826466691d87fd29374bfd4748eda0941e5d7798b26"
   }
  ],
- "sha256": "6b132f9c983afb49ba7ef030aad8c9c0646d8fac4f8117759e61842558074b60"
+ "sha256": "c8561b2a7e6959221df97c96b67b0db99ee4c879c10a5ccc9b44489e18dc5fec"
 }
