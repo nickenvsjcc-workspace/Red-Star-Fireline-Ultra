@@ -1,12 +1,12 @@
 {
- "version": "5.5.4",
- "generated": "2026-12-26T02:36:16.865Z",
+ "version": "5.5.5",
+ "generated": "2026-12-26T03:27:53.110Z",
  "algorithm": "sha256",
  "files": [
   {
    "path": "DEVELOPMENT_STATUS.md",
-   "size": 120486,
-   "sha256": "0aa5268de15e17f094b877912a1be0da609b6e6ba6613c28d5535ca3e5cbb0cb"
+   "size": 123473,
+   "sha256": "08825e075078757be35d9ddf85222e85116f5a0e0b6e34564e709bbf6a772522"
   },
   {
    "path": "HANDOFF_CHARACTER.md",
@@ -20,8 +20,8 @@
   },
   {
    "path": "apple-touch-icon.png",
-   "size": 29136,
-   "sha256": "0344712471cbbcf642627055d99c0f41a76dbc59b5f9d8d55aee46c53787a5fd"
+   "size": 28470,
+   "sha256": "fd3f4575105b552fe116575ceda61c08cc1dd3e060413f5fd571c7c97f1cf32b"
   },
   {
    "path": "battle-theme.m4a",
@@ -30,23 +30,23 @@
   },
   {
    "path": "icon-192.png",
-   "size": 42878,
-   "sha256": "5972c21e53a8d8189958cd10e205b1d5d6ceeea822d73908b2ccf2f9dd2ff02e"
+   "size": 36519,
+   "sha256": "2dd8d4e84ff92e8e593c0ef29803990ca0fb1177ec2ccb9ddb4d15e976f3a60e"
   },
   {
    "path": "icon-512.png",
-   "size": 189389,
-   "sha256": "cd9e68b34b09796dfae4e2249ab09267d3a4eb0de550b82f4f7008420cd4ce75"
+   "size": 176446,
+   "sha256": "b12208db8c1df0764968afa6b521b20548010da5b5d45950785b916255a657e1"
   },
   {
    "path": "icon-maskable-512.png",
-   "size": 136952,
-   "sha256": "160c14221dddee6f7031ba112c432712bff58ec387db919431e970eb84636cd2"
+   "size": 144036,
+   "sha256": "517e3b8a08703070bdf649b9653f9db8d15dc9b6252992d96c58f91a04b7b2ab"
   },
   {
    "path": "index.html",
-   "size": 355744,
-   "sha256": "986819c14f2ba9d0c5155218d38fa7d269d005e430aaa6315af267bd0807c617"
+   "size": 361885,
+   "sha256": "c37822a62567bff833a6e7bf3a7b8b4afaa02bb158bb90d4ff06a30fd6516a6f"
   },
   {
    "path": "js/g1.js",
@@ -55,8 +55,8 @@
   },
   {
    "path": "js/g2.js",
-   "size": 4042668,
-   "sha256": "57e62b219932b83b24027e6886a4e2fa7e7655f6147611dc60b504afb8107dde"
+   "size": 4056399,
+   "sha256": "4b070a04d29126b1e49f76671ada095a39896ac0bcf77824a6f45050469b541b"
   },
   {
    "path": "menu-theme.m4a",
@@ -304,5 +304,5 @@
    "sha256": "30ce2efa1c0f6ebb2ced4826466691d87fd29374bfd4748eda0941e5d7798b26"
   }
  ],
- "sha256": "6b3c1f4f55d305620345f0c12db4e9a224e9947c44fc289e3a947b39052ac96a"
+ "sha256": "8fcaff9ae3b10485fd0e499bd25292ee3e0ed9523f498a400feea2c539173407"
 }
