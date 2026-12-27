@@ -1,12 +1,12 @@
 {
- "version": "5.7.2",
- "generated": "2026-12-27T00:55:34.794Z",
+ "version": "5.7.3",
+ "generated": "2026-12-27T03:40:40.220Z",
  "algorithm": "sha256",
  "files": [
   {
    "path": "DEVELOPMENT_STATUS.md",
-   "size": 159058,
-   "sha256": "074222071297ba4250f4927110ed77c46f1d6353ee9c61d19caa2f1d4b0e2359"
+   "size": 160952,
+   "sha256": "30ffb510a9a936cca18b9a947256d5b24fece9ac8bcf4611dd4d719b8f9b44ef"
   },
   {
    "path": "HANDOFF_CHARACTER.md",
@@ -45,13 +45,13 @@
   },
   {
    "path": "guide/play.webp",
-   "size": 46532,
-   "sha256": "1a64089f5bade53733b179231bd03989d5ae6f55012bc8cc2718c389ea88a400"
+   "size": 46408,
+   "sha256": "00ec168d9a4356eef5f059e6351f486e7a9dd3d61a820c6739e90efc0b3a4c18"
   },
   {
    "path": "guide/skills.html",
-   "size": 9120,
-   "sha256": "b16df1b280eec9ea2d75caee703f201261cfd3655d044962826bc0f50bb7c6f2"
+   "size": 9208,
+   "sha256": "f3d5fd145f9eeb408f514ad308ec012516179334fd5d23265be4db8c544cbfb8"
   },
   {
    "path": "guide/weapons.html",
@@ -76,7 +76,7 @@
   {
    "path": "index.html",
    "size": 412628,
-   "sha256": "e54f3d302aacd7118130411822bf09abd39f40ed1bfb543aebb3188ab3cdb873"
+   "sha256": "e4af9bf6ac545ef0290a3db35107db52dd47f5ea11d821c288edf19d0ed3b6b3"
   },
   {
    "path": "js/g1-d0e52150c9.js",
@@ -84,9 +84,9 @@
    "sha256": "d0e52150c9d85f69869d316e0a1c9bff4a7343b23079620ffc581140480b5558"
   },
   {
-   "path": "js/g2-b1adf306e6.js",
-   "size": 2057913,
-   "sha256": "b1adf306e655b0ddaaad9cfd3a09d38261110fa25485a0b58308f352992af1e4"
+   "path": "js/g2-44ff50e938.js",
+   "size": 2060023,
+   "sha256": "44ff50e938488c6cf48b3970580fabedd4257affe4450ceff856598232d20b0c"
   },
   {
    "path": "js/pk-775dcb6bc7.js",
@@ -379,5 +379,5 @@
    "sha256": "30ce2efa1c0f6ebb2ced4826466691d87fd29374bfd4748eda0941e5d7798b26"
   }
  ],
- "sha256": "31e21d5fcef60e708bfaf7a7f905ddcd849d9c5d8d5ea0c7ad0e9a5537392dd3"
+ "sha256": "a90d8e3b19f11965c2ed5185fa23d738a819f7a3ebf63fc635b9195582e944a7"
 }
