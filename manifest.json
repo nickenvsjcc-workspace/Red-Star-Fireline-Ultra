@@ -1,12 +1,12 @@
 {
- "version": "5.7.1",
- "generated": "2026-12-26T17:56:04.852Z",
+ "version": "5.7.2",
+ "generated": "2026-12-27T00:55:34.794Z",
  "algorithm": "sha256",
  "files": [
   {
    "path": "DEVELOPMENT_STATUS.md",
-   "size": 156477,
-   "sha256": "83e12b8dee0e9e7b32cf62be19568cf3f57209477c768aa062efd48313d45d50"
+   "size": 159058,
+   "sha256": "074222071297ba4250f4927110ed77c46f1d6353ee9c61d19caa2f1d4b0e2359"
   },
   {
    "path": "HANDOFF_CHARACTER.md",
@@ -75,8 +75,8 @@
   },
   {
    "path": "index.html",
-   "size": 407262,
-   "sha256": "305516096e8175b7d68d2494bcc83eb48aebf7de1dbb1ce203214d2c4542fd74"
+   "size": 412628,
+   "sha256": "e54f3d302aacd7118130411822bf09abd39f40ed1bfb543aebb3188ab3cdb873"
   },
   {
    "path": "js/g1-d0e52150c9.js",
@@ -84,9 +84,9 @@
    "sha256": "d0e52150c9d85f69869d316e0a1c9bff4a7343b23079620ffc581140480b5558"
   },
   {
-   "path": "js/g2-b5fde4b736.js",
-   "size": 2056794,
-   "sha256": "b5fde4b736e4fffcf8e72b46fa585a62492aec5cd8b77ac1431d8235755a8bbd"
+   "path": "js/g2-b1adf306e6.js",
+   "size": 2057913,
+   "sha256": "b1adf306e655b0ddaaad9cfd3a09d38261110fa25485a0b58308f352992af1e4"
   },
   {
    "path": "js/pk-775dcb6bc7.js",
@@ -379,5 +379,5 @@
    "sha256": "30ce2efa1c0f6ebb2ced4826466691d87fd29374bfd4748eda0941e5d7798b26"
   }
  ],
- "sha256": "fc1ed93961a7a6f7f5958adcaaba327f2503a5b4285c48112bfcff4ec99bf8b4"
+ "sha256": "31e21d5fcef60e708bfaf7a7f905ddcd849d9c5d8d5ea0c7ad0e9a5537392dd3"
 }
