@@ -1,12 +1,12 @@
 {
- "version": "5.7.5",
- "generated": "2026-12-27T10:57:31.810Z",
+ "version": "5.7.6",
+ "generated": "2026-12-27T13:15:53.957Z",
  "algorithm": "sha256",
  "files": [
   {
    "path": "DEVELOPMENT_STATUS.md",
-   "size": 166598,
-   "sha256": "317370c842fade83074a24364516fe4288804f4d9131614fb0bd9cda2db8cb63"
+   "size": 169454,
+   "sha256": "4ed73ef2a35c426838bba351a0627454ba6b6c31c4690bf6cbb95f6ab16c8518"
   },
   {
    "path": "HANDOFF_CHARACTER.md",
@@ -41,17 +41,17 @@
   {
    "path": "guide/modes.html",
    "size": 6212,
-   "sha256": "d92147d4dad80369471a81d393c3d00f3b53b3c74ba1947c4e63af382058cd90"
+   "sha256": "e36ff8a546196a1ac2d858c051c82b2fe60b531717a9a044a8d551a2089af8bd"
   },
   {
    "path": "guide/play.webp",
-   "size": 46408,
-   "sha256": "00ec168d9a4356eef5f059e6351f486e7a9dd3d61a820c6739e90efc0b3a4c18"
+   "size": 46406,
+   "sha256": "30b654c245b06691e64b1c72a8f0e9681b3f8a4c7dc83974232922220326b668"
   },
   {
    "path": "guide/skills.html",
-   "size": 9208,
-   "sha256": "f3d5fd145f9eeb408f514ad308ec012516179334fd5d23265be4db8c544cbfb8"
+   "size": 9251,
+   "sha256": "5e17ac014731697b2035535ba366ef44ac09df983c613562c654e185737043ce"
   },
   {
    "path": "guide/weapons.html",
@@ -75,8 +75,8 @@
   },
   {
    "path": "index.html",
-   "size": 413528,
-   "sha256": "17121c0651827d7b66f326df871eea2cd79e378c4e0af51e9d4d6947e30401ce"
+   "size": 430974,
+   "sha256": "d9267c06372b71a1cffcf833b42f6ef308e931737abb732f3bc00a2a64185250"
   },
   {
    "path": "js/g1-d0e52150c9.js",
@@ -84,9 +84,9 @@
    "sha256": "d0e52150c9d85f69869d316e0a1c9bff4a7343b23079620ffc581140480b5558"
   },
   {
-   "path": "js/g2-19fb9f804c.js",
-   "size": 2126946,
-   "sha256": "19fb9f804c5bc1e9fa79a5eb24f4076aef3c68ea35ec8471a646c7745c25181a"
+   "path": "js/g2-9b9a71c52d.js",
+   "size": 2188509,
+   "sha256": "9b9a71c52de6eda87d12b75f89d18cded6e782ff004f2529ccd56b9f1587864a"
   },
   {
    "path": "js/pk-775dcb6bc7.js",
@@ -379,5 +379,5 @@
    "sha256": "30ce2efa1c0f6ebb2ced4826466691d87fd29374bfd4748eda0941e5d7798b26"
   }
  ],
- "sha256": "d7715533ffe75c27522a1c690e73568b01f6e00d0330611f4766dcfc12f292d1"
+ "sha256": "bc7bd0f424a6160d5a1eded642fe200346887ee96aa1795959fc3b886937f48b"
 }
