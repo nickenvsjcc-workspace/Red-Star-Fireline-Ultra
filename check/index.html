@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>裝置檢測｜赤星火線</title>
+<link rel="icon" href="../icon-192.png">
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:dark;--bg:#20213F;--deep:#1B1C36;--ink:#ECECE6;--dim:#B4B4C6;--act:#F97657}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC","PingFang TC",sans-serif;overflow-x:hidden}
+.w{max-width:1100px;margin:0 auto;padding:20px 16px 56px}
+#back{display:inline-flex;align-items:center;min-height:44px;padding:0 18px 0 14px;border-radius:22px;background:var(--deep);color:var(--ink);text-decoration:none;font-weight:700}
+#back:focus{outline:3px solid var(--ink);outline-offset:2px}
+h1{font-size:32px;line-height:1.1;margin:8px 0 4px}
+h2{font-size:20px;margin:0 0 12px}
+p{margin:0 0 10px;max-width:68ch}
+.dim{color:var(--dim)}
+section{background:var(--deep);border-radius:16px;padding:18px 16px;margin-top:16px}
+#stage{position:relative;background:#14152b;border-radius:12px;overflow:hidden}
+#stage canvas{display:block;width:100%;height:auto}
+#hud{position:absolute;left:12px;top:10px;font-weight:700;text-shadow:0 1px 3px #000}
+button,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:22px;padding:8px 20px;background:#30325c;margin:0 8px 8px 0;cursor:pointer}
+button.go{background:var(--act);color:#1B1C36;font-weight:700}
+button[disabled]{opacity:.5}
+button:focus,select:focus,textarea:focus{outline:3px solid var(--ink);outline-offset:2px}
+select{min-height:44px;border-radius:10px;border:1px solid #55577f;background:var(--bg);padding:6px 10px;max-width:100%}
+textarea{width:100%;min-height:88px;border-radius:10px;border:1px solid #55577f;background:var(--bg);padding:10px;font-size:16px}
+.bar{margin:12px 0 0}
+label{display:inline-block;margin:0 12px 10px 0}
+dl{margin:0}
+dl div{padding:9px 0;border-top:1px solid #33355c;overflow:hidden}
+dl div:first-child{border-top:0}
+dt{float:left;width:9.5em;color:var(--dim);padding-right:10px}
+dd{margin:0 0 0 9.5em;overflow-wrap:break-word;word-wrap:break-word}
+.no{color:#FFB39E}
+#cmp{display:flex;flex-wrap:wrap;margin:0 -8px}
+#cmp>p{margin:0 8px 10px}
+.rc{flex:1 1 280px;max-width:520px;margin:0 8px 16px;background:var(--bg);border-radius:12px;padding:14px}
+.rc h3{font-size:17px;margin:0;overflow-wrap:break-word;word-wrap:break-word}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+th,td{text-align:right;padding:7px 0 7px 8px;border-top:1px solid #33355c;font-weight:400}
+th:first-child{text-align:left;padding-left:0;color:var(--dim)}
+thead th{border-top:0;color:var(--dim)}
+.big td{font-weight:700;font-size:19px}
+ul{margin:0;padding-left:20px}
+#msg{min-height:1.6em;margin-top:8px}
+@media(max-width:520px){dt{float:none;width:auto}dd{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="w">
+<a id="back" href="../">‹ 返回</a>
+<h1>裝置檢測</h1>
+<p class="dim">v0.1　在 Chrome 和 Firefox 各開一次，跑同一個測試，再把結果貼在一起比。</p>
+
+<section>
+<h2>效能測試</h2>
+<div id="stage"><canvas id="cv" width="1280" height="720"></canvas><div id="hud"></div></div>
+<div class="bar">
+<label for="api">繪圖方式　<select id="api"><option value="auto">自動選最好的</option><option value="webgl2">WebGL 2</option><option value="webgl">WebGL 1</option><option value="2d">Canvas 2D</option></select></label>
+</div>
+<button class="go" id="go">開始測試</button><button id="stop" disabled>停止</button>
+<div id="msg" role="status" aria-live="polite"></div>
+<p class="dim">三段負荷，每段先暖機 1.5 秒再量 8 秒，共約 29 秒。畫面固定 1280×720，兩個瀏覽器畫的東西完全一樣。測的時候不要切走，手機不要在充電或發燙。</p>
+</section>
+
+<section>
+<h2>瀏覽器和系統</h2>
+<dl id="env"></dl>
+<div class="bar"><label for="av">這台真正的 Android 版本　<select id="av"></select></label></div>
+<p class="dim">新版瀏覽器為了隱私會把舊的 Android 都報成 10，所以要你到「設定 → 關於手機」看過再選。</p>
+</section>
+
+<section><h2>替代方案</h2><div id="fb"></div></section>
+<section><h2>支援的功能</h2><dl id="cap"></dl></section>
+
+<section>
+<h2>結果比較</h2>
+<div id="cmp"></div>
+<div class="bar"><button id="copy">複製我的結果</button><button id="clear">清除全部結果</button></div>
+<label for="in">把另一個瀏覽器複製的結果貼在這裡</label>
+<textarea id="in" autocomplete="off" spellcheck="false"></textarea>
+<div class="bar"><button id="add">加進來比較</button></div>
+</section>
+
+<section><h2>驗收進度</h2><dl id="acc"></dl></section>
+</div>
+<script>
+/* 裝置檢測 v0.1。Android 9 內建的舊瀏覽器也要能開，所以只用 ES5 語法（不用箭頭函式、?.、??）。
+   網址加 ?off=webgl2,webgl,idb,ls,worker 可以假裝沒有某個功能，用來檢查替代方案。 */
+(function(){
+'use strict';
+var VER='0.1',$=function(i){return document.getElementById(i);},OFF=((/[?&]off=([\w,]+)/.exec(location.search)||[])[1]||'').split(',');
+function off(k){return OFF.indexOf(k)>=0;}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function rows(el,L){el.innerHTML=L.map(function(r){return '<div><dt>'+esc(r[0])+'</dt><dd'+(r[2]===false?' class="no"':'')+'>'+esc(r[1])+'</dd></div>';}).join('');}
+function sup(p){try{return !!(window.CSS&&CSS.supports&&CSS.supports(p[0],p[1]));}catch(e){return false;}}
+
+/* ---------- 是哪個瀏覽器：先看引擎特徵，再看瀏覽器自己報的，最後才看 User-Agent；對不上就寫出來 ---------- */
+var ENV={name:'不明',ver:'',os:'不明',osv:'',eng:'不明',from:'',warn:'',mob:false};
+function detEngine(){
+  if(sup(['-moz-orient','inline'])||'mozInnerScreenX' in window)return 'Gecko';
+  if('webkitRequestFileSystem' in window||(window.chrome&&typeof window.chrome==='object')||sup(['-webkit-app-region','none']))return 'Blink';
+  if(sup(['-webkit-hyphens','none'])||'webkitAudioContext' in window)return 'WebKit';
+  return '不明';}
+function detUA(){
+  var u=navigator.userAgent,m,o={n:'',v:'',os:'',osv:''};
+  [['SamsungBrowser','Samsung Internet'],['EdgA?','Edge'],['OPR','Opera'],['Firefox','Firefox'],['FxiOS','Firefox'],['CriOS','Chrome'],['Chrome','Chrome']].some(function(q){m=new RegExp('(?:'+q[0]+')\\/([\\d.]+)').exec(u);if(m){o.n=q[1];o.v=m[1];return true;}return false;});
+  if(!o.n&&(m=/Version\/([\d.]+).*Safari/.exec(u))){o.n='Safari';o.v=m[1];}
+  if(o.n==='Chrome'&&/; wv\)/.test(u))o.n='Android WebView';
+  if((m=/Android ?([\d.]*)/.exec(u))){o.os='Android';o.osv=m[1];}else if(/iPhone|iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))o.os='iOS／iPadOS';else if(/Windows/.test(u))o.os='Windows';else if(/Mac OS/.test(u))o.os='macOS';else if(/Linux|X11/.test(u))o.os='Linux';
+  return o;}
+function detEnv(done){
+  var u=detUA(),d=navigator.userAgentData;ENV.eng=detEngine();
+  ENV.name=u.n||'不明';ENV.ver=u.v;ENV.os=u.os||'不明';ENV.osv=u.osv;ENV.from='引擎特徵＋User-Agent';
+  var w={Firefox:'Gecko',Chrome:'Blink',Edge:'Blink',Opera:'Blink','Samsung Internet':'Blink','Android WebView':'Blink',Safari:'WebKit'}[ENV.name];
+  if(/iOS/.test(ENV.os))w='WebKit';
+  if(w&&ENV.eng!=='不明'&&w!==ENV.eng)ENV.warn='User-Agent 說是 '+ENV.name+'，但引擎特徵是 '+ENV.eng+'，可能開了「電腦版網站」或改過 User-Agent';
+  if(ENV.warn&&ENV.eng==='Gecko')ENV.name='Firefox（User-Agent 不符）';
+  var fin=function(){ENV.mob=ENV.os==='Android';done();};
+  if(!d||!d.getHighEntropyValues){fin();return;}
+  d.getHighEntropyValues(['platformVersion','fullVersionList','model']).then(function(h){
+    var L=(h.fullVersionList||d.brands||[]).filter(function(b){return !/not.?a.?brand/i.test(b.brand.replace(/[^\w ]/g,''));}),b=L.filter(function(x){return x.brand!=='Chromium';})[0]||L[0];
+    if(b){ENV.name=b.brand.replace(/^(Google|Microsoft) /,'');ENV.ver=b.version;}
+    if(h.platform||d.platform)ENV.os=h.platform||d.platform;if(h.platformVersion){ENV.osv=h.platformVersion;ENV.sure=ENV.os==='Android';}if(h.model)ENV.model=h.model;
+    ENV.from='瀏覽器自己報的資料＋引擎特徵';fin();},fin);}
+
+/* ---------- 功能：能實際用一次的就真的用一次 ---------- */
+var CAP={};
+function mkGL(c,k){if(off(k))return null;var o={antialias:false,alpha:false,preserveDrawingBuffer:false,powerPreference:'high-performance'};try{return c.getContext(k,o)||(k==='webgl'?c.getContext('experimental-webgl',o):null);}catch(e){return null;}}
+function detGL(k){var c=document.createElement('canvas');c.addEventListener('webglcontextcreationerror',function(e){if(e.statusMessage)CAP.why=String(e.statusMessage).replace(/\s+/g,' ').slice(0,160);});var g=mkGL(c,k);if(!g)return null;var x=g.getExtension('WEBGL_debug_renderer_info'),r='';try{r=g.getParameter(x&&ENV.eng!=='Gecko'?x.UNMASKED_RENDERER_WEBGL:g.RENDERER);}catch(e){}
+  var o={r:r,tex:g.getParameter(g.MAX_TEXTURE_SIZE),pr:0};try{o.pr=g.getShaderPrecisionFormat(g.FRAGMENT_SHADER,g.HIGH_FLOAT).precision;}catch(e2){}var l=g.getExtension('WEBGL_lose_context');if(l)l.loseContext();return o;}
+function tryStore(n){try{if(off(n==='localStorage'?'ls':n))return false;var s=window[n];s.setItem('rsf_try','1');var ok=s.getItem('rsf_try')==='1';s.removeItem('rsf_try');return ok;}catch(e){return false;}}
+function lim(ms,fn){return function(cb){var d=0,f=function(v){if(d)return;d=1;clearTimeout(t);cb(v);},t=setTimeout(function(){f(false);},ms);try{fn(f);}catch(e){f(false);}};}
+var tryIDB=lim(3000,function(f){if(off('idb')||!window.indexedDB){f(false);return;}var q=indexedDB.open('rsf-diag',1);q.onupgradeneeded=function(){q.result.createObjectStore('kv');};q.onerror=function(){f(false);};q.onsuccess=function(){CAP.db=q.result;f(true);};});
+var tryWorker=lim(3000,function(f){if(off('worker')||!window.Worker){f(false);return;}
+  var u=URL.createObjectURL(new Blob(["onmessage=function(e){var g='no';try{if(self.OffscreenCanvas&&new OffscreenCanvas(4,4).getContext('webgl'))g='webgl'}catch(x){}postMessage([e.data*2,g,!!self.indexedDB])}"],{type:'text/javascript'})),w=new Worker(u);
+  w.onmessage=function(e){CAP.wGL=e.data[1]==='webgl';w.terminate();URL.revokeObjectURL(u);f(e.data[0]===42);};w.onerror=function(){w.terminate();f(false);};w.postMessage(21);});
+function detCap(done){
+  CAP.gl2=detGL('webgl2');CAP.gl1=detGL('webgl');CAP.c2d=(function(){try{return !!document.createElement('canvas').getContext('2d');}catch(e){return false;}})();
+  CAP.ls=tryStore('localStorage');CAP.ss=tryStore('sessionStorage');CAP.cache='caches' in window;CAP.sw='serviceWorker' in navigator;CAP.shw='SharedWorker' in window;CAP.oc='OffscreenCanvas' in window;
+  CAP.wasm=typeof WebAssembly==='object';CAP.sab=typeof SharedArrayBuffer==='function';CAP.audio=!!(window.AudioContext||window.webkitAudioContext);CAP.rtc=!!window.RTCPeerConnection;CAP.fs=!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen||document.documentElement.mozRequestFullScreen);CAP.gp=!!navigator.getGamepads;CAP.ptr=!!window.PointerEvent;CAP.gpu=false;
+  tryIDB(function(a){CAP.idb=a;tryWorker(function(b){CAP.wk=b;
+    var q=function(){if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(function(e){CAP.quota=e.quota;done();},done);else done();};
+    if(navigator.gpu&&!off('webgpu'))lim(2500,function(f){navigator.gpu.requestAdapter().then(function(x){f(!!x);},function(){f(false);});})(function(v){CAP.gpu=v;q();});else q();});});}
+
+/* ---------- 存結果：IndexedDB → localStorage → 只留在這一頁 ---------- */
+var RES=[],AV='';
+function mode(){return CAP.idb?'idb':CAP.ls?'ls':'mem';}
+function save(){var s=JSON.stringify({r:RES,av:AV});if(mode()==='idb'){try{CAP.db.transaction('kv','readwrite').objectStore('kv').put(s,'res');}catch(e){}}else if(mode()==='ls'){try{localStorage.setItem('rsf_diag',s);}catch(e2){}}}
+function load(cb){var f=function(s){try{var o=JSON.parse(s||'{}');RES=(o.r||[]).map(clean).filter(Boolean);AV=String(o.av||'').slice(0,8);}catch(e){}cb();};
+  if(mode()==='idb'){try{var q=CAP.db.transaction('kv').objectStore('kv').get('res');q.onsuccess=function(){f(q.result);};q.onerror=function(){f('');};}catch(e){f('');}}else if(mode()==='ls')f(localStorage.getItem('rsf_diag'));else f('');}
+function clean(r){if(!r||typeof r!=='object'||!Array.isArray(r.s)||r.s.length!==3)return null;var S=function(v,n){return String(v==null?'':v).slice(0,n||60);},N=function(v){v=+v;return isFinite(v)?Math.round(Math.max(0,v)*100)/100:0;};
+  return {id:S(r.id,24),v:S(r.v,8),b:S(r.b),bv:S(r.bv,30),eng:S(r.eng,12),os:S(r.os,20),av:S(r.av,8),api:S(r.api,20),gpu:S(r.gpu,90),t:N(r.t),dur:N(r.dur),s:r.s.map(function(x){x=x||{};return {fps:N(x.fps),ft:N(x.ft),sd:N(x.sd),p95:N(x.p95),max:N(x.max),n:N(x.n)};})};}
+
+/* ---------- 測試場景：固定亂數、固定數量，每個瀏覽器畫的都一樣 ---------- */
+var LV=[['輕',400],['中',2500],['重',9000]],WARM=1500,MEAS=8000,run=null;
+function rng(s){return function(){s=(s*16807)%2147483647;return s/2147483647;};}
+function scene(){var r=rng(515),L=[];for(var i=0;i<9000;i++)L.push([(r()*2-1)*17,(r()*2-1)*9.5,-14-r()*26,.12+r()*.3,r()*6.28,.3+r()*1.6,r()<.2?1:0]);return L;}
+var SC=scene();
+function mkRender(api){
+  var old=$('cv'),c=document.createElement('canvas');c.id='cv';c.width=1280;c.height=720;old.parentNode.replaceChild(c,old);   /* 一張畫布只能用一種繪圖方式，每次都換新的 */
+  var L=api==='auto'?['webgl2','webgl','2d']:[api,'webgl2','webgl','2d'];
+  for(var i=0;i<L.length;i++){var k=L[i];if(k==='2d'){var x=c.getContext('2d');if(x)return r2d(c,x);continue;}var g=mkGL(c,k);if(g){var R=rGL(c,g,k);if(R)return R;}}
+  return null;}
+function rGL(c,g,k){
+  var two=k==='webgl2',vs=(two?'#version 300 es\nin vec3 a;in vec3 n;out vec3 c;':'attribute vec3 a;attribute vec3 n;varying vec3 c;')+'uniform vec4 p;uniform vec4 q;void main(){float s=sin(q.x),o=cos(q.x);mat3 m=mat3(o,s*.6,s*.8,0.,.8,-.6,-s,o*.6,o*.8);vec3 w=m*a*p.w+p.xyz;float l=max(dot(m*n,normalize(vec3(-.5,.8,.6))),0.);c=mix(vec3(.93,.93,.9),vec3(.976,.463,.341),q.y)*(.25+.75*l);gl_Position=vec4(w.x*1.2,w.y*2.133,-w.z*1.002-.2,-w.z);}',
+    fs=two?'#version 300 es\nprecision mediump float;in vec3 c;out vec4 f;void main(){vec3 v=c;for(int i=0;i<12;i++)v=mix(v,sqrt(v*v+.0001),.5);f=vec4(v,1.);}':'precision mediump float;varying vec3 c;void main(){vec3 v=c;for(int i=0;i<12;i++)v=mix(v,sqrt(v*v+.0001),.5);gl_FragColor=vec4(v,1.);}';
+  function sh(t,s){var o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);return g.getShaderParameter(o,g.COMPILE_STATUS)?o:null;}
+  var A=sh(g.VERTEX_SHADER,vs),B=sh(g.FRAGMENT_SHADER,fs),P=g.createProgram();if(!A||!B)return null;g.attachShader(P,A);g.attachShader(P,B);g.bindAttribLocation(P,0,'a');g.bindAttribLocation(P,1,'n');g.linkProgram(P);if(!g.getProgramParameter(P,g.LINK_STATUS))return null;
+  var D=[];[[0,1,2],[1,2,0],[2,0,1]].forEach(function(e){[1,-1].forEach(function(s){var q=[[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]];if(s<0)q.reverse();q.forEach(function(u){var v=[0,0,0],n=[0,0,0];v[e[0]]=u[0];v[e[1]]=u[1];v[e[2]]=s;n[e[2]]=s;D.push(v[0],v[1],v[2],n[0],n[1],n[2]);});});});
+  g.useProgram(P);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array(D),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.enableVertexAttribArray(1);g.vertexAttribPointer(0,3,g.FLOAT,false,24,0);g.vertexAttribPointer(1,3,g.FLOAT,false,24,12);
+  g.viewport(0,0,1280,720);g.enable(g.DEPTH_TEST);g.enable(g.CULL_FACE);g.clearColor(.08,.082,.17,1);var up=g.getUniformLocation(P,'p'),uq=g.getUniformLocation(P,'q'),I=CAP[two?'gl2':'gl1'];
+  return {api:two?'WebGL 2':'WebGL 1',gpu:I?I.r:'',lost:function(){return g.isContextLost();},draw:function(n,t){g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);for(var i=0;i<n;i++){var o=SC[i];g.uniform4f(up,o[0],o[1],o[2],o[3]);g.uniform4f(uq,o[4]+t*o[5],o[6],0,0);g.drawArrays(g.TRIANGLES,0,36);}},end:function(){var l=g.getExtension('WEBGL_lose_context');if(l)l.loseContext();}};}
+function r2d(c,x){return {api:'Canvas 2D',gpu:'',lost:function(){return false;},end:function(){},draw:function(n,t){x.setTransform(1,0,0,1,0,0);x.fillStyle='#14152b';x.fillRect(0,0,1280,720);for(var i=0;i<n;i++){var o=SC[i],z=-o[2],s=o[3]/z*768,a=o[4]+t*o[5],u=Math.cos(a)*s*1.3,v=Math.sin(a)*s*1.3;x.setTransform(u,v,-v,u,640+o[0]/z*768,360-o[1]/z*768);x.fillStyle=o[6]?'#F97657':'#ECECE6';x.fillRect(-.7,-.7,1.4,1.4);}}};}
+function stat(L){var n=L.length,m=0,s=0,b=L.slice().sort(function(a,b){return a-b;});L.forEach(function(v){m+=v;});m/=n||1;L.forEach(function(v){s+=(v-m)*(v-m);});return {fps:m?1000/m:0,ft:m,sd:Math.sqrt(s/(n||1)),p95:b[Math.floor(n*.95)]||0,max:b[n-1]||0,n:n};}
+function say(t,b){$('msg').textContent=t;$('msg').className=b?'no':'';}
+function stop(t){if(!run)return;var R=run.R;run=null;$('go').disabled=false;$('stop').disabled=true;$('api').disabled=false;$('hud').textContent='';if(R)R.end();still();if(t)say(t,true);}
+function still(){if(run)return;var R=mkRender('auto');if(R)R.draw(LV[1][1],0);}   /* 還沒測時先放一張靜止的畫面 */
+function start(){
+  if(run)return;var want=$('api').value,R=mkRender(want);if(!R){say('這個瀏覽器沒有任何可用的繪圖方式，不能測。',true);return;}
+  var me=run={R:R,i:0,t0:0,last:0,L:[],S:[],b:performance.now()},nm={webgl2:'WebGL 2',webgl:'WebGL 1','2d':'Canvas 2D'}[want];$('go').disabled=true;$('stop').disabled=false;$('api').disabled=true;
+  say(nm&&nm!==R.api?'沒有 '+nm+'，改用 '+R.api:'用 '+R.api+' 測試中');
+  function f(now){if(run!==me)return;if(document.hidden){stop('測到一半離開了這一頁，這次不算，請重測。');return;}if(R.lost()){stop('顯示卡資源中斷，這次不算，請重測。');return;}
+    if(!me.t0)me.t0=now;var e=now-me.t0;if(e>=WARM){if(me.last)me.L.push(now-me.last);me.last=now;}
+    R.draw(LV[me.i][1],now/1000);
+    if(!me.h||now-me.h>400){me.h=now;$('hud').textContent='負荷 '+LV[me.i][0]+'　'+(e<WARM?'暖機':Math.ceil((WARM+MEAS-e)/1000)+' 秒');}
+    if(e>=WARM+MEAS){me.S.push(stat(me.L));me.L=[];me.last=0;me.t0=0;if(++me.i>=3){finish(me);return;}}
+    requestAnimationFrame(f);}
+  requestAnimationFrame(f);}
+function finish(me){var r=clean({id:Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36),v:VER,b:ENV.name,bv:ENV.ver,eng:ENV.eng,os:ENV.os,av:AV,api:me.R.api,gpu:me.R.gpu,t:Date.now(),dur:(performance.now()-me.b)/1000,s:me.S});stop();RES.push(r);if(RES.length>20)RES.shift();save();show();say('測完了，結果在下面的「結果比較」。');}
+
+/* ---------- 畫面 ---------- */
+function yn(v){return v?'可以用':'沒有';}
+function showEnv(){var L=[['瀏覽器',ENV.name],['版本',ENV.ver||'不明'],['引擎',ENV.eng+'（看特徵判斷）'],['系統',ENV.os+(ENV.osv?' '+ENV.osv:'')+(ENV.os==='Android'&&!ENV.sure?'（瀏覽器報的，可能不準）':'')],['資料來源',ENV.from]];if(ENV.model)L.push(['機型',ENV.model]);if(ENV.warn)L.push(['注意',ENV.warn,false]);rows($('env'),L);}
+function showCap(){var g=function(o){return o?'可以用・最大貼圖 '+o.tex+(o.r?'・'+o.r:''):'沒有';};
+  rows($('cap'),[['WebGPU',yn(CAP.gpu),CAP.gpu],['WebGL 2',g(CAP.gl2),!!CAP.gl2],['WebGL 1',g(CAP.gl1),!!CAP.gl1],['Canvas 2D',yn(CAP.c2d),CAP.c2d],['OffscreenCanvas',yn(CAP.oc)+(CAP.wGL?'・背景也能畫 WebGL':''),CAP.oc],
+    ['IndexedDB',yn(CAP.idb),CAP.idb],['localStorage',yn(CAP.ls),CAP.ls],['sessionStorage',yn(CAP.ss),CAP.ss],['Cache',yn(CAP.cache),CAP.cache],['可存空間',CAP.quota?'約 '+(CAP.quota/1e9).toFixed(1)+' GB':'瀏覽器沒說'],
+    ['Web Worker',yn(CAP.wk),CAP.wk],['Service Worker',yn(CAP.sw),CAP.sw],['SharedWorker',yn(CAP.shw),CAP.shw],['SharedArrayBuffer',yn(CAP.sab),CAP.sab],['WebAssembly',yn(CAP.wasm),CAP.wasm],
+    ['聲音',yn(CAP.audio),CAP.audio],['玩家連線 WebRTC',yn(CAP.rtc),CAP.rtc],['全螢幕',yn(CAP.fs),CAP.fs],['手把',yn(CAP.gp),CAP.gp],['Pointer 事件',yn(CAP.ptr),CAP.ptr]]);}
+function fbList(){var L=[];
+  if(!CAP.gl2)L.push(CAP.gl1?'沒有 WebGL 2 → 改用 WebGL 1':CAP.c2d?'沒有 WebGL → 改用 Canvas 2D（只有平面方塊，成績不能和 WebGL 比）':'沒有任何繪圖方式 → 不能跑效能測試');
+  if(!CAP.gl1&&CAP.why)L.push('WebGL 開不起來的原因（瀏覽器說的）：'+CAP.why);
+  if(CAP.gl1&&CAP.gl1.pr<23)L.push('片段著色器沒有高精度 → 用中精度');
+  if(!CAP.idb)L.push(CAP.ls?'沒有 IndexedDB → 結果改存 localStorage':'沒有可用的儲存空間 → 結果只留在這一頁，關掉就不見，請先複製');
+  if(!CAP.wk)L.push('沒有 Web Worker → 背景工作要改在主畫面做，可能會卡');
+  return L;}
+function showFb(){var L=fbList();$('fb').innerHTML=L.length?'<ul>'+L.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>':'<p>需要的功能都有，沒有用到替代方案。</p>';}
+function d2(n){return n<10?'0'+n:n;}
+function showCmp(){if(!RES.length){$('cmp').innerHTML='<p>還沒有結果。先按上面的「開始測試」。</p>';return;}
+  var row=function(r,n,k,d,u,c){return '<tr'+(c?' class="big"':'')+'><th scope="row">'+n+'</th>'+r.s.map(function(s){return '<td>'+(k==='sd'?'±':'')+s[k].toFixed(d)+u+'</td>';}).join('')+'</tr>';};
+  $('cmp').innerHTML=(RES.some(function(r){return r.api!==RES[0].api;})?'<p class="no" style="flex:1 1 100%">有不同的繪圖方式，直接比不公平。請兩邊都選同一種再測一次。</p>':'')+RES.map(function(r){var T=new Date(r.t);
+    return '<div class="rc"><h3>'+esc(r.b)+' '+esc(r.bv)+'</h3><div class="dim">'+esc(r.os)+(r.av?' '+esc(r.av):'')+'・'+esc(r.api)+'・測了 '+r.dur.toFixed(0)+' 秒・'+(T.getMonth()+1)+'/'+T.getDate()+' '+d2(T.getHours())+':'+d2(T.getMinutes())+'</div><table><thead><tr><th scope="col">負荷</th>'+LV.map(function(l){return '<th scope="col">'+l[0]+'</th>';}).join('')+'</tr></thead><tbody>'+
+      row(r,'平均 FPS','fps',1,'',1)+row(r,'平均每格','ft',1,' ms')+row(r,'每格變動','sd',1,' ms')+row(r,'最慢 5%','p95',1,' ms')+'</tbody></table></div>';}).join('');}
+function showAcc(){var Q=function(b,v){return RES.filter(function(r){return r.os==='Android'&&(b==='Chrome'?r.b==='Chrome'&&r.eng==='Blink':/^Firefox/.test(r.b)&&r.eng==='Gecko')&&(!v||r.av===v);});},
+  T=function(L){return L.length?'測過（'+L.map(function(r){return r.bv;}).filter(function(v,i,a){return a.indexOf(v)===i;}).join('、')+'）':'還沒測';};
+  rows($('acc'),[['Android Chrome',Q('Chrome')],['Android Firefox',Q('Firefox')],['Android 9 的 Chrome',Q('Chrome','9')],['Android 9 的 Firefox',Q('Firefox','9')]].map(function(x){return [x[0],T(x[1]),!!x[1].length];}));}
+function show(){showCmp();showAcc();}
+function copy(){if(!RES.length){say('還沒有結果可以複製，先測一次。',true);return;}var mine=RES.filter(function(r){return r.eng===ENV.eng;}),s=JSON.stringify(mine.length?mine:RES),ok=function(){$('copy').textContent='複製好了';setTimeout(function(){$('copy').textContent='複製我的結果';},1800);},
+  alt=function(){var a=$('in');a.value=s;a.focus();a.select();var y=false;try{y=document.execCommand('copy');}catch(e){}if(y){a.value='';ok();}else $('copy').textContent='請長按下面的文字複製';};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(ok,alt);else alt();}
+function add(){var L,n=0,b=$('add');try{L=JSON.parse($('in').value);}catch(e){L=null;}(Array.isArray(L)?L:[]).forEach(function(x){var r=clean(x);if(r&&!RES.some(function(y){return y.id===r.id;})){RES.push(r);n++;}});RES=RES.slice(-20);
+  b.textContent=n?'加了 '+n+' 筆':Array.isArray(L)?'這些已經有了':'看不懂這段文字';setTimeout(function(){b.textContent='加進來比較';},2000);if(n){$('in').value='';save();show();}}
+
+$('back').onclick=function(e){if(history.length<2){e.preventDefault();window.close();setTimeout(function(){location.href='../';},250);}};   /* 從遊戲開的新分頁：關掉就回到遊戲；關不掉才重新打開 */
+$('go').onclick=start;$('stop').onclick=function(){stop('停止了，這次不算。');};$('copy').onclick=copy;$('add').onclick=add;
+var clr=0;$('clear').onclick=function(){if(!clr){clr=1;$('clear').textContent='再按一次就清除';setTimeout(function(){clr=0;$('clear').textContent='清除全部結果';},2500);return;}clr=0;$('clear').textContent='清除全部結果';RES=[];save();show();};
+$('av').onchange=function(){AV=$('av').value;RES.forEach(function(r){if(r.eng===ENV.eng&&r.bv===ENV.ver&&r.os===ENV.os)r.av=AV;});save();show();};
+detEnv(function(){showEnv();detCap(function(){showCap();showFb();load(function(){
+  if(!AV&&ENV.sure)AV=String(parseInt(ENV.osv,10)||'');
+  var h='<option value="">'+(ENV.os==='Android'?'還沒確認':'不是 Android')+'</option>';for(var i=17;i>=7;i--)h+='<option value="'+i+'">Android '+i+'</option>';$('av').innerHTML=h;$('av').value=AV;show();still();
+  window.DIAG={env:ENV,cap:CAP,res:function(){return RES;},fb:fbList,ready:true,t:function(w,m){WARM=w;MEAS=m;}};});});});
+})();
+</script>
+</body>
+</html>

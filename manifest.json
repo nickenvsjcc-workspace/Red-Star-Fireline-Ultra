@@ -1,12 +1,12 @@
 {
- "version": "5.9.0",
- "generated": "2026-12-28T18:24:51.096Z",
+ "version": "5.9.1",
+ "generated": "2026-12-28T23:24:39.599Z",
  "algorithm": "sha256",
  "files": [
   {
    "path": "DEVELOPMENT_STATUS.md",
-   "size": 181087,
-   "sha256": "61f6edca5925a5da74883fb460bedfe97b5067e95ee7764090bed14b2f74690b"
+   "size": 183421,
+   "sha256": "22be1110179a2522fe5628cab48517a6d8b588ec2df3f078b75ff63a9695cf33"
   },
   {
    "path": "HANDOFF_CHARACTER.md",
@@ -27,6 +27,11 @@
    "path": "battle-theme-3.m4a",
    "size": 3293555,
    "sha256": "89c107e12d7cf803851da9426399b424fdb8c1e2bf0c2127fb0ff4bd56f3a210"
+  },
+  {
+   "path": "check/index.html",
+   "size": 25332,
+   "sha256": "d30194609ea9b7d6a017a126341edac25570dbfacec15256e177bfce9bb07a91"
   },
   {
    "path": "guide/en.html",
@@ -75,8 +80,8 @@
   },
   {
    "path": "index.html",
-   "size": 464940,
-   "sha256": "61f193b94203f0a0e31e6b9e5bc34c3b40eca596cc8c0f107f71d548bf0614f4"
+   "size": 465116,
+   "sha256": "f36376f0f87d1dd75c349705f2205bea48e21756981995eae0469266773d1684"
   },
   {
    "path": "js/g1-d0e52150c9.js",
@@ -84,9 +89,9 @@
    "sha256": "d0e52150c9d85f69869d316e0a1c9bff4a7343b23079620ffc581140480b5558"
   },
   {
-   "path": "js/g2-2d3c5ac296.js",
-   "size": 2687959,
-   "sha256": "2d3c5ac29655e58ab4963ebffcab6f3e30c69f6bbb652d2d8064ddacb7641bd1"
+   "path": "js/g2-a69e3a97fe.js",
+   "size": 2690866,
+   "sha256": "a69e3a97fe39413389e922c5db5fdc60bdabd75df7e8b2130d67efa9fc504a27"
   },
   {
    "path": "js/pk-775dcb6bc7.js",
@@ -379,5 +384,5 @@
    "sha256": "30ce2efa1c0f6ebb2ced4826466691d87fd29374bfd4748eda0941e5d7798b26"
   }
  ],
- "sha256": "e8dd0bd20daefda6f274a7d571844b1f2cab59df206c371df6375aa6ff5a699d"
+ "sha256": "79e7b8e44257afcc7d5edb58fb489d11d3a1a3b9311504494dfbe187273c0200"
 }
