@@ -1,12 +1,12 @@
 {
- "version": "5.9.1",
- "generated": "2026-12-28T23:24:39.599Z",
+ "version": "5.9.2",
+ "generated": "2026-12-29T10:39:20.364Z",
  "algorithm": "sha256",
  "files": [
   {
    "path": "DEVELOPMENT_STATUS.md",
-   "size": 183421,
-   "sha256": "22be1110179a2522fe5628cab48517a6d8b588ec2df3f078b75ff63a9695cf33"
+   "size": 185859,
+   "sha256": "e8f7988e4da07a899cc1de510d87f729899e864a2e685e2133c0c68459e73335"
   },
   {
    "path": "HANDOFF_CHARACTER.md",
@@ -45,18 +45,18 @@
   },
   {
    "path": "guide/modes.html",
-   "size": 6212,
-   "sha256": "e36ff8a546196a1ac2d858c051c82b2fe60b531717a9a044a8d551a2089af8bd"
+   "size": 6208,
+   "sha256": "1ee36d191ac80ae1f374461b5e0ee786ea93c632b871253ac99abef20815ee6a"
   },
   {
    "path": "guide/play.webp",
-   "size": 49058,
-   "sha256": "1ceed43f54a502f0b9fa45b547da9205af2b1c44131abb7741801361321cfe63"
+   "size": 46832,
+   "sha256": "6312f71482a185759299af11a887cbde013d82529bff32282f750603d3cc2a99"
   },
   {
    "path": "guide/skills.html",
-   "size": 9285,
-   "sha256": "eca7ca325385e7ce1d046a81f53951b39183df7b7af62f740aa2c7a45a4b32b6"
+   "size": 9314,
+   "sha256": "0829f646498b71219f8a0aeda600d5e9205b203eddb568086c6e371f090f5604"
   },
   {
    "path": "guide/weapons.html",
@@ -80,8 +80,8 @@
   },
   {
    "path": "index.html",
-   "size": 465116,
-   "sha256": "f36376f0f87d1dd75c349705f2205bea48e21756981995eae0469266773d1684"
+   "size": 464448,
+   "sha256": "ba3f0dabce05e1f2ae4c95e431c608bacaf947d3d7111e9097fe303ea58defd9"
   },
   {
    "path": "js/g1-d0e52150c9.js",
@@ -89,9 +89,9 @@
    "sha256": "d0e52150c9d85f69869d316e0a1c9bff4a7343b23079620ffc581140480b5558"
   },
   {
-   "path": "js/g2-a69e3a97fe.js",
-   "size": 2690866,
-   "sha256": "a69e3a97fe39413389e922c5db5fdc60bdabd75df7e8b2130d67efa9fc504a27"
+   "path": "js/g2-0757aae8c9.js",
+   "size": 2700789,
+   "sha256": "0757aae8c9c41700787c9c61e0767d24f41ec9b07b88f77919aa81b03fd52851"
   },
   {
    "path": "js/pk-775dcb6bc7.js",
@@ -384,5 +384,5 @@
    "sha256": "30ce2efa1c0f6ebb2ced4826466691d87fd29374bfd4748eda0941e5d7798b26"
   }
  ],
- "sha256": "79e7b8e44257afcc7d5edb58fb489d11d3a1a3b9311504494dfbe187273c0200"
+ "sha256": "3e85fcf4039905c074eedf1b1dcaaa6641d32e5cfd3d2e52cde3ca3871f0fd93"
 }
