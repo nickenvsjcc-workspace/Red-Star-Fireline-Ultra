@@ -55,7 +55,7 @@ ul{margin:0;padding-left:20px}
 <div class="w">
 <a id="back" href="../">‹ 返回</a>
 <h1>裝置檢測</h1>
-<p class="dim">v0.1　在 Chrome 和 Firefox 各開一次，跑同一個測試，再把結果貼在一起比。</p>
+<p class="dim">v0.2　在 Chrome 和 Firefox 各開一次，跑同一個測試，再把結果貼在一起比。</p>
 
 <section>
 <h2>效能測試</h2>
@@ -81,7 +81,9 @@ ul{margin:0;padding-left:20px}
 <section>
 <h2>結果比較</h2>
 <div id="cmp"></div>
-<div class="bar"><button id="copy">複製我的結果</button><button id="clear">清除全部結果</button></div>
+<div class="bar"><button id="send" disabled>傳給開發者</button><button id="copy">複製我的結果</button><button id="clear">清除全部結果</button></div>
+<p id="sent" role="status" aria-live="polite"></p>
+<p class="dim">會傳這個瀏覽器最近三次的成績、瀏覽器和系統版本、機型、顯示晶片、畫面大小、支援的功能。不含帳號和名字。</p>
 <label for="in">把另一個瀏覽器複製的結果貼在這裡</label>
 <textarea id="in" autocomplete="off" spellcheck="false"></textarea>
 <div class="bar"><button id="add">加進來比較</button></div>
@@ -90,11 +92,11 @@ ul{margin:0;padding-left:20px}
 <section><h2>驗收進度</h2><dl id="acc"></dl></section>
 </div>
 <script>
-/* 裝置檢測 v0.1。Android 9 內建的舊瀏覽器也要能開，所以只用 ES5 語法（不用箭頭函式、?.、??）。
+/* 裝置檢測 v0.2。Android 9 內建的舊瀏覽器也要能開，所以只用 ES5 語法（不用箭頭函式、?.、??）。
    網址加 ?off=webgl2,webgl,idb,ls,worker 可以假裝沒有某個功能，用來檢查替代方案。 */
 (function(){
 'use strict';
-var VER='0.1',$=function(i){return document.getElementById(i);},OFF=((/[?&]off=([\w,]+)/.exec(location.search)||[])[1]||'').split(',');
+var VER='0.2',$=function(i){return document.getElementById(i);},OFF=((/[?&]off=([\w,]+)/.exec(location.search)||[])[1]||'').split(',');
 function off(k){return OFF.indexOf(k)>=0;}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function rows(el,L){el.innerHTML=L.map(function(r){return '<div><dt>'+esc(r[0])+'</dt><dd'+(r[2]===false?' class="no"':'')+'>'+esc(r[1])+'</dd></div>';}).join('');}
@@ -192,7 +194,7 @@ function start(){
     if(e>=WARM+MEAS){me.S.push(stat(me.L));me.L=[];me.last=0;me.t0=0;if(++me.i>=3){finish(me);return;}}
     requestAnimationFrame(f);}
   requestAnimationFrame(f);}
-function finish(me){var r=clean({id:Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36),v:VER,b:ENV.name,bv:ENV.ver,eng:ENV.eng,os:ENV.os,av:AV,api:me.R.api,gpu:me.R.gpu,t:Date.now(),dur:(performance.now()-me.b)/1000,s:me.S});stop();RES.push(r);if(RES.length>20)RES.shift();save();show();say('測完了，結果在下面的「結果比較」。');}
+function finish(me){var r=clean({id:Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36),v:VER,b:ENV.name,bv:ENV.ver,eng:ENV.eng,os:ENV.os,av:AV,api:me.R.api,gpu:me.R.gpu,t:Date.now(),dur:(performance.now()-me.b)/1000,s:me.S});stop();RES.push(r);if(RES.length>20)RES.shift();save();show();say('測完了。結果在下面，按「傳給開發者」就能傳出去。');}
 
 /* ---------- 畫面 ---------- */
 function yn(v){return v?'可以用':'沒有';}
@@ -206,7 +208,7 @@ function fbList(){var L=[];
   if(!CAP.gl2)L.push(CAP.gl1?'沒有 WebGL 2 → 改用 WebGL 1':CAP.c2d?'沒有 WebGL → 改用 Canvas 2D（只有平面方塊，成績不能和 WebGL 比）':'沒有任何繪圖方式 → 不能跑效能測試');
   if(!CAP.gl1&&CAP.why)L.push('WebGL 開不起來的原因（瀏覽器說的）：'+CAP.why);
   if(CAP.gl1&&CAP.gl1.pr<23)L.push('片段著色器沒有高精度 → 用中精度');
-  if(!CAP.idb)L.push(CAP.ls?'沒有 IndexedDB → 結果改存 localStorage':'沒有可用的儲存空間 → 結果只留在這一頁，關掉就不見，請先複製');
+  if(!CAP.idb)L.push(CAP.ls?'沒有 IndexedDB → 結果改存 localStorage':'沒有可用的儲存空間 → 結果只留在這一頁，關掉就不見，請先傳給開發者或複製');
   if(!CAP.wk)L.push('沒有 Web Worker → 背景工作要改在主畫面做，可能會卡');
   return L;}
 function showFb(){var L=fbList();$('fb').innerHTML=L.length?'<ul>'+L.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>':'<p>需要的功能都有，沒有用到替代方案。</p>';}
@@ -219,7 +221,21 @@ function showCmp(){if(!RES.length){$('cmp').innerHTML='<p>還沒有結果。先�
 function showAcc(){var Q=function(b,v){return RES.filter(function(r){return r.os==='Android'&&(b==='Chrome'?r.b==='Chrome'&&r.eng==='Blink':/^Firefox/.test(r.b)&&r.eng==='Gecko')&&(!v||r.av===v);});},
   T=function(L){return L.length?'測過（'+L.map(function(r){return r.bv;}).filter(function(v,i,a){return a.indexOf(v)===i;}).join('、')+'）':'還沒測';};
   rows($('acc'),[['Android Chrome',Q('Chrome')],['Android Firefox',Q('Firefox')],['Android 9 的 Chrome',Q('Chrome','9')],['Android 9 的 Firefox',Q('Firefox','9')]].map(function(x){return [x[0],T(x[1]),!!x[1].length];}));}
-function show(){showCmp();showAcc();}
+function show(){showCmp();showAcc();sendUp();}
+/* v0.2 傳給開發者：送到玩家反映區的伺服器（分區 dev），開發者用 node tools/feedback.js 讀。同一次結果重按只會收一份；本機測試只送到本機，不碰真的伺服器 */
+var API=/^(localhost|127\.|\[::1\])/.test(location.hostname)?'':'https://rsf-draw.nicken-vs-jcc.workers.dev',SD={busy:false,done:''};
+function mine(){return RES.filter(function(r){return r.eng===ENV.eng&&r.b===ENV.name;}).slice(-3);}
+function sendKey(L){return 'dg_'+L[L.length-1].id+'_'+(AV||'0')+'_'+L.length;}
+function sendUp(){var L=mine(),b=$('send'),k=L.length?sendKey(L):'';b.disabled=!k||SD.busy||SD.done===k;b.textContent=SD.busy?'傳送中…':k&&SD.done===k?'已經傳了':'傳給開發者';}
+function sendSay(t,b){$('sent').textContent=t;$('sent').className=b?'no':'';}
+function sendBody(L){var r=L[L.length-1],f={d:'裝置檢測 '+r.b+' '+r.bv+'・'+r.os+' '+(AV||ENV.osv||'?')+'・'+r.api+'・FPS '+r.s.map(function(s){return s.fps.toFixed(1);}).join('／')},on=function(L){return L.filter(function(k){return !CAP[k];}).join(' ')||'無';};
+  L.slice().reverse().forEach(function(x,i){f['r'+(i+1)]=JSON.stringify(x);});f.fb=fbList().join('；').slice(0,600);
+  return {kind:'bug',area:'dev',f:f,meta:{ver:'檢測 '+VER,ua:navigator.userAgent.slice(0,200),scr:screen.width+'x'+screen.height+' 視窗 '+window.innerWidth+'x'+window.innerHeight+' 倍率 '+(window.devicePixelRatio||1),core:String(navigator.hardwareConcurrency||'?')+' 核 '+(navigator.deviceMemory?navigator.deviceMemory+' GB':'記憶體不明'),tch:(navigator.maxTouchPoints||'ontouchstart' in window)?'1':'0',os:ENV.os+' '+ENV.osv,av:AV||'沒選',model:String(ENV.model||'').slice(0,60),gpu:String((CAP.gl2||CAP.gl1||{}).r||'').slice(0,120),no:on(['gpu','gl2','gl1','idb','ls','wk','oc','sw','wasm','audio','rtc','fs','gp']),store:mode()+(CAP.quota?' '+(CAP.quota/1e9).toFixed(1)+' GB':'')}};}
+function send(){var L=mine(),x,k;if(SD.busy||!L.length)return;k=sendKey(L);if(SD.done===k)return;SD.busy=true;sendUp();sendSay('');
+  var end=function(ok,t){if(!SD.busy)return;SD.busy=false;if(ok)SD.done=k;sendUp();sendSay(t,!ok);},no='連不上伺服器，結果還在，請再按一次。';
+  try{x=new XMLHttpRequest();x.open('POST',API+'/feedback');x.timeout=15000;x.setRequestHeader('Content-Type','application/json');x.setRequestHeader('Idempotency-Key',k);
+    x.onload=function(){var j={};try{j=JSON.parse(x.responseText)||{};}catch(e){}if(x.status===200&&j.ok)end(true,'收到了，編號 '+j.n+'。');else end(false,(j.error&&j.error.message)||j.msg||j.message||'傳不出去，請再按一次。');};
+    x.onerror=function(){end(false,no);};x.ontimeout=function(){end(false,no);};x.send(JSON.stringify(sendBody(L)));}catch(e){end(false,no);}}
 function copy(){if(!RES.length){say('還沒有結果可以複製，先測一次。',true);return;}var mine=RES.filter(function(r){return r.eng===ENV.eng;}),s=JSON.stringify(mine.length?mine:RES),ok=function(){$('copy').textContent='複製好了';setTimeout(function(){$('copy').textContent='複製我的結果';},1800);},
   alt=function(){var a=$('in');a.value=s;a.focus();a.select();var y=false;try{y=document.execCommand('copy');}catch(e){}if(y){a.value='';ok();}else $('copy').textContent='請長按下面的文字複製';};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(ok,alt);else alt();}
@@ -227,7 +243,7 @@ function add(){var L,n=0,b=$('add');try{L=JSON.parse($('in').value);}catch(e){L=
   b.textContent=n?'加了 '+n+' 筆':Array.isArray(L)?'這些已經有了':'看不懂這段文字';setTimeout(function(){b.textContent='加進來比較';},2000);if(n){$('in').value='';save();show();}}
 
 $('back').onclick=function(e){if(history.length<2){e.preventDefault();window.close();setTimeout(function(){location.href='../';},250);}};   /* 從遊戲開的新分頁：關掉就回到遊戲；關不掉才重新打開 */
-$('go').onclick=start;$('stop').onclick=function(){stop('停止了，這次不算。');};$('copy').onclick=copy;$('add').onclick=add;
+$('go').onclick=start;$('stop').onclick=function(){stop('停止了，這次不算。');};$('copy').onclick=copy;$('send').onclick=send;$('add').onclick=add;
 var clr=0;$('clear').onclick=function(){if(!clr){clr=1;$('clear').textContent='再按一次就清除';setTimeout(function(){clr=0;$('clear').textContent='清除全部結果';},2500);return;}clr=0;$('clear').textContent='清除全部結果';RES=[];save();show();};
 $('av').onchange=function(){AV=$('av').value;RES.forEach(function(r){if(r.eng===ENV.eng&&r.bv===ENV.ver&&r.os===ENV.os)r.av=AV;});save();show();};
 detEnv(function(){showEnv();detCap(function(){showCap();showFb();load(function(){
