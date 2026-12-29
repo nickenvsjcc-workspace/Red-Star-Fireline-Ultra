@@ -1,12 +1,12 @@
 {
- "version": "5.9.3",
- "generated": "2026-12-29T13:22:15.092Z",
+ "version": "5.9.4",
+ "generated": "2026-12-29T14:35:27.159Z",
  "algorithm": "sha256",
  "files": [
   {
    "path": "DEVELOPMENT_STATUS.md",
-   "size": 186915,
-   "sha256": "788d817592efd54c726011befe7c615c291f8d0e7a5e03c2eefb63975310fd60"
+   "size": 188782,
+   "sha256": "93786b9bbadfc284fec9b894f88dfb20452fdd98588b61db23176c90221afc58"
   },
   {
    "path": "HANDOFF_CHARACTER.md",
@@ -50,8 +50,8 @@
   },
   {
    "path": "guide/play.webp",
-   "size": 46712,
-   "sha256": "e47c21f93ef9f773cf7d4340afacb59ca420b1a894b36e8da952a978181537fc"
+   "size": 47014,
+   "sha256": "2d9119a2e03adbb0cb53f70f6f631fdc4428ac89312848885790803e2261372e"
   },
   {
    "path": "guide/skills.html",
@@ -80,8 +80,8 @@
   },
   {
    "path": "index.html",
-   "size": 464448,
-   "sha256": "dbc5bcb042a47bc7f80dcb8932e228c19f58450e2215aa1652828a6fd1a8a871"
+   "size": 464891,
+   "sha256": "d43c94a00128e862c949d067ea3741a4344eb43ccb976d6c1d938811898c817d"
   },
   {
    "path": "js/g1-d0e52150c9.js",
@@ -89,9 +89,9 @@
    "sha256": "d0e52150c9d85f69869d316e0a1c9bff4a7343b23079620ffc581140480b5558"
   },
   {
-   "path": "js/g2-eb351750f9.js",
-   "size": 2701383,
-   "sha256": "eb351750f90e6ac2bdafd9123f9097039a82448cd98d46133b75b3a95ec547b2"
+   "path": "js/g2-89a2cb0709.js",
+   "size": 2704064,
+   "sha256": "89a2cb07097d6dfea92e5a9232873aa533b16cff4a169dad7688bc7e375aba64"
   },
   {
    "path": "js/pk-775dcb6bc7.js",
@@ -384,5 +384,5 @@
    "sha256": "30ce2efa1c0f6ebb2ced4826466691d87fd29374bfd4748eda0941e5d7798b26"
   }
  ],
- "sha256": "84b38483675bbd807b292c524d9ce2468367ba0382ed66c81e36915bd63693ae"
+ "sha256": "611ef0b99eb7f2dcf2b3b5020f24eedcf3e1327530c6e8ce97325a42b6495558"
 }
