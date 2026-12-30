@@ -1,12 +1,12 @@
 {
- "version": "5.9.4",
- "generated": "2026-12-29T14:35:27.159Z",
+ "version": "5.9.5",
+ "generated": "2026-12-30T00:18:36.266Z",
  "algorithm": "sha256",
  "files": [
   {
    "path": "DEVELOPMENT_STATUS.md",
-   "size": 188782,
-   "sha256": "93786b9bbadfc284fec9b894f88dfb20452fdd98588b61db23176c90221afc58"
+   "size": 192343,
+   "sha256": "5420cf48e852e7a8a699016288042791d30ff0e4db326fc23199ac160d270c51"
   },
   {
    "path": "HANDOFF_CHARACTER.md",
@@ -30,8 +30,8 @@
   },
   {
    "path": "check/index.html",
-   "size": 25332,
-   "sha256": "d30194609ea9b7d6a017a126341edac25570dbfacec15256e177bfce9bb07a91"
+   "size": 28420,
+   "sha256": "dfb143a4db1251ff36372b01dd43d72f2c826a67d959d4e4972f4f279ab820c9"
   },
   {
    "path": "guide/en.html",
@@ -50,8 +50,8 @@
   },
   {
    "path": "guide/play.webp",
-   "size": 47014,
-   "sha256": "2d9119a2e03adbb0cb53f70f6f631fdc4428ac89312848885790803e2261372e"
+   "size": 46836,
+   "sha256": "95aba8ff5b8419c2dfe06dc7a86f5bf89c4c5137b1d31abed2aaeae62e81f1e6"
   },
   {
    "path": "guide/skills.html",
@@ -80,8 +80,8 @@
   },
   {
    "path": "index.html",
-   "size": 464891,
-   "sha256": "d43c94a00128e862c949d067ea3741a4344eb43ccb976d6c1d938811898c817d"
+   "size": 465106,
+   "sha256": "e5d8a5e92fe3b5615311b966d828d8701d44639d3d3ea01e1296700869180668"
   },
   {
    "path": "js/g1-d0e52150c9.js",
@@ -89,9 +89,9 @@
    "sha256": "d0e52150c9d85f69869d316e0a1c9bff4a7343b23079620ffc581140480b5558"
   },
   {
-   "path": "js/g2-89a2cb0709.js",
-   "size": 2704064,
-   "sha256": "89a2cb07097d6dfea92e5a9232873aa533b16cff4a169dad7688bc7e375aba64"
+   "path": "js/g2-2c9e878677.js",
+   "size": 2705705,
+   "sha256": "2c9e878677b3a595979654c9a6caf8865f8c0032bc96f5b9a542a92785f3c3de"
   },
   {
    "path": "js/pk-775dcb6bc7.js",
@@ -384,5 +384,5 @@
    "sha256": "30ce2efa1c0f6ebb2ced4826466691d87fd29374bfd4748eda0941e5d7798b26"
   }
  ],
- "sha256": "611ef0b99eb7f2dcf2b3b5020f24eedcf3e1327530c6e8ce97325a42b6495558"
+ "sha256": "e733d37fa5865eb7e8a322d7fb6e1b5a2856a8d9083c96dbed99042c3c309d69"
 }
